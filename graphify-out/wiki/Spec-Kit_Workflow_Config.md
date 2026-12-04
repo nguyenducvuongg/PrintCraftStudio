@@ -30,7 +30,7 @@
 
 ## Relationships
 
-- [Workflow Review Parameters](Workflow_Review_Parameters.md) (1 shared connections)
+- [Spec-Kit Review Gates](Spec-Kit_Review_Gates.md) (1 shared connections)
 
 ## Source Files
 

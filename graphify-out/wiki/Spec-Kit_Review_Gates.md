@@ -1,4 +1,4 @@
-# Workflow Review Parameters
+# Spec-Kit Review Gates
 
 > 15 nodes · cohesion 0.13
 

@@ -84,10 +84,10 @@
     "semantic_hash": "251da30b36e8cd7a268dbcfc105d4cf2"
   },
   ".specify/memory/constitution.md": {
-    "mtime": 1796405252.8743951,
-    "seen": 1796406554.2388601,
-    "ast_hash": "a503217ef530d845ec101e829eabe9a4",
-    "semantic_hash": "a503217ef530d845ec101e829eabe9a4"
+    "mtime": 1796408267.3009682,
+    "seen": 1796408965.990892,
+    "ast_hash": "cd4ed497da26f1fc5ee9bbcdda6af661",
+    "semantic_hash": "cd4ed497da26f1fc5ee9bbcdda6af661"
   },
   ".specify/templates/checklist-template.md": {
     "mtime": 1796405224.1355302,
@@ -120,22 +120,22 @@
     "semantic_hash": "b8ed482dd2103953e4f871e0ed12d4bd"
   },
   "docs/superpowers/plans/2026-12-05-phase1-2d-studio-and-shop-core.md": {
-    "mtime": 1796406195.8087592,
-    "seen": 1796406554.238862,
-    "ast_hash": "eeb510dae5a631f39dc6083cb9afc2ae",
-    "semantic_hash": "eeb510dae5a631f39dc6083cb9afc2ae"
+    "mtime": 1796408453.122204,
+    "seen": 1796408965.9908988,
+    "ast_hash": "3f28a824a414d5a4af70b003be738653",
+    "semantic_hash": "3f28a824a414d5a4af70b003be738653"
   },
   "docs/superpowers/specs/2026-12-05-printcraft-studio-design.md": {
-    "mtime": 1796406070.2331526,
-    "seen": 1796406554.238862,
-    "ast_hash": "7238a8d4d497d9f0e424170b32a643f4",
-    "semantic_hash": "7238a8d4d497d9f0e424170b32a643f4"
+    "mtime": 1796408414.281462,
+    "seen": 1796408965.9909,
+    "ast_hash": "81cbf1eb1a1cba0f8643426ee64d6050",
+    "semantic_hash": "81cbf1eb1a1cba0f8643426ee64d6050"
   },
   "specs/001-unified-studio-2d-mvp/checklists/requirements.md": {
-    "mtime": 1796405317.3197625,
-    "seen": 1796406554.238863,
-    "ast_hash": "8b356e2a885ac7998128ab96933b01f0",
-    "semantic_hash": "8b356e2a885ac7998128ab96933b01f0"
+    "mtime": 1796408353.6555123,
+    "seen": 1796408965.9909,
+    "ast_hash": "a852268d83fae03b18e066ca78e338d0",
+    "semantic_hash": "a852268d83fae03b18e066ca78e338d0"
   },
   "specs/001-unified-studio-2d-mvp/contracts/AIEnhancementContract.md": {
     "mtime": 1796405407.2431712,
@@ -144,22 +144,22 @@
     "semantic_hash": "8aaafd9c7108fa717bc3cb631daf4694"
   },
   "specs/001-unified-studio-2d-mvp/contracts/Future3DSeamContract.md": {
-    "mtime": 1796406070.2054372,
-    "seen": 1796406554.238864,
-    "ast_hash": "9994c8ac86f3295f41988afc56d1708b",
-    "semantic_hash": "9994c8ac86f3295f41988afc56d1708b"
+    "mtime": 1796408333.358935,
+    "seen": 1796408965.990902,
+    "ast_hash": "4931ddb1e819924be94371e22ca928c2",
+    "semantic_hash": "4931ddb1e819924be94371e22ca928c2"
   },
   "specs/001-unified-studio-2d-mvp/contracts/LayoutEngineContract.md": {
-    "mtime": 1796406026.5260663,
-    "seen": 1796406554.238864,
-    "ast_hash": "fbaa863e778911406b1b9c7341c46692",
-    "semantic_hash": "fbaa863e778911406b1b9c7341c46692"
+    "mtime": 1796408300.1482282,
+    "seen": 1796408965.990902,
+    "ast_hash": "278d4c98b3e4aefa41286bd50824bf50",
+    "semantic_hash": "278d4c98b3e4aefa41286bd50824bf50"
   },
   "specs/001-unified-studio-2d-mvp/contracts/RenderAndPrintContract.md": {
-    "mtime": 1796406026.532284,
-    "seen": 1796406554.238865,
-    "ast_hash": "c6697dfac15f090017dd93929df7561c",
-    "semantic_hash": "c6697dfac15f090017dd93929df7561c"
+    "mtime": 1796408333.352504,
+    "seen": 1796408965.9909031,
+    "ast_hash": "ae1e882e0d0da6495616255e6d518d75",
+    "semantic_hash": "ae1e882e0d0da6495616255e6d518d75"
   },
   "specs/001-unified-studio-2d-mvp/contracts/ShopRepositoryContract.md": {
     "mtime": 1796406026.5189817,
@@ -168,22 +168,22 @@
     "semantic_hash": "32091126b1bff4cb0060198518b9cbf7"
   },
   "specs/001-unified-studio-2d-mvp/data-model.md": {
-    "mtime": 1796405972.748025,
-    "seen": 1796406554.238865,
-    "ast_hash": "e874ac91ca08b1f4d8ddde7a114b00e8",
-    "semantic_hash": "e874ac91ca08b1f4d8ddde7a114b00e8"
+    "mtime": 1796408300.1437097,
+    "seen": 1796408965.990904,
+    "ast_hash": "e9a4f8df99fa29ba7013ebbc7e8e928b",
+    "semantic_hash": "e9a4f8df99fa29ba7013ebbc7e8e928b"
   },
   "specs/001-unified-studio-2d-mvp/plan.md": {
-    "mtime": 1796406195.7893782,
-    "seen": 1796406554.2388659,
-    "ast_hash": "ae02168cd792a0a5accf71bbbb117069",
-    "semantic_hash": "ae02168cd792a0a5accf71bbbb117069"
+    "mtime": 1796408333.372265,
+    "seen": 1796408965.990905,
+    "ast_hash": "493e23394d030d307dd73412a270a86b",
+    "semantic_hash": "493e23394d030d307dd73412a270a86b"
   },
   "specs/001-unified-studio-2d-mvp/quickstart.md": {
-    "mtime": 1796406070.215415,
-    "seen": 1796406554.2388659,
-    "ast_hash": "f312a07bf8618e6ee8e4e55736616d5d",
-    "semantic_hash": "f312a07bf8618e6ee8e4e55736616d5d"
+    "mtime": 1796408333.385312,
+    "seen": 1796408965.990906,
+    "ast_hash": "3e2bb507d5b2ff7b75f9d5eb0685d05e",
+    "semantic_hash": "3e2bb507d5b2ff7b75f9d5eb0685d05e"
   },
   "specs/001-unified-studio-2d-mvp/research.md": {
     "mtime": 1796405370.798381,
@@ -192,15 +192,21 @@
     "semantic_hash": "347e5dc32c480012a5958324d81f4c7b"
   },
   "specs/001-unified-studio-2d-mvp/spec.md": {
-    "mtime": 1796406026.5079212,
-    "seen": 1796406554.238867,
-    "ast_hash": "5e6bab787c1867aa3ee492f12f8e7436",
-    "semantic_hash": "5e6bab787c1867aa3ee492f12f8e7436"
+    "mtime": 1796408300.1388087,
+    "seen": 1796408965.990907,
+    "ast_hash": "73c89023b7d918d611c26fc4f327d558",
+    "semantic_hash": "73c89023b7d918d611c26fc4f327d558"
   },
   "specs/001-unified-studio-2d-mvp/tasks.md": {
-    "mtime": 1796406170.0674782,
-    "seen": 1796406554.238867,
-    "ast_hash": "96745dfe2c5eb1e9e6b0173a98822783",
-    "semantic_hash": "96745dfe2c5eb1e9e6b0173a98822783"
+    "mtime": 1796408378.6652853,
+    "seen": 1796408965.990907,
+    "ast_hash": "4bf230b98d809c970440dfa905181674",
+    "semantic_hash": "4bf230b98d809c970440dfa905181674"
+  },
+  "docs/ROADMAP.md": {
+    "mtime": 1796408256.8375318,
+    "seen": 1796408965.990898,
+    "ast_hash": "d86a3a586811876e11ad8a4939251f2a",
+    "semantic_hash": "d86a3a586811876e11ad8a4939251f2a"
   }
 }

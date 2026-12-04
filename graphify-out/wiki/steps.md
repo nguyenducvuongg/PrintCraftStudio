@@ -9,14 +9,14 @@
 ### contains
 - workflow.yml `EXTRACTED`
 - input `EXTRACTED`
-- id `EXTRACTED`
 - command `EXTRACTED`
+- id `EXTRACTED`
 - integration `EXTRACTED`
+- message `EXTRACTED`
+- on_reject `EXTRACTED`
+- options `EXTRACTED`
 - type `EXTRACTED`
 - verdict_input `EXTRACTED`
-- message `EXTRACTED`
-- options `EXTRACTED`
-- on_reject `EXTRACTED`
 
 ---
 
