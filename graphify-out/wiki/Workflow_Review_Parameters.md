@@ -1,0 +1,39 @@
+# Workflow Review Parameters
+
+> 15 nodes · cohesion 0.13
+
+## Key Concepts
+
+- **inputs** (5 connections) — `.specify/workflows/speckit/workflow.yml`
+- **integration** (4 connections) — `.specify/workflows/speckit/workflow.yml`
+- **spec** (4 connections) — `.specify/workflows/speckit/workflow.yml`
+- **speckit_review_plan_verdict** (3 connections) — `.specify/workflows/speckit/workflow.yml`
+- **speckit_review_spec_verdict** (3 connections) — `.specify/workflows/speckit/workflow.yml`
+- **default** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **prompt** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **type** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **prompt** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **required** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **type** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **default** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **type** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **default** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+- **type** (1 connections) — `.specify/workflows/speckit/workflow.yml`
+
+## Relationships
+
+- [Spec-Kit Workflow Config](Spec-Kit_Workflow_Config.md) (1 shared connections)
+
+## Source Files
+
+- `.specify/workflows/speckit/workflow.yml`
+
+## Audit Trail
+
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

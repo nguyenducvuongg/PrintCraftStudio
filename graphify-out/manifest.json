@@ -1,0 +1,206 @@
+{
+  ".specify/init-options.json": {
+    "mtime": 1796405224.1471832,
+    "seen": 1796406554.238851,
+    "ast_hash": "62bf25599135f2a486637e9df7449ca3",
+    "semantic_hash": "62bf25599135f2a486637e9df7449ca3"
+  },
+  ".specify/integration.json": {
+    "mtime": 1796405224.117675,
+    "seen": 1796406554.2388532,
+    "ast_hash": "5eb1d6081aeb0dff75edf66e08c6d880",
+    "semantic_hash": "5eb1d6081aeb0dff75edf66e08c6d880"
+  },
+  ".specify/integrations/gemini.manifest.json": {
+    "mtime": 1796405224.116589,
+    "seen": 1796406554.238854,
+    "ast_hash": "7ed983aa3223b4d3ff3bee0322059ca2",
+    "semantic_hash": "7ed983aa3223b4d3ff3bee0322059ca2"
+  },
+  ".specify/integrations/speckit.manifest.json": {
+    "mtime": 1796405224.1389596,
+    "seen": 1796406554.238855,
+    "ast_hash": "cb1938f958b0943154230a785dede500",
+    "semantic_hash": "cb1938f958b0943154230a785dede500"
+  },
+  ".specify/memory/.constitution-template.json": {
+    "mtime": 1796405224.1488733,
+    "seen": 1796406554.238855,
+    "ast_hash": "7e3332a78cec1722b4351c6bf52dfc51",
+    "semantic_hash": "7e3332a78cec1722b4351c6bf52dfc51"
+  },
+  ".specify/scripts/bash/check-prerequisites.sh": {
+    "mtime": 1796405224.131746,
+    "seen": 1796406554.2388558,
+    "ast_hash": "f4a064737de3601e6abaae4f77e97eb6",
+    "semantic_hash": "f4a064737de3601e6abaae4f77e97eb6"
+  },
+  ".specify/scripts/bash/common.sh": {
+    "mtime": 1796405224.1288643,
+    "seen": 1796406554.2388558,
+    "ast_hash": "da1fa988550598fe22bf1e557501ac1c",
+    "semantic_hash": "da1fa988550598fe22bf1e557501ac1c"
+  },
+  ".specify/scripts/bash/create-new-feature.sh": {
+    "mtime": 1796405224.1335313,
+    "seen": 1796406554.238857,
+    "ast_hash": "69c82567b65126104915a2a9f6b7fab5",
+    "semantic_hash": "69c82567b65126104915a2a9f6b7fab5"
+  },
+  ".specify/scripts/bash/markdown_sections.py": {
+    "mtime": 1796405224.1343598,
+    "seen": 1796406554.238857,
+    "ast_hash": "858a09f7b496c61d2a70c9b04b21c837",
+    "semantic_hash": "858a09f7b496c61d2a70c9b04b21c837"
+  },
+  ".specify/scripts/bash/resolve-template.sh": {
+    "mtime": 1796405224.1326978,
+    "seen": 1796406554.238858,
+    "ast_hash": "8e3dfe574895c76bb9cd555fea0ce54d",
+    "semantic_hash": "8e3dfe574895c76bb9cd555fea0ce54d"
+  },
+  ".specify/scripts/bash/setup-plan.sh": {
+    "mtime": 1796405224.1298628,
+    "seen": 1796406554.238858,
+    "ast_hash": "0a509dca68e823ab579ad941bb15691b",
+    "semantic_hash": "0a509dca68e823ab579ad941bb15691b"
+  },
+  ".specify/scripts/bash/setup-tasks.sh": {
+    "mtime": 1796405224.130773,
+    "seen": 1796406554.238858,
+    "ast_hash": "ec21edc2c92f2381ef72efb69d26320a",
+    "semantic_hash": "ec21edc2c92f2381ef72efb69d26320a"
+  },
+  ".specify/workflows/speckit/workflow.yml": {
+    "mtime": 1795615403.4497538,
+    "seen": 1796406554.238859,
+    "ast_hash": "7286e2a3660b3c71fdcbfd2f751f2bce",
+    "semantic_hash": "7286e2a3660b3c71fdcbfd2f751f2bce"
+  },
+  ".specify/workflows/workflow-registry.json": {
+    "mtime": 1796405224.1464686,
+    "seen": 1796406554.238859,
+    "ast_hash": "251da30b36e8cd7a268dbcfc105d4cf2",
+    "semantic_hash": "251da30b36e8cd7a268dbcfc105d4cf2"
+  },
+  ".specify/memory/constitution.md": {
+    "mtime": 1796405252.8743951,
+    "seen": 1796406554.2388601,
+    "ast_hash": "a503217ef530d845ec101e829eabe9a4",
+    "semantic_hash": "a503217ef530d845ec101e829eabe9a4"
+  },
+  ".specify/templates/checklist-template.md": {
+    "mtime": 1796405224.1355302,
+    "seen": 1796406554.2388601,
+    "ast_hash": "06e9d0aeae85766596a07ce8ae8d7744",
+    "semantic_hash": "06e9d0aeae85766596a07ce8ae8d7744"
+  },
+  ".specify/templates/constitution-template.md": {
+    "mtime": 1796405224.13495,
+    "seen": 1796406554.2388601,
+    "ast_hash": "dcefb6b60e7cb3db2e966977b6f02f18",
+    "semantic_hash": "dcefb6b60e7cb3db2e966977b6f02f18"
+  },
+  ".specify/templates/plan-template.md": {
+    "mtime": 1796405224.1376653,
+    "seen": 1796406554.238861,
+    "ast_hash": "d96fabb858b0e6d4fdb4b93e905f8205",
+    "semantic_hash": "d96fabb858b0e6d4fdb4b93e905f8205"
+  },
+  ".specify/templates/spec-template.md": {
+    "mtime": 1796405224.1368608,
+    "seen": 1796406554.238861,
+    "ast_hash": "45ac8538bc1220324c9f0d610145b53f",
+    "semantic_hash": "45ac8538bc1220324c9f0d610145b53f"
+  },
+  ".specify/templates/tasks-template.md": {
+    "mtime": 1796405224.1360848,
+    "seen": 1796406554.238862,
+    "ast_hash": "b8ed482dd2103953e4f871e0ed12d4bd",
+    "semantic_hash": "b8ed482dd2103953e4f871e0ed12d4bd"
+  },
+  "docs/superpowers/plans/2026-12-05-phase1-2d-studio-and-shop-core.md": {
+    "mtime": 1796406195.8087592,
+    "seen": 1796406554.238862,
+    "ast_hash": "eeb510dae5a631f39dc6083cb9afc2ae",
+    "semantic_hash": "eeb510dae5a631f39dc6083cb9afc2ae"
+  },
+  "docs/superpowers/specs/2026-12-05-printcraft-studio-design.md": {
+    "mtime": 1796406070.2331526,
+    "seen": 1796406554.238862,
+    "ast_hash": "7238a8d4d497d9f0e424170b32a643f4",
+    "semantic_hash": "7238a8d4d497d9f0e424170b32a643f4"
+  },
+  "specs/001-unified-studio-2d-mvp/checklists/requirements.md": {
+    "mtime": 1796405317.3197625,
+    "seen": 1796406554.238863,
+    "ast_hash": "8b356e2a885ac7998128ab96933b01f0",
+    "semantic_hash": "8b356e2a885ac7998128ab96933b01f0"
+  },
+  "specs/001-unified-studio-2d-mvp/contracts/AIEnhancementContract.md": {
+    "mtime": 1796405407.2431712,
+    "seen": 1796406554.238863,
+    "ast_hash": "8aaafd9c7108fa717bc3cb631daf4694",
+    "semantic_hash": "8aaafd9c7108fa717bc3cb631daf4694"
+  },
+  "specs/001-unified-studio-2d-mvp/contracts/Future3DSeamContract.md": {
+    "mtime": 1796406070.2054372,
+    "seen": 1796406554.238864,
+    "ast_hash": "9994c8ac86f3295f41988afc56d1708b",
+    "semantic_hash": "9994c8ac86f3295f41988afc56d1708b"
+  },
+  "specs/001-unified-studio-2d-mvp/contracts/LayoutEngineContract.md": {
+    "mtime": 1796406026.5260663,
+    "seen": 1796406554.238864,
+    "ast_hash": "fbaa863e778911406b1b9c7341c46692",
+    "semantic_hash": "fbaa863e778911406b1b9c7341c46692"
+  },
+  "specs/001-unified-studio-2d-mvp/contracts/RenderAndPrintContract.md": {
+    "mtime": 1796406026.532284,
+    "seen": 1796406554.238865,
+    "ast_hash": "c6697dfac15f090017dd93929df7561c",
+    "semantic_hash": "c6697dfac15f090017dd93929df7561c"
+  },
+  "specs/001-unified-studio-2d-mvp/contracts/ShopRepositoryContract.md": {
+    "mtime": 1796406026.5189817,
+    "seen": 1796406554.238865,
+    "ast_hash": "32091126b1bff4cb0060198518b9cbf7",
+    "semantic_hash": "32091126b1bff4cb0060198518b9cbf7"
+  },
+  "specs/001-unified-studio-2d-mvp/data-model.md": {
+    "mtime": 1796405972.748025,
+    "seen": 1796406554.238865,
+    "ast_hash": "e874ac91ca08b1f4d8ddde7a114b00e8",
+    "semantic_hash": "e874ac91ca08b1f4d8ddde7a114b00e8"
+  },
+  "specs/001-unified-studio-2d-mvp/plan.md": {
+    "mtime": 1796406195.7893782,
+    "seen": 1796406554.2388659,
+    "ast_hash": "ae02168cd792a0a5accf71bbbb117069",
+    "semantic_hash": "ae02168cd792a0a5accf71bbbb117069"
+  },
+  "specs/001-unified-studio-2d-mvp/quickstart.md": {
+    "mtime": 1796406070.215415,
+    "seen": 1796406554.2388659,
+    "ast_hash": "f312a07bf8618e6ee8e4e55736616d5d",
+    "semantic_hash": "f312a07bf8618e6ee8e4e55736616d5d"
+  },
+  "specs/001-unified-studio-2d-mvp/research.md": {
+    "mtime": 1796405370.798381,
+    "seen": 1796406554.238867,
+    "ast_hash": "347e5dc32c480012a5958324d81f4c7b",
+    "semantic_hash": "347e5dc32c480012a5958324d81f4c7b"
+  },
+  "specs/001-unified-studio-2d-mvp/spec.md": {
+    "mtime": 1796406026.5079212,
+    "seen": 1796406554.238867,
+    "ast_hash": "5e6bab787c1867aa3ee492f12f8e7436",
+    "semantic_hash": "5e6bab787c1867aa3ee492f12f8e7436"
+  },
+  "specs/001-unified-studio-2d-mvp/tasks.md": {
+    "mtime": 1796406170.0674782,
+    "seen": 1796406554.238867,
+    "ast_hash": "96745dfe2c5eb1e9e6b0173a98822783",
+    "semantic_hash": "96745dfe2c5eb1e9e6b0173a98822783"
+  }
+}
