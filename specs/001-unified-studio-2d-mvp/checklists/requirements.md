@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Specification covers 100% of 2D commercial photo print shop flows from `dac-ta-ung-dung-in-anh.md`, adds two-tier local AI upscaling (including optional SeedVR2), incorporates unified Shop Ops CRM/Kanban/Pricing/Storage optimization for local Mac workstation, and cleanly defers Phase 2 (3D generation) and Phase 3 (3D part/joint/peg prep) to subsequent specs on the same unified platform.
+- Specification covers 100% of 2D commercial photo print shop flows from `dac-ta-ung-dung-in-anh.md`, adds custom photo frame & paper dimensions with optimal manual hand-cutting guides, native Light/Dark UI (preserving white paper surface) and Vietnamese-default/English localization, laptop thermal/battery discipline, two-tier local AI upscaling (including optional SeedVR2), incorporates unified Shop Ops CRM/Kanban/Pricing/Storage optimization for local Mac workstation, and cleanly defers Phase 2 (Gemini Creative Studio via Google One AI Pro + full `form3d` 3D generation parity) and Phase 3 (3D part/joint/peg prep) to subsequent specs on the same unified platform.
 - All 16 checklist criteria pass validation on first pass with 0 `[NEEDS CLARIFICATION]` items and 0 technical stack leaks.

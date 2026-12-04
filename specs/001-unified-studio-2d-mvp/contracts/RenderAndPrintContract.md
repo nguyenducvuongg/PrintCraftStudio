@@ -73,3 +73,6 @@ public protocol DirectPrintServiceProtocol: Sendable {
 6. **ColorSync ICC Soft Proofing & Output Color Space (`sRGB` / `CMYK`)**:
    - Nếu `softProofIccURL != nil`, dựng `CGColorSpace(iccData:)` hợp lệ và áp dụng `CGColorConversionInfo` với rendering intent `.perceptual` + black-point compensation cho bản xem trước.
    - Khi xuất PDF: nếu `printerConfig?.outputColorSpace == .cmyk` và có hồ sơ CMYK hợp lệ, chuyển đổi hình ảnh sang không gian màu CMYK qua `ColorSync` trước khi ghi vào `CGPDFContext` kèm PDF OutputIntent; nếu `.srgb` (mặc định cho driver Epson/Canon/DNP), giữ `sRGB` để tránh nhân đôi chuyển đổi màu từ driver.
+7. **Đường Cắt Tay Tối Ưu & Nhãn Lề Ngoài Khung Ảnh**:
+   - Với `cutLineContrastMode == .highContrastDualTone`, `StreamingPdfExporter` vẽ lớp lót trắng `0.6 pt` bên dưới nét cắt tối `cutLineThicknessPt` (`0.25...1.0 pt`) để bảo đảm thấy rõ dấu cắt trên cả viền trắng lẫn ảnh tràn lề tối màu.
+   - Mọi `CutMarkSegmentMm` và nhãn thông số cắt (`showMarginCutLabels`: số tờ `X/Y`, khổ giấy mm, cỡ ảnh, tổng nhát cắt `straightCutLineCount`, mã đơn `batch`) MUST cắt vùng (clip) nằm hoàn toàn ngoài mọi `frameMm` / `bleedFrameMm` khi in/xuất PDF; đánh số thứ tự cắt chỉ hiển thị tùy chọn trên UI xem trước trừ khi người dùng bật in hướng dẫn cắt ngoài lề.

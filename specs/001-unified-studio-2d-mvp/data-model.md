@@ -68,6 +68,11 @@ InstalledAIModel  (standalone registry cho 2D Upscalers + Phase 2 3D Models)
 | `marginRightMm` | `REAL NOT NULL DEFAULT 5.0` | `Double` | `0.0...100.0` |
 | `bleedMarginMm` | `REAL NOT NULL DEFAULT 1.5` | `Double` | `0.0...20.0` |
 | `hasCutLines` | `INTEGER NOT NULL DEFAULT 1` | `Bool` | Boolean `0 \| 1` |
+| `cutLineStyle` | `TEXT NOT NULL DEFAULT 'margin_ticks'` | `CutLineStyle` | Enum: `'margin_ticks' \| 'full_through' \| 'shared_cut' \| 'corner_ticks'` |
+| `cutLineThicknessPt` | `REAL NOT NULL DEFAULT 0.35` | `Double` | `0.25...1.0` pt |
+| `cutLineContrastMode` | `TEXT NOT NULL DEFAULT 'high_contrast_dual_tone'` | `CutLineContrastMode` | Enum: `'dark_gray' \| 'high_contrast_dual_tone'` |
+| `manualCutOptimization` | `INTEGER NOT NULL DEFAULT 1` | `Bool` | Boolean `0 \| 1` (ưu tiên dải cắt thẳng từ mép đến mép) |
+| `showMarginCutLabels` | `INTEGER NOT NULL DEFAULT 1` | `Bool` | Boolean `0 \| 1` (nhãn mm/mã đơn ngoài lề giấy) |
 | `primaryServiceId` | `TEXT REFERENCES service_items(id) ON DELETE SET NULL` | `String?` | Optional FK |
 | `presetId` | `TEXT REFERENCES print_presets(id) ON DELETE SET NULL` | `String?` | Optional FK |
 | `templateId` | `TEXT REFERENCES print_templates(id) ON DELETE SET NULL` | `String?` | Optional FK |
@@ -170,6 +175,11 @@ InstalledAIModel  (standalone registry cho 2D Upscalers + Phase 2 3D Models)
 | `borderType` | `TEXT NOT NULL` | `BorderStyle` | Enum: `'thick_base' \| 'thin' \| 'none'` |
 | `cornerRadiusMm` | `REAL NOT NULL` | `Double` | `0.0...50.0` |
 | `hasCutLines` | `INTEGER NOT NULL` | `Bool` | Boolean `0 \| 1` |
+| `cutLineStyle` | `TEXT NOT NULL DEFAULT 'margin_ticks'` | `CutLineStyle` | Enum: `'margin_ticks' \| 'full_through' \| 'shared_cut' \| 'corner_ticks'` |
+| `cutLineThicknessPt` | `REAL NOT NULL DEFAULT 0.35` | `Double` | `0.25...1.0` pt |
+| `cutLineContrastMode` | `TEXT NOT NULL DEFAULT 'high_contrast_dual_tone'` | `CutLineContrastMode` | Enum: `'dark_gray' \| 'high_contrast_dual_tone'` |
+| `manualCutOptimization` | `INTEGER NOT NULL DEFAULT 1` | `Bool` | Boolean `0 \| 1` |
+| `showMarginCutLabels` | `INTEGER NOT NULL DEFAULT 1` | `Bool` | Boolean `0 \| 1` |
 
 ### 2.7. `PrinterConfiguration` (Bảng `printer_configurations`)
 
@@ -231,3 +241,17 @@ InstalledAIModel  (standalone registry cho 2D Upscalers + Phase 2 3D Models)
 | `partCount` | `INTEGER NOT NULL DEFAULT 1` | `Int` | `>= 1` (Phase 3 Manifold splits) |
 | `connectorToleranceMm` | `REAL` | `Double?` | `0.05...1.0` mm (Phase 3 pegs/joints) |
 | `manifestRelPath` | `TEXT` | `String?` | Path inside `projects/models_3d/<projectRefId>/` |
+
+### 2.11. `AppPreferences` (`@AppStorage` / `UserDefaults` + macOS Keychain cho bí mật)
+
+| Field | Backing Store | Swift Type | Constraints & Validation Rules |
+|---|---|---|---|
+| `appearanceMode` | `UserDefaults` | `AppearanceMode` | Enum: `'system' \| 'light' \| 'dark'` (default `'system'`; `Canvas1to1View` luôn giữ nền giấy trắng `#FFFFFF`) |
+| `language` | `UserDefaults` | `AppLanguage` | Enum: `'vi' \| 'en'` (default `'vi'` — Tiếng Việt ưu tiên hàng đầu) |
+| `measurementDisplayUnit` | `UserDefaults` | `MeasurementUnit` | Enum: `'mm' \| 'cm'` (default `'mm'`, quy đổi `1 cm = 10.0 mm`) |
+| `respectLowPowerMode` | `UserDefaults` | `Bool` | Default `true` (tự giảm luồng nền khi MacBook chạy pin/nhiệt cao) |
+| `externalStorageRootBookmark` | `UserDefaults` | `Data?` | Optional Security-Scoped Bookmark cho `projects/` & `models/` trên SSD ngoài |
+| `geminiConnectorMode` | `UserDefaults` | `GeminiConnectorMode` | Enum: `'disabled' \| 'agy_google_one_pro' \| 'gemini_api_key'` (default `'disabled'` ở Phase 1, kích hoạt Phase 2) |
+| `confirmedAgyBinaryPath` | `UserDefaults` | `String?` | Chỉ chọn cục bộ qua `NSOpenPanel`, cấm gán qua HTTP API |
+| `cloudPrivacyConsentRequired` | `UserDefaults` | `Bool` | Default `true` (bắt buộc xác nhận trước khi gửi ảnh khách ra khỏi Mac) |
+| `geminiApiKey` | `macOS Keychain` | `String?` | Service `com.printcraft.studio.gemini`, tuyệt đối không lưu plain text trong SQLite/JSON |

@@ -19,6 +19,32 @@
 ## 2. Public Interfaces (`Swift 6 Sendable`)
 
 ```swift
+public enum CutLineStyle: String, Sendable, Codable, CaseIterable {
+    case marginTicks         // Vạch ngoài lề (cắt mép vẫn giữ dấu căn thước ở cạnh còn lại)
+    case fullThroughLines    // Đường cắt thẳng xuyên suốt 2 mép tờ (tự ngắt khỏi ruột ảnh)
+    case sharedCutLines      // Đường cắt chung duy nhất tại ranh giới gap == 0 mm (vd. 3x4 49/A4)
+    case cornerTicks         // Dấu chữ thập 4 góc từng ô ảnh
+}
+
+public enum CutLineContrastMode: String, Sendable, Codable, CaseIterable {
+    case darkGray               // Nét xám đậm đơn sắc trên nền sáng
+    case highContrastDualTone   // Quầng trắng 0.6 pt + nét tối (nhìn rõ cả trên nền ảnh tối)
+}
+
+public enum CutMarkSegmentKind: String, Sendable, Codable, Equatable {
+    case marginTick
+    case fullThrough
+    case sharedSeam
+    case cornerTick
+}
+
+public struct CutMarkSegmentMm: Sendable, Codable, Equatable {
+    public let startMm: PointMm
+    public let endMm: PointMm
+    public let kind: CutMarkSegmentKind
+    public let cutOrderHint: Int?        // Thứ tự cắt gợi ý cho cắt tay (không in đè ruột ảnh)
+}
+
 public struct LayoutSheetConfiguration: Sendable, Codable, Equatable {
     public var paperSize: PaperSize
     public var customPaperDimensionsMm: SizeMm?
@@ -27,6 +53,11 @@ public struct LayoutSheetConfiguration: Sendable, Codable, Equatable {
     public var gapBetweenPhotosMm: Double
     public var bleedMarginMm: Double
     public var hasCutLines: Bool
+    public var cutLineStyle: CutLineStyle
+    public var cutLineThicknessPt: Double
+    public var cutLineContrastMode: CutLineContrastMode
+    public var manualCutOptimization: Bool
+    public var showMarginCutLabels: Bool
     public var allowRotation: Bool
     public var suggestEmptySlotGifts: Bool
 }
@@ -44,6 +75,14 @@ public struct PlacedPhotoSlot: Sendable, Codable, Equatable, Identifiable {
     public let frameStyleId: String?
     public let isPolaroidMini: Bool
     public let isGiftSuggestion: Bool
+}
+
+public struct LayoutSheet: Sendable, Codable, Equatable, Identifiable {
+    public let id: String
+    public let sheetIndex: Int
+    public let paperDimensionsMm: SizeMm
+    public let slots: [PlacedPhotoSlot]
+    public let straightCutLineCount: Int   // Tổng số nhát cắt thẳng tối ưu trên tờ
 }
 
 public struct LayoutResult: Sendable, Codable, Equatable {
@@ -88,3 +127,14 @@ public protocol LayoutSolverProtocol: Sendable {
    - Mọi `borderStyle` (`thick_base` / `thin` / `none`) được vẽ **lọt lòng (inset) bên trong `frameMm`** để sau khi cắt thành phẩm vẫn đúng `54.0 × 86.0 mm` hoặc `60.0 × 90.0 mm`.
 3. **Oversize Guard**: Nếu `photoWidthMm` & `photoHeightMm` (kể cả sau xoay 90°) vẫn vượt khổ giấy trừ lề, trả `LayoutError.itemExceedsPrintableArea(itemId:)` hoặc thu nhận `LayoutWarning` rõ ràng — không lặp vô hạn.
 4. **Empty-Slot Gift Suggestion**: Nếu tờ cuối còn ít nhất 1 ô kích thước tối thiểu bằng ảnh chuẩn đơn hàng đang trống và `suggestEmptySlotGifts == true`, sinh tối đa 2 `EmptySlotSuggestion` để UI hỏi nhân viên có chèn ảnh lồng khung Giáng sinh/lễ hội tặng kèm không.
+
+---
+
+## 5. Quy Chuẩn Đường Cắt Tay Tối Ưu & Khổ Tùy Biến (Manual Cutting Optimization)
+
+1. **Khổ khung ảnh & khổ giấy tùy biến (`mm` hoặc `cm`)**: Nhận tự do mọi kích thước `10.0...1500.0 mm` (khổ giấy) và `5.0...1500.0 mm` (khổ ảnh), kiểm tra ngưỡng vùng in trừ lề trước khi xếp và lưu trực tiếp vào `PrintPreset`.
+2. **Bảo toàn dấu cắt sau nhát cắt đầu (`marginTicks`)**: Vạch cắt được đặt trong cả hai vùng lề đối diện (Trái/Phải và Trên/Dưới) ở đúng tọa độ cạnh trim box để khi thợ cắt rọc đi một dải giấy, mép giấy đối diện vẫn giữ nguyên vạch chuẩn cho thước/bàn xén.
+3. **Đường cắt thẳng xuyên suốt (`fullThroughLines`)**: Kéo nét cắt mảnh dọc theo các khe giữa hàng/cột ra sát hai mép giấy, **tự động trừ bỏ (punch-out) đoạn đi ngang qua bên trong `frameMm` của bất kỳ bức ảnh nào** — bảo đảm 0% nét cắt đè lên mặt ảnh ngay cả khi sắp lệch ô trong `multi_size`.
+4. **Khử trùng lặp đường cắt chung (`sharedCutLines`)**: Khi `gapBetweenPhotosMm == 0` (vd. Ảnh thẻ `3x4` 49 tấm/A4), các cạnh chung của hai ô kề nhau chỉ sinh **01 `CutMarkSegmentMm` duy nhất** (sai số tọa độ gộp `< 0.01 mm`), tránh tô đúp làm đậm vạch cắt và giúp cắt 1 nhát ăn đôi mép.
+5. **Tối ưu hành lang cắt thẳng (`manualCutOptimization == true`)**: Trong `MultiSizeMaxRectsSolver`, ưu tiên nhóm các ảnh cùng chiều cao/chiều rộng vào dải guillotine đồng trục trước khi lấp góc dư nhằm tối thiểu hóa `straightCutLineCount` nhưng vẫn duy trì tỷ lệ dùng giấy trong dải **76.0% – 91.0%**.
+6. **Chế độ tương phản kép & Nhãn lề (`highContrastDualTone` / `showMarginCutLabels`)**: Mọi nét cắt không xâm nhập vào ruột ảnh; nhãn thông số gọn (`Tờ X/Y • 210×297 mm • 60×90 mm • N nhát cắt • mã đơn batch`) chỉ đặt tại dải lề ngoài khi đủ chỗ (`margin >= 4.0 mm`).

@@ -6,7 +6,7 @@
 
 ## Summary
 
-Xây dựng ứng dụng desktop bản địa macOS (**PrintCraft Studio**) bằng **Swift 6 Native** phục vụ xưởng in ảnh thương mại & in mô hình 3D. Giai đoạn 1 (`001-unified-studio-2d-mvp`) bàn giao hoàn chỉnh hệ thống vận hành xưởng hợp nhất (**Shop Ops Core**: SQLite WAL + FTS5 qua GRDB.swift, CRM, Kanban 4 cột + lọc công nợ, bảng giá bậc thang, preset, sao lưu/dọn rác, Model Hub) và trọn vẹn **2D Photo Print Studio** (quy trình 4 bước, canvas xem trước 1:1, dàn trang 6 chế độ gồm `Multi-size` bin packing đạt 76–91% diện tích giấy, 1.000 ảnh 6×9 cm → 112 tờ A4 trong ≤ 2 phút, ảnh thẻ 3×4, Polaroid, Photobooth, 50 khung theo mùa, chỉnh ảnh không phá hủy, trích xuất PDF thiệp mời, cảnh báo mờ < 200 DPI, làm nét AI 2 mức gồm Core ML + MLX-Swift `SeedVR2`, xuất PDF 300 DPI, căn lề máy in 4 cạnh, ColorSync ICC Soft Proofing và in thẳng 1:1), đồng thời mở sẵn seam sạch cho Giai đoạn 2 (Python `uv` AI 3D Worker) và Giai đoạn 3 (C++20 `Manifold` tách part/khớp/chốt làm sau cùng).
+Xây dựng ứng dụng desktop bản địa macOS (**PrintCraft Studio**) bằng **Swift 6 Native** phục vụ xưởng in ảnh thương mại & in mô hình 3D. Giai đoạn 1 (`001-unified-studio-2d-mvp`) bàn giao hoàn chỉnh hệ thống vận hành xưởng hợp nhất (**Shop Ops Core**: SQLite WAL + FTS5 qua GRDB.swift, CRM, Kanban 4 cột + lọc công nợ, bảng giá bậc thang, preset, sao lưu/dọn rác, Model Hub, Apple HIG Dark/Light Mode + song ngữ Việt ưu tiên/Anh, giám sát nhiệt/pin MacBook), trọn vẹn **2D Photo Print Studio** (quy trình 4 bước, canvas xem trước 1:1 luôn giữ nền giấy trắng, dàn trang 6 chế độ gồm `Multi-size` bin packing đạt 76–91% diện tích giấy, 1.000 ảnh 6×9 cm → 112 tờ A4 trong ≤ 2 phút, khổ ảnh & khổ giấy tùy biến + đường cắt tay tối ưu, ảnh thẻ 3×4, Polaroid, Photobooth, 50 khung theo mùa, chỉnh ảnh không phá hủy, trích xuất PDF thiệp mời, cảnh báo mờ < 200 DPI, làm nét AI 2 mức gồm Core ML + MLX-Swift `SeedVR2`, xuất PDF 300 DPI, căn lề máy in 4 cạnh, ColorSync ICC Soft Proofing và in thẳng 1:1), đồng thời mở sẵn seam sạch cho Giai đoạn 2 (Gemini Creative Studio kết nối gói Google One AI Pro/`agy` + kế thừa 100% quy trình `form3d` qua Python `uv` Worker) và Giai đoạn 3 (C++20 `Manifold` tách part/khớp/chốt làm sau cùng). Lộ trình tổng thể được chi tiết hóa tại [docs/ROADMAP.md](../../docs/ROADMAP.md).
 
 ## Technical Context
 
@@ -26,10 +26,10 @@ Xây dựng ứng dụng desktop bản địa macOS (**PrintCraft Studio**) bằ
 
 | Nguyên lý Hiến pháp | Trạng thái (Pre-Design & Post-Design) | Cách đáp ứng trong thiết kế |
 |---|---|---|
-| **I. Local-First Privacy & macOS Native Excellence** | **PASS** | 100% logic chạy bản địa trên Swift 6 (`CoreImage`, `ColorSync`, `PDFKit`, `NSPrintOperation`, `MLX-Swift`, `CoreML`); chỉ dùng mạng khi người dùng bấm tải model trong Model Hub. |
-| **II. Strict Modularity & Phased Delivery** | **PASS** | Tách 6 SwiftPM targets độc lập ranh giới rõ; Giai đoạn 1 bàn giao trọn vẹn 2D + Shop Core; seam Phase 2/3 nằm gọn trong `PrintCraft3DBridge` và bảng `order_3d_metadata`. |
-| **III. Zero-BLOB Storage & MacBook Memory Discipline** | **PASS** | SQLite chỉ giữ metadata + Bookmark token 1–2 KB; `CGImageSource` thumbnail + `autoreleasepool` stream PDF giữ đỉnh RAM `< 600 MB`; `MemoryArbiter` ép `<= 1` model AI nặng cùng lúc. |
-| **IV. Security-by-Design** | **PASS** | Loại bỏ hoàn toàn web server `CORS *` và API ghi đường dẫn binary của `form3d`; whitelist `^ord_...` / `^proj_[0-9]{4}$`; bắt buộc kiểm tra SHA-256 khi tải model. |
+| **I. Local-First Privacy & macOS Native Excellence** | **PASS** | 100% logic chạy bản địa trên Swift 6 (`SwiftUI`/`AppKit`, `CoreImage`, `ColorSync`, `PDFKit`, `NSPrintOperation`, `MLX-Swift`, `CoreML`); giao diện chuẩn Apple HIG hỗ trợ Light/Dark (giữ nền tờ giấy 1:1 trắng `#FFFFFF`) & `Localizable.xcstrings` Tiếng Việt mặc định/Tiếng Anh; AI đám mây (Gemini/Colab) tắt mặc định & có cổng opt-in. |
+| **II. Strict Modularity & Phased Delivery** | **PASS** | Tách 6 SwiftPM targets độc lập ranh giới rõ; Giai đoạn 1 bàn giao trọn vẹn 2D + Shop Core; seam Phase 2 (`GeminiCreativeStudioProtocol` + full `form3d` parity) & Phase 3 nằm gọn trong `PrintCraft3DBridge` và `order_3d_metadata`. |
+| **III. Zero-BLOB Storage & MacBook Memory Discipline** | **PASS** | SQLite chỉ giữ metadata + Bookmark token 1–2 KB; `CGImageSource` thumbnail + `autoreleasepool` stream PDF giữ đỉnh RAM `< 600 MB`; `MemoryArbiter` ép `<= 1` model AI nặng cùng lúc; `MacBookResourceMonitor` giảm tải nền khi nóng/yếu pin. |
+| **IV. Security-by-Design** | **PASS** | Loại bỏ hoàn toàn web server `CORS *` và API ghi đường dẫn binary của `form3d`; `agy` chỉ chọn cục bộ qua `NSOpenPanel`, API key chỉ lưu trong macOS Keychain; whitelist `^ord_...` / `^proj_[0-9]{4}$`; bắt buộc kiểm tra SHA-256 khi tải model. |
 | **V. Test-Driven Quality & Physical Print Fidelity** | **PASS** | Mọi tính toán mm ↔ pt, `Multi-size` bin packing, giá bậc thang, FTS5, `MemoryArbiter`, bù lề 4 cạnh và khóa `NSPrintInfo.scalingFactor = 1.0` đều có test tự động bắt buộc chạy qua `swift test`. |
 | **VI. Honest Capability Boundaries & Knowledge Graph Currency** | **PASS** | UI Xưởng 3D / Tách part Giai đoạn 2–3 chỉ hiển thị trạng thái lộ trình & Model Hub chuẩn bị, không giả lập dựng 3D; `graphify-out/` được khởi tạo và cập nhật theo từng chặng. |
 
@@ -62,35 +62,35 @@ PrintCraftStudio/
 ├── Package.swift
 ├── Sources/
 │   ├── PrintCraftCore/
-│   │   ├── Models/               # Customer, PrintOrder, OrderPhotoItem, ServiceItem, Preset, Printer, Template, AIModel
+│   │   ├── Models/               # Customer, PrintOrder, OrderPhotoItem, ServiceItem, Preset, Printer, Template, AIModel, AppPreferences
 │   │   ├── Storage/              # StoragePaths, SecurityScopedBookmarkService, APFSCoWHelper, IDValidator
-│   │   └── Memory/               # MemoryArbiter actor, ResourceMonitor
+│   │   └── Memory/               # MemoryArbiter actor, MacBookResourceMonitor (thermal/memory/battery)
 │   ├── PrintCraftShop/
 │   │   ├── Database/             # AppDatabase (GRDB WAL + FTS5 migrations + SeedData)
 │   │   ├── Repositories/         # GRDBShopRepository (CRM, Kanban, Clone, Batch edits)
 │   │   ├── Pricing/              # TieredPricingCalculator, ReceiptFormatter
 │   │   └── Maintenance/          # SQLiteBackupService, DeliveredOrderPurgeService
 │   ├── PrintCraft2DEngine/
-│   │   ├── Geometry/             # UnitConverter (mm <-> pt), PaperRegistry, CutMarksGenerator
-│   │   ├── Layout/               # GridSolver, MultiSizeMaxRectsSolver, SpecializedTemplateSolver, BatchCollector
+│   │   ├── Geometry/             # UnitConverter (mm <-> pt), PaperRegistry, CutMarksGenerator (manual cutting guides)
+│   │   ├── Layout/               # GridSolver, MultiSizeMaxRectsSolver (guillotine corridors), SpecializedTemplateSolver, BatchCollector
 │   │   ├── Imaging/              # DpiAnalyzer, CoreImageAdjustmentPipeline, ColorSyncSoftProofing, PdfPageExtractor
-│   │   ├── Printing/             # StreamingPdfExporter, DirectPrintManager, CalibrationTestSheetGenerator
+│   │   ├── Printing/             # StreamingPdfExporter (dual-tone cut marks + margin labels), DirectPrintManager, CalibrationTestSheetGenerator
 │   │   └── Resources/SeasonalFrames/ # 50 Seasonal/Christmas Vector & Overlay Templates (shared by Canvas & PDF export)
 │   ├── PrintCraftAI/
 │   │   ├── Upscalers/            # FastBatchCoreMLUpscaler, SeedVR2MLXUpscaler, LabColorMatcher
 │   │   ├── Background/           # SegmentationRunner (CoreML/ONNX cho bước 2D/3D)
 │   │   └── ModelHub/             # ModelCatalog, Sha256VerifiedDownloader
-│   ├── PrintCraft3DBridge/       # [Phase 1: Seam + Env/Catalog check; Phase 2: uv worker; Phase 3: C++ Manifold]
-│   │   ├── Contracts/            # Generation3DWorkerProtocol, MeshPrintPrepProtocol
+│   ├── PrintCraft3DBridge/       # [Phase 1: Seam + Env/Catalog check; Phase 2: Gemini Studio + uv worker; Phase 3: C++ Manifold]
+│   │   ├── Contracts/            # GeminiCreativeStudioProtocol, Generation3DWorkerProtocol, Studio3DPipelineProtocol, MeshPrintPrepProtocol
 │   │   └── Catalog/              # OpenSourceMacOS3DModelCatalog
 │   └── PrintCraftApp/
-│       ├── App/                  # PrintCraftStudioApp, NavigationShell, OnboardingOverlay
-│       ├── PhotoStudio2D/        # 4-Step Workspace, Canvas1to1View, CropPanOverlay, ColorPanel, AIUpscaleCompareView
+│       ├── App/                  # PrintCraftStudioApp (Light/Dark + VI default/EN), NavigationShell, OnboardingOverlay
+│       ├── PhotoStudio2D/        # 4-Step Workspace, Canvas1to1View (white paper in Dark/Light), CropPanOverlay, ColorPanel, AIUpscaleCompareView
 │       ├── ShopOps/              # KanbanBoardView, CustomerCRMView, PricingConfigView, PresetManagerView
 │       ├── Printers/             # PrinterCalibrationView, ICCProfilePickerView
-│       ├── ModelHubUI/           # UnifiedModelHubView (2D SeedVR2/CoreML + Phase 2 3D catalog)
-│       ├── Studio3DPreview/      # Honest Phase 2/3 roadmap workspace + Model readiness status
-│       └── Resources/            # AppIcon, CoreML baseline weights
+│       ├── ModelHubUI/           # UnifiedModelHubView (2D SeedVR2/CoreML + Phase 2 Gemini/3D catalog)
+│       ├── Studio3DPreview/      # Honest Phase 2/3 roadmap workspace (Gemini Creative + full form3d parity + Manifold preview)
+│       └── Resources/            # AppIcon, Localizable.xcstrings (vi default + en), CoreML baseline weights
 ├── Tests/
 │   ├── PrintCraftCoreTests/
 │   ├── PrintCraftShopTests/

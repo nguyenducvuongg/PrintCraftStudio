@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Xây dựng hoàn chỉnh ứng dụng macOS bản địa **PrintCraft Studio** Giai đoạn 1 gồm **Shop Ops Core** (SQLite WAL+FTS5 Zero-BLOB CRM, Kanban 4 cột, bảng giá bậc thang, Preset, sao lưu/dọn rác, Model Hub) và trọn vẹn **2D Photo Print Studio** (dàn 1.000 ảnh 6×9 cm → 112 tờ A4 trong `<= 2 phút`, Multi-size 76–91%, Ảnh thẻ 3×4, Polaroid Mini 54×86 & 6×9, Photobooth, 50 khung mùa vụ, chỉnh ảnh không phá hủy, PDF vector thiệp mời, cảnh báo mờ `< 200 DPI`, làm nét AI 2 mức gồm `SeedVR2`, xuất PDF 300 DPI `sRGB/CMYK`, căn lề 4 cạnh & in trực tiếp 1:1).
+**Goal:** Xây dựng hoàn chỉnh ứng dụng macOS bản địa **PrintCraft Studio** Giai đoạn 1 gồm **Shop Ops Core** (SQLite WAL+FTS5 Zero-BLOB CRM, Kanban 4 cột, bảng giá bậc thang, Preset, sao lưu/dọn rác, Model Hub, **Apple HIG Light/Dark Mode giữ nền giấy trắng + Tiếng Việt mặc định ưu tiên/Tiếng Anh**, giám sát nhiệt/pin MacBook) và trọn vẹn **2D Photo Print Studio** (dàn 1.000 ảnh 6×9 cm → 112 tờ A4 trong `<= 2 phút`, Multi-size 76–91% với tối ưu cắt tay, **khổ ảnh & khổ giấy tùy biến + 4 kiểu đường cắt tối ưu cắt tay & nhãn lề**, Ảnh thẻ 3×4, Polaroid Mini 54×86 & 6×9, Photobooth, 50 khung mùa vụ, chỉnh ảnh không phá hủy, PDF vector thiệp mời, cảnh báo mờ `< 200 DPI`, làm nét AI 2 mức gồm `SeedVR2`, xuất PDF 300 DPI `sRGB/CMYK`, căn lề 4 cạnh & in trực tiếp 1:1).
 
-**Architecture:** Một Swift Package đa module (`PrintCraftCore`, `PrintCraftShop`, `PrintCraft2DEngine`, `PrintCraftAI`, `PrintCraft3DBridge`, `PrintCraftApp`) chạy thuần Swift 6.4+ (`SwiftUI` + `AppKit` + `CoreImage` Metal + `ColorSync` + `PDFKit` + `NSPrintOperation` + `GRDB.swift` + `CoreML` + `MLX-Swift`). Các phân hệ Giai đoạn 2 (Python `uv` AI 3D Worker) và Giai đoạn 3 (C++20 `Manifold` tách part/khớp/chốt làm sau cùng) chỉ tích hợp seam hợp đồng và danh mục Model Hub trung thực trong Giai đoạn 1.
+**Architecture:** Một Swift Package đa module (`PrintCraftCore`, `PrintCraftShop`, `PrintCraft2DEngine`, `PrintCraftAI`, `PrintCraft3DBridge`, `PrintCraftApp`) chạy thuần Swift 6.4+ (`SwiftUI` + `AppKit` + `CoreImage` Metal + `ColorSync` + `PDFKit` + `NSPrintOperation` + `GRDB.swift` + `CoreML` + `MLX-Swift`). Các phân hệ Giai đoạn 2 (Gemini Creative Studio kết nối Google One AI Pro/`agy` + Keychain API Key, kế thừa 100% quy trình 5-step/4-step `form3d` qua Python `uv` AI 3D Worker) và Giai đoạn 3 (C++20 `Manifold` tách part/khớp/chốt làm sau cùng) chỉ tích hợp seam hợp đồng và danh mục Model Hub trung thực trong Giai đoạn 1. Lộ trình 4 giai đoạn xem tại [docs/ROADMAP.md](file:///Users/nguyenducvuong/Documents/2-3D_printer_project/docs/ROADMAP.md).
 
 **Tech Stack:** macOS 15.0+ (`arm64`), Swift 6.4.2 (`swift-tools-version: 6.0`), `GRDB.swift` (SQLite WAL + FTS5), `MLX-Swift` (`SeedVR2-3B-mlx-int8` / `3B-fp16` / `7B-q4`), Apple `CoreML`, `CoreImage` (Metal), `ColorSync`, `PDFKit`, `NSPrintOperation`, `ImageIO`, `CryptoKit`, `Swift Testing` (`import Testing`).
 
@@ -16,7 +16,7 @@
 
 - **Platform & Hardware Floor**: macOS 15.0+ Apple Silicon (`arm64`), tối ưu cho **MacBook Pro M4 Pro (24 GB Unified Memory, 460 GB SSD)**.
 - **Memory & Streaming Bounds**: Xuất PDF lô **1.000 ảnh 60×90 mm → 112 tờ A4** phải hoàn tất `<= 120 giây` với đỉnh RSS `< 600 MB` (sử dụng `CGImageSourceCreateThumbnailAtIndex` + `autoreleasepool` từng trang).
-- **AI Memory Arbiter**: Tối đa **01 mô hình AI nặng** trên Unified Memory tại một thời điểm (`maxSafeAiBudgetGb = 17.5 GB` trên máy 24 GB); `SeedVR2-7B` bắt buộc bật `enableVaeTiling = true` và LAB color preservation.
+- **AI Memory Arbiter & MacBook Thermal Discipline**: Tối đa **01 mô hình AI nặng** trên Unified Memory tại một thời điểm (`maxSafeAiBudgetGb = 17.5 GB` trên máy 24 GB); `SeedVR2-7B` bắt buộc bật `enableVaeTiling = true` và LAB color preservation; `MacBookResourceMonitor` giảm tải nền khi `thermalState >= .serious`, áp lực bộ nhớ hoặc `isLowPowerModeEnabled`.
 - **Zero-BLOB Database & Bookmarks**: SQLite (`~/Library/Application Support/PrintCraftStudio/db/studio.sqlite`) tuyệt đối không lưu binary ảnh/PDF/mesh; ảnh khách hàng 2D mặc định lưu **macOS Security-Scoped Bookmarks** kèm thumbnail `~20 KB` ở `~/Library/Caches/PrintCraftStudio/thumbnails/`.
 - **Physical Print Fidelity**: `1 mm = 72.0 / 25.4 pt`, sai số kích thước hình học `<= 0.1 mm`; tràn lề kẹp ở `effectiveBleedMm = min(bleedMarginMm, gapBetweenPhotosMm / 2.0)`; in thẳng khóa `NSPrintInfo.scalingFactor = 1.0`; bù lề 4 cạnh bằng tịnh tiến cứng `shiftXMm = (offsetRightMm - offsetLeftMm) / 2.0`, `shiftYMm = (offsetTopMm - offsetBottomMm) / 2.0` không co giãn.
 - **Security Rules**: Không mở `CORS *`, không API nhận binary path tùy ý, regex whitelist `^ord_[a-zA-Z0-9_-]{8,40}$` / `^proj_[0-9]{4}$` kiểm tra ranh giới đường dẫn, bắt buộc kiểm tra **SHA-256** mọi mô hình tải về, 0% ghi đè tệp ảnh gốc khách hàng.
@@ -30,6 +30,7 @@
 3. **Độ Chính Xác 1:1 mm, Tràn Lề Cạnh Nhau & Bù Lề 4 Cạnh Không Co Cỡ**: Lỗi nhân đôi dịch chuyển hoặc scale lệch làm sai cỡ ảnh thẻ 3×4 (`30.0 × 40.0 mm`); `bleed` không được đè lên ảnh kế bên — được khóa cứng bởi `PdfAccuracyAndCalibrationTests` (`MediaBox/TrimBox <= 0.1 mm`, `effectiveBleed`, `rigidShift`).
 4. **Dồn Khổ `Multi-Size` Quá Khổ Giấy, Xoay 90° (`10/10x15` & `10/A4`), và Lượt `Batch` Không Tính Tiền Trùng**: Item lớn hơn vùng in không được lặp vô hạn; lượt in `batch` phải giữ `totalAmountVnd == 0` không cộng vào công nợ khách — được khóa cứng bởi `MultiSizeAndBatchTests.oversizeThrowsCleanError` & `TieredPricingTests.batchRunIsNonBillable`.
 5. **Tranh Chấp Bộ Nhớ `MemoryArbiter` & Lệch Màu `SeedVR2`**: Nạp model thứ hai phải tự xả model rỗi trước và xóa cache GPU; hủy ngang `Task` phải giải phóng slot; `SeedVR2` phải giữ nguyên màu trung bình LAB — được khóa cứng bởi `MemoryArbiterTests.secondHeavyModelEvictsIdleSlot` & `UpscalerAndPdfExtractTests.labColorPreservationMatchesSource`.
+6. **Đường Cắt Tay Tối Ưu, Khổ Tùy Biến & Màu Giấy Trắng Trong Dark Mode**: Đường cắt thẳng xuyên mép (`fullThroughLines`) không bao giờ vẽ đè lên ruột ảnh; `sharedCutLines` khi `gap == 0` không vẽ trùng nét; vạch ngoài lề giữ đủ dấu cắt sau nhát cắt đầu; tờ giấy xem trước `Canvas1to1View` luôn giữ sắc trắng `#FFFFFF` khi chuyển Dark Mode và ngôn ngữ khởi động ưu tiên Tiếng Việt — được khóa cứng bởi `GridAndBasicLayoutTests.customPaperAndOptimalHandCutLinesAvoidPhotoInteriors` & `LocalizationAndAppearanceTests.vietnameseDefaultAndWhitePaperSurfaceAcrossThemes`.
 
 ---
 
@@ -46,14 +47,16 @@ Sources/
 │   │   ├── PrintOrder.swift
 │   │   ├── OrderPhotoItem.swift
 │   │   ├── ShopCatalogEntities.swift     # ServiceItem, OrderAddonItem, PrintPreset, PrinterConfiguration, PrintTemplate
-│   │   └── AIAnd3DEntities.swift         # InstalledAIModel, Order3DMetadata
+│   │   ├── AIAnd3DEntities.swift         # InstalledAIModel, Order3DMetadata
+│   │   └── AppPreferences.swift          # AppearanceMode (Light/Dark/System), AppLanguage (vi default/en), GeminiConnectorMode, CloudPrivacyConsent
 │   ├── Storage/
 │   │   ├── IDValidator.swift
 │   │   ├── StoragePaths.swift
 │   │   ├── SecurityScopedBookmarkService.swift
 │   │   └── APFSCoWHelper.swift
 │   └── Memory/
-│       └── MemoryArbiter.swift
+│       ├── MemoryArbiter.swift
+│       └── MacBookResourceMonitor.swift  # ProcessInfo.thermalState, MemoryPressure, LowPowerMode throttle
 ├── PrintCraftShop/
 │   ├── Database/
 │   │   ├── AppDatabase.swift
@@ -94,12 +97,16 @@ Sources/
 │       ├── FastBatchCoreMLUpscaler.swift
 │       └── SeedVR2MLXUpscaler.swift
 ├── PrintCraft3DBridge/
-│   ├── Contracts/Seam3DProtocols.swift
+│   ├── Contracts/
+│   │   ├── Seam3DProtocols.swift
+│   │   └── GeminiCreativeSeam.swift      # GeminiConnectorMode (agy Google One AI Pro / Keychain API Key) & PrintStylePreset
 │   └── Catalog/OpenSourceMacOS3DModelCatalog.swift
 └── PrintCraftApp/
     ├── App/
     │   ├── PrintCraftStudioApp.swift
     │   └── NavigationShellView.swift
+    ├── Resources/
+    │   └── Localizable.xcstrings         # Vietnamese (default priority) & English strings
     ├── PhotoStudio2D/
     │   ├── PhotoWorkspaceView.swift
     │   ├── Canvas1to1View.swift
@@ -175,7 +182,7 @@ git commit -m "chore: scaffold PrintCraft Studio Swift 6 multi-target package"
 
 ---
 
-### Task 2: Domain Models, Enums & Canonical Field Validation (`PrintCraftCore`)
+### Task 2: Domain Models, Enums, `AppPreferences` & Canonical Field Validation (`PrintCraftCore`)
 
 **Files:**
 - Create: `Sources/PrintCraftCore/Models/ShopEnums.swift`
@@ -184,10 +191,11 @@ git commit -m "chore: scaffold PrintCraft Studio Swift 6 multi-target package"
 - Create: `Sources/PrintCraftCore/Models/OrderPhotoItem.swift`
 - Create: `Sources/PrintCraftCore/Models/ShopCatalogEntities.swift`
 - Create: `Sources/PrintCraftCore/Models/AIAnd3DEntities.swift`
+- Create: `Sources/PrintCraftCore/Models/AppPreferences.swift`
 - Test: `Tests/PrintCraftCoreTests/DomainModelsValidationTests.swift`
 
 **Interfaces:**
-- Produces: `Sendable`, `Codable`, `Equatable`, `Identifiable` structs & enums matching `specs/001-unified-studio-2d-mvp/data-model.md` (`Customer`, `PrintOrder`, `OrderPhotoItem`, `OrderAddonItem`, `ServiceItem`, `PrintPreset`, `PrinterConfiguration`, `PrintTemplate`, `InstalledAIModel`, `Order3DMetadata`, `OrderStatus`, `PaymentStatus`, `OrderKind`, `LayoutMode`, `PaperSize`, `PrintColorSpace`, `PricingUnit`, `BorderStyle`, `ColorPresetName`, `AIEnhancementModelKind`, `AIModelRuntime`, `AIModelInstallStatus`).
+- Produces: `Sendable`, `Codable`, `Equatable`, `Identifiable` structs & enums matching `specs/001-unified-studio-2d-mvp/data-model.md` (`Customer`, `PrintOrder`, `OrderPhotoItem`, `OrderAddonItem`, `ServiceItem`, `PrintPreset`, `PrinterConfiguration`, `PrintTemplate`, `InstalledAIModel`, `Order3DMetadata`, `AppPreferences`, `OrderStatus`, `PaymentStatus`, `OrderKind`, `LayoutMode`, `PaperSize`, `CutLineStyle`, `CutLineContrastMode`, `AppearanceMode`, `AppLanguage`, `GeminiConnectorMode`, `PrintColorSpace`, `PricingUnit`, `BorderStyle`, `ColorPresetName`, `AIEnhancementModelKind`, `AIModelRuntime`, `AIModelInstallStatus`).
 
 - [ ] **Step 1: Write the failing test**
 
@@ -211,6 +219,18 @@ import Testing
     let shift = config.rigidCenteringShiftMm()
     #expect(abs(shift.dxMm - (-1.0)) < 0.001)
     #expect(abs(shift.dyMm - 1.0) < 0.001)
+}
+
+@Test func appPreferencesDefaultToVietnameseAndPrivacyProtectedLocalFirst() {
+    let prefs = AppPreferences.defaultPreferences
+    #expect(prefs.language == .vietnamese)
+    #expect(prefs.appearanceMode == .system)
+    #expect(prefs.respectLowPowerMode == true)
+    #expect(prefs.geminiConnectorMode == .disabled)
+    #expect(prefs.cloudPrivacyConsentRequired == true)
+    let order = PrintOrder.fixture()
+    #expect(order.cutLineStyle == .marginTicks)
+    #expect(order.manualCutOptimization == true)
 }
 ```
 
@@ -308,10 +328,11 @@ git commit -m "feat(core): add ID path-traversal guard, storage paths, bookmarks
 
 ---
 
-### Task 4: `MemoryArbiter` Actor for 24 GB Unified Memory (`PrintCraftCore`)
+### Task 4: `MemoryArbiter` & `MacBookResourceMonitor` for 24 GB Unified Memory (`PrintCraftCore`)
 
 **Files:**
 - Create: `Sources/PrintCraftCore/Memory/MemoryArbiter.swift`
+- Create: `Sources/PrintCraftCore/Memory/MacBookResourceMonitor.swift`
 - Test: `Tests/PrintCraftCoreTests/MemoryArbiterTests.swift`
 
 **Interfaces:**
@@ -319,10 +340,12 @@ git commit -m "feat(core): add ID path-traversal guard, storage paths, bookmarks
   - `public actor MemoryArbiter` with `acquireSlot(for: InstalledAIModel, unloadHandler: @escaping @Sendable () async -> Void) async throws -> AIModelLease`
   - `releaseSlot(_ lease: AIModelLease) async`
   - `unloadAllIdleModels() async`
+  - `public actor MacBookResourceMonitor` (`recommendedMaxConcurrentExports(thermalState:lowPowerModeEnabled:memoryPressure:)`).
 
 - [ ] **Step 1: Write the failing test (Review Focus #5)**
 
 ```swift
+import Foundation
 import Testing
 @testable import PrintCraftCore
 
@@ -347,6 +370,11 @@ import Testing
     await #expect(throws: AIResourceError.exceedsSafeMemoryBudget) {
         _ = try await arbiter.acquireSlot(for: tooLarge) {}
     }
+
+    let throttled = MacBookResourceMonitor.recommendedBackgroundConcurrency(
+        thermalState: .serious, lowPowerModeEnabled: true, memoryPressureWarning: false
+    )
+    #expect(throttled == 1)
 }
 ```
 
@@ -612,12 +640,44 @@ import Testing
     let config = LayoutSheetConfiguration(
         paperSize: .a4, customPaperDimensionsMm: nil, layoutMode: .grid,
         marginMm: EdgeInsetsMm(all: 5.0), gapBetweenPhotosMm: 3.0,
-        bleedMarginMm: 1.5, hasCutLines: true, allowRotation: true, suggestEmptySlotGifts: false
+        bleedMarginMm: 1.5, hasCutLines: true, cutLineStyle: .marginTicks,
+        cutLineThicknessPt: 0.35, cutLineContrastMode: .highContrastDualTone,
+        manualCutOptimization: true, showMarginCutLabels: true,
+        allowRotation: true, suggestEmptySlotGifts: false
     )
     let result = try GridSolver().solve(items: items, config: config)
     #expect(result.totalPlacedPhotos == 1000)
     #expect(result.totalSheetCount == 112) // 9 photos per sheet -> 111*9 + 1
     #expect(result.sheets[0].slots.count == 9)
+}
+
+@Test func customPaperAndOptimalHandCutLinesAvoidPhotoInteriors() throws {
+    let customItems = [OrderPhotoItem.fixture(id: "card", photoWidthMm: 63.0, photoHeightMm: 88.0, quantity: 4)]
+    let throughCfg = LayoutSheetConfiguration(
+        paperSize: .custom, customPaperDimensionsMm: SizeMm(width: 145.0, height: 195.0),
+        layoutMode: .grid, marginMm: EdgeInsetsMm(all: 6.0), gapBetweenPhotosMm: 3.0,
+        bleedMarginMm: 0.0, hasCutLines: true, cutLineStyle: .fullThroughLines,
+        cutLineThicknessPt: 0.35, cutLineContrastMode: .highContrastDualTone,
+        manualCutOptimization: true, showMarginCutLabels: true,
+        allowRotation: false, suggestEmptySlotGifts: false
+    )
+    let res = try GridSolver().solve(items: customItems, config: throughCfg)
+    #expect(res.totalSheetCount == 1)
+    #expect(res.sheets[0].paperDimensionsMm == SizeMm(width: 145.0, height: 195.0))
+    #expect(res.sheets[0].straightCutLineCount >= 4)
+    // Review Focus #6: fullThroughLines must never cross inside any photo trim frame
+    for seg in res.cutMarksPerSheet[0] {
+        for slot in res.sheets[0].slots {
+            #expect(!slot.frameMm.strictlyContainsInterior(segment: seg))
+        }
+    }
+    // Deduplicated sharedCutLines when gap == 0 (3x4 49/A4)
+    let id49 = try SpecializedTemplateSolver.solveID3x4(
+        items: [OrderPhotoItem.fixture(id: "id", photoWidthMm: 30, photoHeightMm: 40, quantity: 49)],
+        paperSize: .a4, borderlessMax49: true
+    )
+    let verticalSeams = Set(id49.cutMarksPerSheet[0].filter { abs($0.startMm.xMm - $0.endMm.xMm) < 0.01 }.map { Int(($0.startMm.xMm * 100).rounded()) })
+    #expect(verticalSeams.count == id49.cutMarksPerSheet[0].filter { abs($0.startMm.xMm - $0.endMm.xMm) < 0.01 }.count)
 }
 ```
 
@@ -628,7 +688,7 @@ Expected: FAIL.
 
 - [ ] **Step 3: Implement `GeometryTypes`, `CutMarksGenerator` & `BasicLayoutSolvers`**
 
-Tính bước lưới `pitch = trimSize + gap`, sinh `bleedFrameMm` giới hạn trong `min(bleedMarginMm, gap / 2.0)` trên cạnh trong và `min(bleedMarginMm, margin)` trên cạnh ngoài; hỗ trợ `BatchCollector` gán `originOrderId`.
+Tính bước lưới `pitch = trimSize + gap`, sinh `bleedFrameMm` giới hạn trong `min(bleedMarginMm, gap / 2.0)` trên cạnh trong và `min(bleedMarginMm, margin)` trên cạnh ngoài; cài đặt đủ 4 kiểu đường cắt tay (`marginTicks`, `fullThroughLines` trừ bỏ đoạn đi xuyên ruột ảnh, `sharedCutLines` khử trùng lặp khi `gap == 0`, `cornerTicks`), tính `straightCutLineCount` và hỗ trợ `BatchCollector` gán `originOrderId`.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -671,11 +731,15 @@ import Testing
     let cfg = LayoutSheetConfiguration(
         paperSize: .a4, customPaperDimensionsMm: nil, layoutMode: .multiSize,
         marginMm: EdgeInsetsMm(all: 4.0), gapBetweenPhotosMm: 2.0,
-        bleedMarginMm: 1.0, hasCutLines: true, allowRotation: true, suggestEmptySlotGifts: true
+        bleedMarginMm: 1.0, hasCutLines: true, cutLineStyle: .marginTicks,
+        cutLineThicknessPt: 0.35, cutLineContrastMode: .highContrastDualTone,
+        manualCutOptimization: true, showMarginCutLabels: true,
+        allowRotation: true, suggestEmptySlotGifts: true
     )
     let res = try MultiSizeMaxRectsSolver().solve(items: mixedItems, config: cfg)
     #expect(res.totalSheetCount == 1)
     #expect(res.paperUtilizationPercent >= 76.0 && res.paperUtilizationPercent <= 91.0)
+    #expect(res.sheets[0].straightCutLineCount > 0)
 
     let huge = [OrderPhotoItem.fixture(id: "oversize", photoWidthMm: 250, photoHeightMm: 320, quantity: 1)]
     #expect(throws: LayoutError.self) { _ = try MultiSizeMaxRectsSolver().solve(items: huge, config: cfg) }
@@ -807,7 +871,7 @@ import Testing
 @testable import PrintCraft2DEngine
 @testable import PrintCraftCore
 
-@Test func exportedPdfMediaBoxMatchesA4WithinPointOneMmAndAppliesRigidShift() async throws {
+@Test func exportedPdfMediaBoxMatchesA4AndCustomPaperWithinPointOneMmAndAppliesRigidShift() async throws {
     let layout = try SpecializedTemplateSolver.solveID3x4(
         items: [OrderPhotoItem.fixture(id: "id1", photoWidthMm: 30, photoHeightMm: 40, quantity: 49)],
         paperSize: .a4, borderlessMax49: true
@@ -825,6 +889,30 @@ import Testing
     #expect(abs((box.width / UnitConverter.pointsPerMm) - 210.0) <= 0.1)
     #expect(abs((box.height / UnitConverter.pointsPerMm) - 297.0) <= 0.1)
     #expect(abs(summary.appliedShiftMm.dxMm - (-1.0)) <= 0.01)
+
+    let customCfg = LayoutSheetConfiguration(
+        paperSize: .custom, customPaperDimensionsMm: SizeMm(width: 130.0, height: 190.0),
+        layoutMode: .grid, marginMm: EdgeInsetsMm(all: 6.0), gapBetweenPhotosMm: 2.0,
+        bleedMarginMm: 0.0, hasCutLines: true, cutLineStyle: .fullThroughLines,
+        cutLineThicknessPt: 0.35, cutLineContrastMode: .highContrastDualTone,
+        manualCutOptimization: true, showMarginCutLabels: true,
+        allowRotation: false, suggestEmptySlotGifts: false
+    )
+    let customLayout = try GridSolver().solve(
+        items: [OrderPhotoItem.fixture(id: "c1", photoWidthMm: 50, photoHeightMm: 70, quantity: 2)],
+        config: customCfg
+    )
+    let customOut = FileManager.default.temporaryDirectory.appendingPathComponent("test_custom_130x190.pdf")
+    defer { try? FileManager.default.removeItem(at: customOut) }
+    let customSummary = try await StreamingPdfExporter().exportLayoutToPdf(
+        layout: customLayout, itemsById: [:], resolvedSourceURLs: [:],
+        printerConfig: nil, applyPrinterCalibration: false,
+        outputPdfURL: customOut, targetDpi: 300, onProgress: { _ in }
+    )
+    let customBox = try #require(PDFDocument(url: customOut)?.page(at: 0)?.bounds(for: .mediaBox))
+    #expect(abs((customBox.width / UnitConverter.pointsPerMm) - 130.0) <= 0.1)
+    #expect(abs((customBox.height / UnitConverter.pointsPerMm) - 190.0) <= 0.1)
+    #expect(customSummary.marginLabelsOverlapAnyPhotoSlot == false)
 }
 
 @Test func export1000Photos6x9StaysUnderMemoryAndTimeBudget() async throws {
@@ -950,15 +1038,16 @@ git commit -m "feat(ai): add SHA-256 Model Hub, Core ML fast upscaler, and MLX-S
 
 ---
 
-### Task 13: Phase 2/3 Bridge Seam & MacOS 3D Model Catalog (`PrintCraft3DBridge`)
+### Task 13: Phase 2/3 Bridge Seam (`form3d` Parity + Gemini AI Pro) & MacOS 3D Model Catalog (`PrintCraft3DBridge`)
 
 **Files:**
 - Create: `Sources/PrintCraft3DBridge/Contracts/Seam3DProtocols.swift`
+- Create: `Sources/PrintCraft3DBridge/Contracts/GeminiCreativeSeam.swift`
 - Create: `Sources/PrintCraft3DBridge/Catalog/OpenSourceMacOS3DModelCatalog.swift`
 - Test: `Tests/PrintCraft3DBridgeTests/SeamContractTests.swift`
 
 **Interfaces:**
-- Produces: `Model3DEngineKind`, `Generation3DWorkerProtocol`, `MeshPrintPrepProtocol`, `CutRegion`, `ConnectorKind`, `JointKind`, `OpenSourceMacOS3DModelCatalog`, `Environment3DProbe` (read-only check for `uv` and Xcode C++ toolchain).
+- Produces: `Model3DEngineKind`, `Studio3DStep`, `TurnaroundSheetCalibration`, `ViewportShadingMode`, `OrthoCameraView`, `GeminiConnectorMode`, `PrintStylePreset`, `CloudPrivacyConsentToken`, `GeminiCreativeStudioProtocol`, `Generation3DWorkerProtocol`, `MeshPrintPrepProtocol`, `CutRegion`, `ConnectorKind`, `JointKind`, `OpenSourceMacOS3DModelCatalog`, `Environment3DProbe` (read-only check for `uv`, Xcode C++, and optional `agy` CLI path).
 
 - [ ] **Step 1: Write the failing test**
 
@@ -974,6 +1063,10 @@ import Testing
     #expect(engines.contains { $0.engine == .trellis512 })
     let probe = await Environment3DProbe.current().checkEnvironment()
     #expect(probe.isRemoteColabEnabledByDefault == false)
+    #expect(Studio3DStep.allCases.count == 5)
+    #expect(PrintStylePreset.allCases.contains(.turnaround2x2Ortho))
+    #expect(PrintStylePreset.allCases.contains(.chibiVinylToy))
+    #expect(GeminiConnectorMode.allCases.contains(.agyGoogleOnePro))
 }
 ```
 
@@ -982,7 +1075,7 @@ import Testing
 Run: `swift test --filter SeamContractTests`  
 Expected: FAIL.
 
-- [ ] **Step 3: Implement `Seam3DProtocols` & `OpenSourceMacOS3DModelCatalog`**
+- [ ] **Step 3: Implement `Seam3DProtocols`, `GeminiCreativeSeam` & `OpenSourceMacOS3DModelCatalog`**
 
 Khớp chính xác [Future3DSeamContract.md](file:///Users/nguyenducvuong/Documents/2-3D_printer_project/specs/001-unified-studio-2d-mvp/contracts/Future3DSeamContract.md).
 
@@ -995,15 +1088,16 @@ Expected: PASS.
 
 ```bash
 git add Sources/PrintCraft3DBridge Tests/PrintCraft3DBridgeTests
-git commit -m "feat(3d-bridge): add Phase 2/3 seam protocols and macOS open-source 3D model catalog"
+git commit -m "feat(3d-bridge): add Phase 2/3 form3d parity, Gemini AI Pro seam protocols, and macOS 3D catalog"
 ```
 
 ---
 
-### Task 14: Bundled 50 Seasonal Frames + Unified SwiftUI/AppKit Interface (`PrintCraftApp`)
+### Task 14: Bundled 50 Seasonal Frames, VI/EN Localization, Light/Dark Apple HIG UI (`PrintCraftApp`)
 
 **Files:**
 - Create: `Sources/PrintCraft2DEngine/Resources/SeasonalFrames/` (50 vector/PNG assets với đủ 8 mẫu Giáng sinh chủ đạo) & `SeasonalFrameBundle.swift`
+- Create: `Sources/PrintCraftApp/Resources/Localizable.xcstrings` (`defaultLocalization: "vi"` + full `"en"` translations)
 - Create: `Sources/PrintCraftApp/App/{PrintCraftStudioApp,NavigationShellView}.swift`
 - Create: `Sources/PrintCraftApp/PhotoStudio2D/{PhotoWorkspaceView,Canvas1to1View,LayoutConfigSidebarView,TemplateGalleryView,CropPanOverlayView,ColorAdjustmentPanelView,AIUpscaleCompareView}.swift`
 - Create: `Sources/PrintCraftApp/ShopOps/{KanbanBoardView,CustomerCRMView,PricingConfigView,StorageBackupSettingsView}.swift`
@@ -1011,31 +1105,45 @@ git commit -m "feat(3d-bridge): add Phase 2/3 seam protocols and macOS open-sour
 - Create: `Sources/PrintCraftApp/ModelHubUI/UnifiedModelHubView.swift`
 - Create: `Sources/PrintCraftApp/Studio3DPreview/Studio3DPreviewView.swift`
 - Test: `Tests/PrintCraft2DEngineTests/SeasonalFrameBundleTests.swift`
+- Test: `Tests/PrintCraftCoreTests/LocalizationAndAppearanceTests.swift`
 
 **Interfaces:**
-- Consumes: `GRDBShopRepository`, `LayoutSolverProtocol`, `StreamingPdfExporter`, `DirectPrintManager`, `CoreImageAdjustmentPipeline`, `SeedVR2MLXUpscaler`, `FastBatchCoreMLUpscaler`, `Sha256VerifiedDownloader`, `OpenSourceMacOS3DModelCatalog`, `SeasonalFrameBundle`
-- Produces: Full native macOS desktop UI (4-step 2D workflow, Onboarding overlay, 1:1 interactive canvas w/ drag-swap & empty-slot gift suggestion, crop/pan + color + SeedVR2 split slider, Kanban/CRM/Pricing/Presets/Backup-Purge, Printer Calibration & ICC Soft Proofing, Model Hub, and honest Phase 2/3 3D Studio roadmap view).
+- Consumes: `GRDBShopRepository`, `LayoutSolverProtocol`, `StreamingPdfExporter`, `DirectPrintManager`, `CoreImageAdjustmentPipeline`, `SeedVR2MLXUpscaler`, `FastBatchCoreMLUpscaler`, `Sha256VerifiedDownloader`, `OpenSourceMacOS3DModelCatalog`, `SeasonalFrameBundle`, `AppPreferences`, `MacBookResourceMonitor`
+- Produces: Full Apple HIG macOS desktop UI (`NavigationSplitView`, vibrancy, `.inspector`, Light/Dark/System theme giữ nền tờ giấy 1:1 màu trắng `#FFFFFF`, Tiếng Việt ưu tiên mặc định & Tiếng Anh chuyển đổi tức thì, 4-step 2D workflow, Onboarding overlay, custom paper/frame + manual hand-cut line controls, Crop/Pan + color + SeedVR2 split slider, Kanban/CRM/Pricing/Presets/Backup-Purge, Printer Calibration & ICC Soft Proofing, Model Hub, và màn hình Phase 2/3 3D Studio + Gemini Creative roadmap trung thực).
 
-- [ ] **Step 1: Create `SeasonalFrameBundleTests` ensuring all 50 resource assets load**
+- [ ] **Step 1: Create `SeasonalFrameBundleTests` and `LocalizationAndAppearanceTests` (Review Focus #6)**
 
 ```swift
+import Foundation
 import Testing
 @testable import PrintCraft2DEngine
+@testable import PrintCraftCore
 
 @Test func all50SeasonalFrameResourcesExistInBundle() {
     #expect(SeasonalFrameBundle.allFrameIDs.count == 50)
     #expect(SeasonalFrameBundle.overlayURL(forFrameId: "tpl_xmas_snow_ice") != nil)
 }
+
+@Test func vietnameseDefaultAndWhitePaperSurfaceAcrossThemes() throws {
+    let prefs = AppPreferences.defaultPreferences
+    #expect(prefs.language == .vietnamese)
+    #expect(CanvasSurfacePolicy.sheetPaperHexColor(for: .dark) == "#FFFFFF")
+    #expect(CanvasSurfacePolicy.sheetPaperHexColor(for: .light) == "#FFFFFF")
+    let catalogURL = URL(fileURLWithPath: "Sources/PrintCraftApp/Resources/Localizable.xcstrings")
+    let data = try Data(contentsOf: catalogURL)
+    let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+    #expect((json?["sourceLanguage"] as? String) == "vi")
+}
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [ ] **Step 2: Run tests to verify they fail**
 
-Run: `swift test --filter all50SeasonalFrameResourcesExistInBundle`  
+Run: `swift test --filter "all50SeasonalFrameResourcesExistInBundle|vietnameseDefaultAndWhitePaperSurfaceAcrossThemes"`  
 Expected: FAIL.
 
-- [ ] **Step 3: Bundle the 50 seasonal frames and build all `PrintCraftApp` SwiftUI/AppKit views**
+- [ ] **Step 3: Bundle the 50 seasonal frames, create `Localizable.xcstrings` (`vi`/`en`), and build all `PrintCraftApp` Apple HIG SwiftUI/AppKit views**
 
-Đảm bảo `Canvas1to1View` hỗ trợ zoom 1:1 theo tỷ lệ DPI màn hình, drag-to-swap slot, double-click mở `CropPanOverlayView`, `AIUpscaleCompareView` có thanh trượt Trước/Sau + chọn tier Nhanh vs SeedVR2, và `DirectPrintManager` luôn hiện nhắc nhở in thử 1 tờ trước khi chạy hàng loạt.
+Đảm bảo `Canvas1to1View` hỗ trợ zoom 1:1 theo tỷ lệ DPI màn hình và giữ nền tờ giấy `#FFFFFF` trong cả Light & Dark Mode, drag-to-swap slot, chọn 4 kiểu đường cắt tay + hiển thị nét hai tông, double-click mở `CropPanOverlayView`, `AIUpscaleCompareView` có thanh trượt Trước/Sau + chọn tier Nhanh vs SeedVR2, và `DirectPrintManager` luôn hiện nhắc nhở in thử 1 tờ trước khi chạy hàng loạt.
 
 - [ ] **Step 4: Build entire app target & pass full test suite**
 
@@ -1045,8 +1153,8 @@ Expected: PASS (0 errors, toàn bộ test các target xanh).
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Sources/PrintCraftApp
-git commit -m "feat(app): build PrintCraft Studio unified SwiftUI/AppKit macOS interface and 50 seasonal frames"
+git add Sources/PrintCraft2DEngine/Resources Sources/PrintCraftApp Tests/PrintCraft2DEngineTests Tests/PrintCraftCoreTests
+git commit -m "feat(app): build Apple HIG macOS UI (Light/Dark + VI/EN) and 50 seasonal frames"
 ```
 
 ---
@@ -1087,6 +1195,6 @@ git commit -m "chore(release): add macOS arm64 DMG packaging script and update k
 
 ---
 
-## Roadmap Beyond Phase 1 (Separate Subsequent Plans)
-- **Phase 2 Plan (`002-3d-generation-and-model-hub`)**: Python `uv` on-demand worker (Unix socket `0600`), Lite/Prompt Studio 3D workflows, Apple Silicon open-source 3D models (`Hunyuan3D-2mini/2mv`, `TripoSR`, `TripoSG`, `Pixal3D-MLX`, `TRELLIS`), SceneKit/Metal 120Hz viewport, 3D pricing (`perHeightMm` / `perVolumeCm3`).
+## Roadmap Beyond Phase 1 (Separate Subsequent Plans — Details in [docs/ROADMAP.md](file:///Users/nguyenducvuong/Documents/2-3D_printer_project/docs/ROADMAP.md))
+- **Phase 2 Plan (`002-gemini-creative-and-3d-studio`)**: Gemini Creative Studio (tận dụng gói Google One AI Pro qua `agy` CLI chọn bằng `NSOpenPanel` + tùy chọn Gemini API Key trong macOS Keychain, opt-in privacy gate, `< 50 MB` RAM) cho tạo/sửa/chuyển phong cách in 2D & 3D + kế thừa 100% `form3d` (Studio 5 bước, Lite 4 bước có Interactive Crosshair & height/baseline normalize & hoán đổi 4 góc, Replay/Demo, Project Drawer `proj_XXXX`, Background Jobs, Python `uv` on-demand worker qua Unix socket `0600`, Apple Silicon 3D Model Hub, SceneKit/Metal 120Hz viewport, giá 3D `perHeightMm`/`perVolumeCm3`).
 - **Phase 3 Plan (`003-3d-manifold-print-prep` — Final Phase)**: C++20 `Manifold` static integration via Swift C++ Interop for `scopedBoundingBox` & plane part splitting, radial-tolerance dowels/dovetails exported flat on `Z = 0`, thin-wall blocking checks, and atomic articulated joints.
