@@ -1,0 +1,33 @@
+# Swift / Xcode
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.moved-aside
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.dmg
+*.app
+
+# Python / AI Worker / Models / Outputs
+.venv/
+__pycache__/
+*.pyc
+models/
+outputs/
+projects/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Agent local secrets
+.gemini/
+
+# Graphify transient working files (keep graph.json, GRAPH_REPORT.md, graph.html, wiki/)
+graphify-out/.graphify_*
+graphify-out/cache/
