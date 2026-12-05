@@ -42,6 +42,7 @@ public actor MemoryArbiter {
     private var loadedHeavyModelId: String?
     private var loadedHeavyUnloadHandler: (@Sendable () async -> Void)?
     private var idleUnloadTask: Task<Void, Never>?
+    private var idleUnloadGeneration: UInt64 = 0
     private var isTransitioningHeavySlot = false
 
     private var activeLightweightSlots: [UUID: (modelId: String, unloadHandler: @Sendable () async -> Void)] = [:]
@@ -59,12 +60,20 @@ public actor MemoryArbiter {
         self.idleTimeoutSeconds = idleTimeoutSeconds.isFinite ? max(0.0, idleTimeoutSeconds) : 60.0
     }
 
+    deinit {
+        idleUnloadTask?.cancel()
+    }
+
     public var currentLoadedHeavyModelId: String? {
         loadedHeavyModelId
     }
 
     public var hasActiveHeavyLease: Bool {
         activeHeavyLeaseId != nil
+    }
+
+    var currentIdleUnloadGenerationForTesting: UInt64 {
+        idleUnloadGeneration
     }
 
     /// Acquires an execution slot for `model`, evicting an idle heavy model if a different heavy model is cached.
@@ -93,8 +102,7 @@ public actor MemoryArbiter {
             throw AIResourceError.modelBusy
         }
 
-        idleUnloadTask?.cancel()
-        idleUnloadTask = nil
+        cancelIdleUnloadTimer()
 
         if let previousId = loadedHeavyModelId,
            previousId != model.modelId,
@@ -120,7 +128,8 @@ public actor MemoryArbiter {
     /// Releases an active lease, keeping the model warm until `idleTimeoutSeconds` or eviction.
     public func releaseSlot(_ lease: AIModelLease) async {
         guard lease.isHeavyModel else {
-            if let entry = activeLightweightSlots.removeValue(forKey: lease.id) {
+            if let entry = activeLightweightSlots.removeValue(forKey: lease.id),
+               !activeLightweightSlots.values.contains(where: { $0.modelId == entry.modelId }) {
                 idleLightweightHandlers[entry.modelId] = entry.unloadHandler
             }
             return
@@ -136,51 +145,64 @@ public actor MemoryArbiter {
 
     /// Immediately unloads all currently idle models and cancels any pending idle-unload timer.
     public func unloadAllIdleModels() async {
-        idleUnloadTask?.cancel()
-        idleUnloadTask = nil
+        cancelIdleUnloadTimer()
 
-        var handlers: [@Sendable () async -> Void] = []
-
+        var heavyHandlerToRun: (@Sendable () async -> Void)?
         if activeHeavyLeaseId == nil, !isTransitioningHeavySlot, let heavyHandler = loadedHeavyUnloadHandler {
             loadedHeavyModelId = nil
             loadedHeavyUnloadHandler = nil
-            handlers.append(heavyHandler)
+            heavyHandlerToRun = heavyHandler
         }
 
-        if !idleLightweightHandlers.isEmpty {
-            handlers.append(contentsOf: idleLightweightHandlers.values)
-            idleLightweightHandlers.removeAll()
+        let lightweightHandlers = Array(idleLightweightHandlers.values)
+        idleLightweightHandlers.removeAll()
+
+        if let heavyHandlerToRun {
+            isTransitioningHeavySlot = true
+            defer { isTransitioningHeavySlot = false }
+            await heavyHandlerToRun()
         }
 
-        for handler in handlers {
+        for handler in lightweightHandlers {
             await handler()
         }
     }
 
-    private func scheduleIdleUnload(forModelId modelId: String) {
+    private func cancelIdleUnloadTimer() {
         idleUnloadTask?.cancel()
+        idleUnloadTask = nil
+        idleUnloadGeneration &+= 1
+    }
+
+    private func scheduleIdleUnload(forModelId modelId: String) {
+        cancelIdleUnloadTimer()
+        let generation = idleUnloadGeneration
         let timeout = idleTimeoutSeconds
         idleUnloadTask = Task { [weak self] in
             if timeout > 0 {
                 try? await Task.sleep(for: .seconds(timeout))
             }
             guard !Task.isCancelled else { return }
-            await self?.performScheduledIdleUnloadIfMatching(modelId: modelId)
+            await self?.performScheduledIdleUnloadIfMatching(modelId: modelId, generation: generation)
         }
     }
 
-    private func performScheduledIdleUnloadIfMatching(modelId: String) async {
-        guard activeHeavyLeaseId == nil,
+    func performScheduledIdleUnloadIfMatching(modelId: String, generation: UInt64) async {
+        guard generation == idleUnloadGeneration,
+              activeHeavyLeaseId == nil,
               !isTransitioningHeavySlot,
               loadedHeavyModelId == modelId else {
             return
         }
 
         idleUnloadTask = nil
+        idleUnloadGeneration &+= 1
         loadedHeavyModelId = nil
         let handler = loadedHeavyUnloadHandler
         loadedHeavyUnloadHandler = nil
         if let handler {
+            isTransitioningHeavySlot = true
+            defer { isTransitioningHeavySlot = false }
             await handler()
         }
     }

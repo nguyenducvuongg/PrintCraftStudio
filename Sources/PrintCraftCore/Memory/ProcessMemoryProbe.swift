@@ -8,7 +8,8 @@ public enum ProcessMemoryProbe {
         return info.phys_footprint > 0 ? UInt64(info.phys_footprint) : UInt64(info.resident_size)
     }
 
-    /// Returns the memory growth in bytes above `baseline` measured using `residentBytes()`.
+    /// Returns the instantaneous memory growth in bytes above `baseline` (`current > baseline ? current - baseline : 0`).
+    /// Streaming callers should sample per iteration and take the maximum across iterations to capture transient peaks.
     public static func peakSince(baseline: UInt64) -> UInt64 {
         let current = residentBytes()
         return current > baseline ? current - baseline : 0

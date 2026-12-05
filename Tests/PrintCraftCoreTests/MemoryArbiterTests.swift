@@ -180,6 +180,119 @@ import Testing
     #expect(delta < 512 * 1024 * 1024)
 }
 
+@Test func slowHeavyUnloadBlocksConcurrentAcquireWithModelBusy() async throws {
+    actor SignalGate {
+        private var isOpen = false
+        private var waiters: [CheckedContinuation<Void, Never>] = []
+
+        func open() {
+            isOpen = true
+            let pending = waiters
+            waiters.removeAll()
+            pending.forEach { $0.resume() }
+        }
+
+        func wait() async {
+            guard !isOpen else { return }
+            await withCheckedContinuation { waiters.append($0) }
+        }
+    }
+
+    let unloadStarted = SignalGate()
+    let allowUnloadFinish = SignalGate()
+    let arbiter = MemoryArbiter(systemPhysicalMemoryGb: 24.0, maxSafeAiBudgetGb: 17.5, idleTimeoutSeconds: 60.0)
+    let seedVR2 = InstalledAIModel.fixture(id: "seedvr2-3b-mlx-int8", peakRamGb: 8.5)
+    let hunyuan = InstalledAIModel.fixture(id: "hunyuan3d-2mv-turbo", peakRamGb: 14.0)
+
+    let lease1 = try await arbiter.acquireSlot(for: seedVR2) {
+        await unloadStarted.open()
+        await allowUnloadFinish.wait()
+    }
+    await arbiter.releaseSlot(lease1)
+
+    let unloadTask = Task { await arbiter.unloadAllIdleModels() }
+    await unloadStarted.wait()
+
+    await #expect(throws: AIResourceError.modelBusy) {
+        _ = try await arbiter.acquireSlot(for: hunyuan) {}
+    }
+
+    await allowUnloadFinish.open()
+    await unloadTask.value
+
+    let lease2 = try await arbiter.acquireSlot(for: hunyuan) {}
+    await arbiter.releaseSlot(lease2)
+}
+
+@Test func staleIdleUnloadGenerationDoesNotEvictReacquiredModel() async throws {
+    actor UnloadCounter {
+        var count = 0
+        func increment() { count += 1 }
+    }
+
+    let counter = UnloadCounter()
+    let arbiter = MemoryArbiter(systemPhysicalMemoryGb: 24.0, maxSafeAiBudgetGb: 17.5, idleTimeoutSeconds: 60.0)
+    let model = InstalledAIModel.fixture(id: "seedvr2-3b-mlx-int8", peakRamGb: 8.5)
+
+    let lease1 = try await arbiter.acquireSlot(for: model) { await counter.increment() }
+    await arbiter.releaseSlot(lease1)
+    let staleGeneration = await arbiter.currentIdleUnloadGenerationForTesting
+
+    let lease2 = try await arbiter.acquireSlot(for: model) { await counter.increment() }
+    await arbiter.releaseSlot(lease2)
+    let currentGeneration = await arbiter.currentIdleUnloadGenerationForTesting
+    #expect(currentGeneration > staleGeneration)
+
+    await arbiter.performScheduledIdleUnloadIfMatching(modelId: model.modelId, generation: staleGeneration)
+    #expect(await counter.count == 0)
+    #expect(await arbiter.currentLoadedHeavyModelId == model.modelId)
+
+    await arbiter.performScheduledIdleUnloadIfMatching(modelId: model.modelId, generation: currentGeneration)
+    #expect(await counter.count == 1)
+    #expect(await arbiter.currentLoadedHeavyModelId == nil)
+}
+
+@Test func lightweightMultiLeaseWaitsForLastReleaseAndBoundariesHold() async throws {
+    actor UnloadCounter {
+        var count = 0
+        func increment() { count += 1 }
+    }
+
+    let counter = UnloadCounter()
+    let arbiter = MemoryArbiter(systemPhysicalMemoryGb: 24.0, maxSafeAiBudgetGb: 17.5)
+    let lightweight = InstalledAIModel.fixture(id: "bg-remove-lite", peakRamGb: 1.5)
+    let exactHeavy = InstalledAIModel.fixture(id: "heavy-2gb", peakRamGb: 2.0)
+    let secondHeavy = InstalledAIModel.fixture(id: "heavy-3gb", peakRamGb: 3.0)
+    let exactBudget = InstalledAIModel.fixture(id: "max-budget-17.5", peakRamGb: 17.5)
+    let overBudget = InstalledAIModel.fixture(id: "over-budget-17.51", peakRamGb: 17.51)
+
+    let lightLease1 = try await arbiter.acquireSlot(for: lightweight) { await counter.increment() }
+    let lightLease2 = try await arbiter.acquireSlot(for: lightweight) { await counter.increment() }
+    #expect(!lightLease1.isHeavyModel)
+
+    await arbiter.releaseSlot(lightLease1)
+    await arbiter.unloadAllIdleModels()
+    #expect(await counter.count == 0)
+
+    await arbiter.releaseSlot(lightLease2)
+    await arbiter.unloadAllIdleModels()
+    #expect(await counter.count == 1)
+
+    let heavyLease = try await arbiter.acquireSlot(for: exactHeavy) {}
+    #expect(heavyLease.isHeavyModel)
+    await #expect(throws: AIResourceError.modelBusy) {
+        _ = try await arbiter.acquireSlot(for: secondHeavy) {}
+    }
+    await arbiter.releaseSlot(heavyLease)
+
+    let budgetLease = try await arbiter.acquireSlot(for: exactBudget) {}
+    await arbiter.releaseSlot(budgetLease)
+
+    await #expect(throws: AIResourceError.exceedsSafeMemoryBudget) {
+        _ = try await arbiter.acquireSlot(for: overBudget) {}
+    }
+}
+
 private extension InstalledAIModel {
     static func fixture(
         id: String,
