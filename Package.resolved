@@ -1,0 +1,15 @@
+{
+  "originHash" : "807b6aab3b095210eaa9e9ba0601f51ddf5be712efcca24f78bbc99c47926a27",
+  "pins" : [
+    {
+      "identity" : "grdb.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/groue/GRDB.swift.git",
+      "state" : {
+        "revision" : "ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d",
+        "version" : "7.12.1"
+      }
+    }
+  ],
+  "version" : 3
+}
