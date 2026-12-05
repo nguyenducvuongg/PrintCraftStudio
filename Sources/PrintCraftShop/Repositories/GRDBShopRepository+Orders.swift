@@ -27,6 +27,10 @@ extension GRDBShopRepository {
         let normalizedItems = normalizeDraftItems(draft.items, orderId: validatedOrderId)
         let normalizedAddons = normalizeDraftAddons(draft.addons, orderId: validatedOrderId)
         let normalizedMeta3D = draft.metadata3D.map { normalizeMetadata3D($0, orderId: validatedOrderId) }
+        let shouldAutoPrice = !initialOrder.isInternalBatchRun
+            && initialOrder.layoutMode != .batch
+            && draft.totalAmountVnd <= 0
+            && hasBillablePricingInputs(order: initialOrder, items: normalizedItems, addons: normalizedAddons)
 
         return try await database.dbWriter.write { database in
             if let customerId = initialOrder.customerId,
@@ -46,10 +50,13 @@ extension GRDBShopRepository {
                 try normalizedMeta3D.insert(database)
             }
 
-            if !persistedOrder.isInternalBatchRun,
-               persistedOrder.totalAmountVnd == 0,
-               hasBillablePricingInputs(order: persistedOrder, items: normalizedItems, addons: normalizedAddons) {
-                _ = try Self.computeAndPersistOrderPricing(order: &persistedOrder, in: database, now: now)
+            if shouldAutoPrice {
+                _ = try Self.computeAndPersistOrderPricing(
+                    order: &persistedOrder,
+                    in: database,
+                    overridePaidAmountVnd: max(0, draft.paidAmountVnd),
+                    now: now
+                )
             } else {
                 try Self.recalculateCustomerCounters(customerId: persistedOrder.customerId, in: database, now: now)
             }
@@ -96,6 +103,9 @@ extension GRDBShopRepository {
                 throw ShopRepositoryError.orderNotFound(orderId)
             }
             order.status = status
+            if status != .delivered {
+                order.purgedAt = nil
+            }
             order.updatedAt = Date()
             try order.update(database)
             return order
@@ -111,7 +121,7 @@ extension GRDBShopRepository {
                 throw ShopRepositoryError.orderNotFound(orderId)
             }
             let now = Date()
-            if order.isInternalBatchRun {
+            if order.isInternalBatchRun || order.layoutMode == .batch {
                 order.paidAmountVnd = 0
                 order.unpaidAmountVnd = 0
                 order.paymentStatus = .paid
@@ -334,7 +344,7 @@ private extension GRDBShopRepository {
             arguments.append(customerId)
         }
         if !filter.includeInternalBatchRuns {
-            conditions.append("po.is_internal_batch_run = 0")
+            conditions.append("po.is_internal_batch_run = 0 AND po.layout_mode != 'batch'")
         }
         if let search = filter.searchText?.trimmingCharacters(in: .whitespacesAndNewlines),
            !search.isEmpty {

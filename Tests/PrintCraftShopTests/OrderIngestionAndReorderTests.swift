@@ -111,16 +111,17 @@ import Testing
         ]
     )
 
-    let adjustments = ColorAdjustmentValues(
+    var adjustments = ColorAdjustmentValues(
         brightness: 18.5,
         contrast: 12.0,
         temperature: -8.0,
         colorPreset: .brightSkin
     )
+    adjustments.brightness = 250.0
     let updated = try await repo.applyColorAdjustmentsToAllItems(orderId: created.order.id, adjustments: adjustments)
     #expect(updated.count == 2)
     for item in updated {
-        #expect(item.brightness == 18.5)
+        #expect(item.brightness == 100.0)
         #expect(item.contrast == 12.0)
         #expect(item.temperature == -8.0)
         #expect(item.colorPreset == .brightSkin)
@@ -180,15 +181,59 @@ import Testing
     }
 }
 
-@Test func kanbanFilterHandlesUnpaidSearchAndExcludesBatchRuns() async throws {
+@Test func createOrderAutoPricingPreservesUpfrontPaidAmountAndDebt() async throws {
     let repo = GRDBShopRepository(database: try AppDatabase.inMemory(), storagePaths: .temporaryFixture())
-    let customer = try await repo.upsertCustomer(.fixture(id: "cust_kanban_01", fullName: "Hoàng Nam"))
+    let customer = try await repo.upsertCustomer(.fixture(id: "cust_upfront_01", fullName: "Phạm Mai"))
+    let orderId = "ord_upfront_0001"
+
+    let created = try await repo.createOrder(
+        .fixture(
+            id: orderId,
+            orderName: "Đặt cọc 30k cho đơn 60k",
+            customerId: customer.id,
+            paidAmountVnd: 30_000,
+            totalAmountVnd: 0,
+            primaryServiceId: "svc_photo_10x15",
+            items: [.shopFixture(id: "item_u20", orderId: orderId, quantity: 20)]
+        )
+    )
+    #expect(created.order.totalAmountVnd == 60_000)
+    #expect(created.order.paidAmountVnd == 30_000)
+    #expect(created.order.unpaidAmountVnd == 30_000)
+    #expect(created.order.paymentStatus == .unpaid)
+
+    let summary = try await repo.fetchCustomerSummary(id: customer.id)
+    #expect(summary?.customer.totalOrdersCount == 1)
+    #expect(summary?.customer.totalSpentVnd == 60_000)
+    #expect(summary?.customer.outstandingDebtVnd == 30_000)
+
+    let overpaidId = "ord_upfront_0002"
+    let overpaid = try await repo.createOrder(
+        .fixture(
+            id: overpaidId,
+            customerId: customer.id,
+            paidAmountVnd: 100_000,
+            totalAmountVnd: 0,
+            primaryServiceId: "svc_photo_10x15",
+            items: [.shopFixture(id: "item_u10", orderId: overpaidId, quantity: 10)]
+        )
+    )
+    #expect(overpaid.order.totalAmountVnd == 30_000)
+    #expect(overpaid.order.paidAmountVnd == 30_000)
+    #expect(overpaid.order.unpaidAmountVnd == 0)
+    #expect(overpaid.order.paymentStatus == .paid)
+}
+
+@Test func kanbanFilterHandlesUnpaidSearchKindCustomerAndBatchRuns() async throws {
+    let repo = GRDBShopRepository(database: try AppDatabase.inMemory(), storagePaths: .temporaryFixture())
+    let customerA = try await repo.upsertCustomer(.fixture(id: "cust_kanban_a", fullName: "Hoàng Nam"))
+    let customerB = try await repo.upsertCustomer(.fixture(id: "cust_kanban_b", fullName: "Minh Chi"))
 
     let unpaid = try await repo.createOrder(
         .fixture(
             id: "ord_unpaid_0001",
             orderName: "Đơn nợ tiền",
-            customerId: customer.id,
+            customerId: customerA.id,
             status: .inProgress,
             paidAmountVnd: 10_000,
             totalAmountVnd: 50_000
@@ -196,20 +241,44 @@ import Testing
     )
     _ = try await repo.createOrder(
         .fixture(
-            id: "ord_paid_000001",
-            orderName: "Đơn đã trả đủ",
-            customerId: customer.id,
+            id: "ord_3d_00000001",
+            orderName: "Đơn 3D đã trả",
+            orderKind: .model3D,
+            customerId: customerA.id,
             status: .new,
             paidAmountVnd: 30_000,
             totalAmountVnd: 30_000
         )
     )
+    _ = try await repo.createOrder(
+        .fixture(
+            id: "ord_cust_b_0001",
+            orderName: "Đơn khách B",
+            customerId: customerB.id,
+            status: .printed,
+            paidAmountVnd: 40_000,
+            totalAmountVnd: 40_000
+        )
+    )
+    _ = try await repo.createOrder(
+        .fixture(id: "ord_kanban_batch", orderName: "Gom nội bộ", layoutMode: .batch, isInternalBatchRun: true)
+    )
 
-    let unpaidKanban = try await repo.fetchKanbanOrders(filter: KanbanFilter(onlyUnpaid: true))
-    #expect(unpaidKanban[.inProgress]?.map(\.order.id) == [unpaid.order.id])
-    #expect(unpaidKanban[.new]?.isEmpty == true)
-    #expect(unpaidKanban[.printed]?.isEmpty == true)
-    #expect(unpaidKanban[.delivered]?.isEmpty == true)
+    let unpaidOnly = try await repo.fetchKanbanOrders(filter: KanbanFilter(onlyUnpaid: true))
+    #expect(unpaidOnly[.inProgress]?.map(\.order.id) == [unpaid.order.id])
+    #expect(unpaidOnly[.new]?.isEmpty == true)
+
+    let excludeBatch = try await repo.fetchKanbanOrders(filter: KanbanFilter(includeInternalBatchRuns: false))
+    #expect(excludeBatch[.new]?.map(\.order.id) == ["ord_3d_00000001"])
+
+    let includeBatch = try await repo.fetchKanbanOrders(filter: KanbanFilter(includeInternalBatchRuns: true))
+    #expect(includeBatch[.new]?.count == 2)
+
+    let only3D = try await repo.fetchKanbanOrders(filter: KanbanFilter(orderKind: .model3D))
+    #expect(only3D[.new]?.map(\.order.id) == ["ord_3d_00000001"])
+
+    let onlyCustomerB = try await repo.fetchKanbanOrders(filter: KanbanFilter(customerId: customerB.id))
+    #expect(onlyCustomerB[.printed]?.map(\.order.id) == ["ord_cust_b_0001"])
 
     let bySearch = try await repo.fetchKanbanOrders(filter: KanbanFilter(searchText: "Hoàng Nam"))
     #expect(bySearch[.new]?.count == 1)

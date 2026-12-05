@@ -31,7 +31,10 @@ extension GRDBShopRepository {
             }
 
             let now = Date()
-            if !order.isInternalBatchRun && hasBillableService(order: order, items: normalized, in: database) {
+            let isBillable = try !order.isInternalBatchRun
+                && order.layoutMode != .batch
+                && hasBillableService(order: order, items: normalized, in: database)
+            if isBillable {
                 _ = try Self.computeAndPersistOrderPricing(order: &order, in: database, now: now)
             } else {
                 order.updatedAt = now
@@ -83,7 +86,13 @@ extension GRDBShopRepository {
         orderId: String,
         adjustments: ColorAdjustmentValues
     ) async throws -> [OrderPhotoItem] {
-        try await database.dbWriter.write { database in
+        let clamped = ColorAdjustmentValues(
+            brightness: adjustments.brightness,
+            contrast: adjustments.contrast,
+            temperature: adjustments.temperature,
+            colorPreset: adjustments.colorPreset
+        )
+        return try await database.dbWriter.write { database in
             guard var order = try PrintOrder.fetchOne(database, key: orderId) else {
                 throw ShopRepositoryError.orderNotFound(orderId)
             }
@@ -93,10 +102,10 @@ extension GRDBShopRepository {
                 .fetchAll(database)
 
             for index in items.indices {
-                items[index].brightness = adjustments.brightness
-                items[index].contrast = adjustments.contrast
-                items[index].temperature = adjustments.temperature
-                items[index].colorPreset = adjustments.colorPreset
+                items[index].brightness = clamped.brightness
+                items[index].contrast = clamped.contrast
+                items[index].temperature = clamped.temperature
+                items[index].colorPreset = clamped.colorPreset
                 try items[index].update(database)
             }
 
@@ -140,13 +149,13 @@ private extension GRDBShopRepository {
         order: PrintOrder,
         items: [OrderPhotoItem],
         in database: Database
-    ) -> Bool {
+    ) throws -> Bool {
         if order.primaryServiceId != nil || items.contains(where: { $0.serviceItemId != nil }) {
             return true
         }
-        let addonCount = (try? OrderAddonItem
+        let addonCount = try OrderAddonItem
             .filter(Column("order_id") == order.id)
-            .fetchCount(database)) ?? 0
+            .fetchCount(database)
         return addonCount > 0
     }
 }

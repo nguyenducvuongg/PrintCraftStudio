@@ -51,7 +51,7 @@ import Testing
         )
     )
 
-    #expect((try await repo.searchCustomers(query: "Nguyen Minh", limit: 10)).map(\.id) == ["cust_vn_1"])
+    #expect((try await repo.searchCustomers(query: "Nguyen\0Minh", limit: 10)).map(\.id) == ["cust_vn_1"])
     #expect((try await repo.searchCustomers(query: "\"Bao_VIP*99\" - () : ^", limit: 10)).map(\.id) == ["cust_vn_2"])
     #expect((try await repo.searchCustomers(query: "OR AND NOT NEAR", limit: 10)).isEmpty)
     #expect((try await repo.searchCustomers(query: "*** --- () :", limit: 10)).isEmpty)
@@ -156,6 +156,59 @@ import Testing
     await #expect(throws: StorageSecurityError.self) {
         _ = try await repo.purgeDeliveredOrderArtifacts(olderThanDays: 0)
     }
+}
+
+@Test func upsertCustomerPreservesTransactionalCountersWhenEditingProfile() async throws {
+    let repo = GRDBShopRepository(database: try AppDatabase.inMemory(), storagePaths: .temporaryFixture())
+    _ = try await repo.upsertCustomer(.fixture(id: "cust_edit_01", fullName: "Lê Hà", phone: "0901112222"))
+    _ = try await repo.createOrder(
+        .fixture(customerId: "cust_edit_01", paidAmountVnd: 30_000, totalAmountVnd: 80_000)
+    )
+
+    let edited = try await repo.upsertCustomer(
+        .fixture(id: "cust_edit_01", fullName: "Lê Hà Mới", phone: "0999888777", notes: "Đổi SĐT")
+    )
+    #expect(edited.fullName == "Lê Hà Mới")
+    #expect(edited.phone == "0999888777")
+    #expect(edited.notes == "Đổi SĐT")
+    #expect(edited.totalOrdersCount == 1)
+    #expect(edited.totalSpentVnd == 80_000)
+    #expect(edited.outstandingDebtVnd == 50_000)
+    #expect(edited.lastOrderDate != nil)
+
+    let reloaded = try await repo.fetchCustomerSummary(id: "cust_edit_01")
+    #expect(reloaded?.customer.totalOrdersCount == 1)
+    #expect(reloaded?.customer.outstandingDebtVnd == 50_000)
+}
+
+@Test func updateOrderStatusClearsPurgedAtWhenMovingDeliveredOrderBackToKanban() async throws {
+    let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: tmp) }
+    let paths = StoragePaths(rootDirectory: tmp)
+    let db = try AppDatabase(path: paths.dbFileURL.path)
+    let repo = GRDBShopRepository(database: db, storagePaths: paths)
+
+    let order = try await repo.createOrder(.fixture(id: "ord_reopen_001", status: .delivered))
+    let orderDir = try IDValidator.safeChildURL(parent: paths.orders2DDir, childName: order.order.id)
+    try FileManager.default.createDirectory(at: orderDir, withIntermediateDirectories: true)
+    try Data("first".utf8).write(to: orderDir.appendingPathComponent("first.pdf"))
+
+    let firstPurge = try await repo.purgeDeliveredOrderArtifacts(olderThanDays: 0)
+    #expect(firstPurge.purgedOrderIds == [order.order.id])
+    #expect(try await repo.fetchOrder(id: order.order.id)?.order.purgedAt != nil)
+
+    let reopened = try await repo.updateOrderStatus(orderId: order.order.id, to: .printed)
+    #expect(reopened.status == .printed)
+    #expect(reopened.purgedAt == nil)
+
+    try FileManager.default.createDirectory(at: orderDir, withIntermediateDirectories: true)
+    try Data("reprint".utf8).write(to: orderDir.appendingPathComponent("reprint.pdf"))
+    _ = try await repo.updateOrderStatus(orderId: order.order.id, to: .delivered)
+
+    let secondPurge = try await repo.purgeDeliveredOrderArtifacts(olderThanDays: 0)
+    #expect(secondPurge.purgedOrderIds == [order.order.id])
+    #expect(!FileManager.default.fileExists(atPath: orderDir.path))
+    #expect(try await repo.fetchOrder(id: order.order.id)?.order.purgedAt != nil)
 }
 
 @Test func catalogServicesAndPresetsWithCutLinesRoundTrip() async throws {

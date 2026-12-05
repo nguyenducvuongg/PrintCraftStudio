@@ -17,6 +17,11 @@ public final class GRDBShopRepository: ShopRepositoryProtocol, Sendable {
     public func upsertCustomer(_ customer: Customer) async throws -> Customer {
         try await database.dbWriter.write { database in
             try customer.save(database)
+            try Self.recalculateCustomerCounters(
+                customerId: customer.id,
+                in: database,
+                now: customer.updatedAt
+            )
             return try Customer.fetchOne(database, key: customer.id) ?? customer
         }
     }
@@ -151,7 +156,9 @@ public final class GRDBShopRepository: ShopRepositoryProtocol, Sendable {
 
 extension GRDBShopRepository {
     static func buildFTS5Query(from rawQuery: String) -> String? {
-        let sanitized = rawQuery.replacingOccurrences(of: "\"", with: " ")
+        let sanitized = rawQuery
+            .replacingOccurrences(of: "\"", with: " ")
+            .replacingOccurrences(of: "\0", with: " ")
         let tokens = sanitized
             .split(whereSeparator: \.isWhitespace)
             .map(String.init)
@@ -183,7 +190,9 @@ extension GRDBShopRepository {
                 COALESCE(SUM(unpaid_amount_vnd), 0) AS outstanding_debt,
                 MAX(created_at) AS last_order_date
             FROM print_orders
-            WHERE customer_id = ? AND is_internal_batch_run = 0
+            WHERE customer_id = ?
+              AND is_internal_batch_run = 0
+              AND layout_mode != 'batch'
             """,
             arguments: [customerId]
         )
@@ -227,6 +236,7 @@ extension GRDBShopRepository {
     static func computeAndPersistOrderPricing(
         order: inout PrintOrder,
         in database: Database,
+        overridePaidAmountVnd: Int64? = nil,
         now: Date = Date()
     ) throws -> OrderPricingBreakdown {
         let items = try OrderPhotoItem
@@ -243,8 +253,13 @@ extension GRDBShopRepository {
         let services = try ServiceItem.filter(keys: Array(serviceIds)).fetchAll(database)
         let servicesById = Dictionary(uniqueKeysWithValues: services.map { ($0.id, $0) })
 
+        var pricingOrder = order
+        if let overridePaidAmountVnd {
+            pricingOrder.paidAmountVnd = max(0, overridePaidAmountVnd)
+        }
+
         let breakdown = TieredPricingCalculator.calculate(
-            order: order,
+            order: pricingOrder,
             items: items,
             addons: addons,
             servicesById: servicesById,
