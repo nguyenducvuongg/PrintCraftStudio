@@ -18,9 +18,9 @@ DerivedData/
 .venv/
 __pycache__/
 *.pyc
-models/
-outputs/
-projects/
+/models/
+/outputs/
+/projects/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
