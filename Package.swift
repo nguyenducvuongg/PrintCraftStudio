@@ -39,6 +39,7 @@ let package = Package(
         .target(
             name: "PrintCraft2DEngine",
             dependencies: ["PrintCraftCore"],
+            resources: [.copy("Resources/SeasonalFrames")],
             swiftSettings: swift6Settings
         ),
         .target(
@@ -60,6 +61,7 @@ let package = Package(
                 "PrintCraftAI",
                 "PrintCraft3DBridge"
             ],
+            resources: [.process("Resources")],
             swiftSettings: swift6Settings
         ),
         .testTarget(

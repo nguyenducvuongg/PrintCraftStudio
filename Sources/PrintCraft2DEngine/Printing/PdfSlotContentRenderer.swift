@@ -53,6 +53,27 @@ enum PdfSlotContentRenderer {
             isRotated90: isRotated90, aspectFill: true, pdfContext: pdfContext
         )
     }
+
+    static func drawSeasonalFrameOverlayIfPresent(
+        frameStyleId: String?,
+        trimRectPt: CGRect,
+        cornerPt: CGFloat,
+        isRotated90: Bool,
+        in pdfContext: CGContext
+    ) {
+        guard let frameStyleId,
+              let overlayImage = SeasonalFrameBundle.overlayCGImage(forFrameId: frameStyleId) else {
+            return
+        }
+        drawCGImage(
+            overlayImage,
+            in: trimRectPt,
+            cornerRadius: cornerPt,
+            isRotated90: isRotated90,
+            aspectFill: false,
+            pdfContext: pdfContext
+        )
+    }
 }
 
 private extension PdfSlotContentRenderer {

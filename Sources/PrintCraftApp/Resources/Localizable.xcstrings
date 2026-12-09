@@ -1,0 +1,1566 @@
+{
+  "sourceLanguage": "vi",
+  "version": "1.0",
+  "strings": {
+    "app.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "PrintCraft Studio" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "PrintCraft Studio" } }
+      }
+    },
+    "nav.studio2d": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "2D Photo Studio" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xưởng Ảnh 2D" } }
+      }
+    },
+    "nav.kanban": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Orders (Kanban)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đơn hàng (Kanban)" } }
+      }
+    },
+    "nav.crm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Customers (CRM)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khách quen (CRM)" } }
+      }
+    },
+    "nav.pricing": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pricing & Presets" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bảng giá & Preset" } }
+      }
+    },
+    "nav.printers": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Printers & Color" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Máy in & Màu sắc" } }
+      }
+    },
+    "nav.modelhub": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "AI Model Hub" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Trung tâm Mô hình AI" } }
+      }
+    },
+    "nav.studio3d": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "3D & Creative (Phase 2–3)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xưởng 3D & Sáng tạo (GĐ 2–3)" } }
+      }
+    },
+    "nav.backup": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Storage & Backup" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu trữ & Sao lưu" } }
+      }
+    },
+    "toolbar.onboarding": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Quick Guide" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hướng dẫn" } }
+      }
+    },
+    "toolbar.theme": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Appearance" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giao diện" } }
+      }
+    },
+    "toolbar.theme.system": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Theo hệ thống" } }
+      }
+    },
+    "toolbar.theme.light": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Light" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sáng" } }
+      }
+    },
+    "toolbar.theme.dark": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dark" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tối" } }
+      }
+    },
+    "toolbar.language": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Language" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ngôn ngữ" } }
+      }
+    },
+    "toolbar.unit": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unit" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đơn vị" } }
+      }
+    },
+    "toolbar.resource.ram": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "RAM" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "RAM" } }
+      }
+    },
+    "toolbar.resource.lowpower": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Low Power" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tiết kiệm pin" } }
+      }
+    },
+    "toolbar.resource.concurrency": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Workers" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Luồng xử lý" } }
+      }
+    },
+    "onboarding.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "4-Step Counter Print Workflow" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Quy trình In Ảnh 4 Bước tại Quầy" } }
+      }
+    },
+    "onboarding.subtitle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start a new order and finish your first 1:1 proof PDF in under 5 minutes." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Làm quen nhanh để tạo đơn và xuất tệp PDF 1:1 đầu tiên trong chưa đầy 5 phút." } }
+      }
+    },
+    "onboarding.skip": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Close" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đóng" } }
+      }
+    },
+    "onboarding.next": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Next" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tiếp theo" } }
+      }
+    },
+    "onboarding.prev": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Back" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Quay lại" } }
+      }
+    },
+    "onboarding.done": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start Printing" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bắt đầu làm việc" } }
+      }
+    },
+    "onboarding.step1.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1. Create or Clone Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "1. Khởi tạo hoặc Nhân bản đơn" } }
+      }
+    },
+    "onboarding.step1.body": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pick a service, preset, or 1-click clone a returning CRM customer's last job." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn dịch vụ, preset hoặc nhân bản 1 chạm đơn cũ của khách quen trên CRM." } }
+      }
+    },
+    "onboarding.step2.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "2. Drop Photos, Folders & PDFs" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "2. Kéo thả Ảnh, Thư mục & PDF" } }
+      }
+    },
+    "onboarding.step2.body": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bookmark references avoid duplicating 1,000+ originals; PDF invites stay vector-sharp at 300 DPI." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mặc định lưu tham chiếu không nhân bản 1.000+ ảnh gốc; thiệp mời PDF giữ nét vector 300 DPI." } }
+      }
+    },
+    "onboarding.step3.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "3. Configure Paper, Cut Lines & Crop" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "3. Chỉnh khổ giấy, Đường cắt & Cắt cúp" } }
+      }
+    },
+    "onboarding.step3.body": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Double-click any slot to Crop/Pan or tone color; drag to swap slots on the 1:1 white sheet." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bấm đúp vào ảnh để cắt cúp/chỉnh màu; kéo thả hoán đổi vị trí ngay trên nền tờ giấy trắng 1:1." } }
+      }
+    },
+    "onboarding.step4.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "4. Export 300 DPI PDF or Direct Print" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "4. Xuất PDF 300 DPI hoặc In thẳng" } }
+      }
+    },
+    "onboarding.step4.body": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Print 1 trial sheet first to verify 1:1 mm dimensions and 4-edge calibration." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Luôn in thử 1 tờ mẫu để đối chiếu chuẩn milimet 1:1 và căn lề 4 cạnh trước khi chạy hàng loạt." } }
+      }
+    },
+    "onboarding.shortcuts.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shortcuts: Cmd+N New Order • Cmd+O Import • Cmd+E Export PDF • Cmd+P Direct Print" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phím tắt: Cmd+N Đơn mới • Cmd+O Nạp ảnh • Cmd+E Xuất PDF • Cmd+P In thẳng" } }
+      }
+    },
+    "workflow.step1": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1. New Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "1. Khởi tạo đơn" } }
+      }
+    },
+    "workflow.step2": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "2. Intake" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "2. Tiếp nhận tệp" } }
+      }
+    },
+    "workflow.step3": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "3. Print Setup" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "3. Thông số in" } }
+      }
+    },
+    "workflow.step4": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "4. Layout & Output" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "4. Dàn & Kết xuất" } }
+      }
+    },
+    "workflow.newOrder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tạo đơn mới" } }
+      }
+    },
+    "workflow.orderCode": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Order Code" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mã đơn" } }
+      }
+    },
+    "workflow.orderName": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Order Name" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tên đơn hàng" } }
+      }
+    },
+    "workflow.selectCustomer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Customer" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khách hàng" } }
+      }
+    },
+    "workflow.walkInCustomer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Walk-in Customer" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khách lẻ tại quầy" } }
+      }
+    },
+    "workflow.selectService": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Primary Service" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dịch vụ chính" } }
+      }
+    },
+    "workflow.selectPreset": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shift Preset" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Preset ca làm" } }
+      }
+    },
+    "workflow.selectTemplate": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Template & Frames" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mẫu & Bộ 50 khung" } }
+      }
+    },
+    "workflow.storageMode": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "File Storage" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu trữ tệp" } }
+      }
+    },
+    "workflow.storage.bookmark": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Reference Bookmark (Zero Copy)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tham chiếu gốc (Không nhân bản)" } }
+      }
+    },
+    "workflow.storage.archived": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Archive Full Bundle Copy" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu trữ trọn bộ bản sao" } }
+      }
+    },
+    "intake.dropPrompt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Drop photos, folders, or PDF invitations here" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kéo thả ảnh, thư mục hoặc tệp PDF thiệp mời vào đây" } }
+      }
+    },
+    "intake.dropHint": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Supports 1,000+ batch photos without duplicating originals" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hỗ trợ lô 1.000+ ảnh an toàn, tách trang PDF tự động" } }
+      }
+    },
+    "intake.addPhotos": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Photos / PDF" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thêm Ảnh / PDF" } }
+      }
+    },
+    "intake.addFolder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Folder" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thêm Thư mục" } }
+      }
+    },
+    "intake.skippedCount": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Skipped unreadable files" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tệp lỗi đã bỏ qua" } }
+      }
+    },
+    "intake.relinkMissing": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Relink Original Folder" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn lại thư mục gốc" } }
+      }
+    },
+    "intake.blurryWarning": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Low DPI (< 200 DPI)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ảnh bị nhắc mờ (< 200 DPI)" } }
+      }
+    },
+    "intake.blurryActionShrink": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shrink Print Size" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thu nhỏ cỡ in" } }
+      }
+    },
+    "intake.blurryActionAI": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "AI Upscale" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Làm nét AI" } }
+      }
+    },
+    "intake.blurryActionResend": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Ask Customer for Original" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhắc gửi file gốc" } }
+      }
+    },
+    "intake.pdfVectorBadge": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "PDF 300 DPI" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "PDF Vector 300 DPI" } }
+      }
+    },
+    "canvas.zoom1to1": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1:1 Physical" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tỷ lệ 1:1" } }
+      }
+    },
+    "canvas.zoomFit": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Fit Sheet" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Vừa màn hình" } }
+      }
+    },
+    "canvas.sheetOf": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sheet" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tờ" } }
+      }
+    },
+    "canvas.totalPhotos": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Photos" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Số ảnh" } }
+      }
+    },
+    "canvas.totalSheets": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sheets" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Số tờ" } }
+      }
+    },
+    "canvas.utilization": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Used" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hữu ích" } }
+      }
+    },
+    "canvas.waste": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Waste" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giấy thừa" } }
+      }
+    },
+    "canvas.cutCount": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cuts" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhát cắt" } }
+      }
+    },
+    "canvas.swapHint": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Double-click to Crop/Tone • Drag slots to swap" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bấm đúp để Cắt/Màu • Kéo ảnh để hoán đổi ô" } }
+      }
+    },
+    "canvas.giftBanner": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Empty trailing slots found — add a complimentary seasonal frame gift?" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phát hiện ô trống cuối tờ — chèn ảnh lồng khung lễ hội tặng khách?" } }
+      }
+    },
+    "canvas.giftAccept": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Insert Bonus Gift" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chèn ảnh tặng" } }
+      }
+    },
+    "canvas.giftDismiss": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dismiss" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bỏ qua" } }
+      }
+    },
+    "canvas.softProofToggle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ICC Soft Proof" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mô phỏng màu ICC" } }
+      }
+    },
+    "config.paperSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Paper & Layout Mode" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khổ giấy & Chế độ dàn" } }
+      }
+    },
+    "config.paperSize": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Paper Size" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khổ giấy" } }
+      }
+    },
+    "config.customWidthMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Paper Width" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Rộng giấy" } }
+      }
+    },
+    "config.customHeightMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Paper Height" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cao giấy" } }
+      }
+    },
+    "config.saveCustomPreset": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save as Shop Preset" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu Preset xưởng" } }
+      }
+    },
+    "config.presetName": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Preset Name" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tên bộ thiết lập" } }
+      }
+    },
+    "config.layoutMode": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Layout Mode" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chế độ dàn" } }
+      }
+    },
+    "config.mode.grid": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Grid" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưới (Grid)" } }
+      }
+    },
+    "config.mode.repeat": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Repeat" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhân bản" } }
+      }
+    },
+    "config.mode.single": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Single" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đơn (1 ảnh/tờ)" } }
+      }
+    },
+    "config.mode.multiSize": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Multi-size" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ghép nhiều cỡ" } }
+      }
+    },
+    "config.mode.collage": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Collage / Photobooth" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Collage / Photobooth" } }
+      }
+    },
+    "config.mode.batch": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Batch Collect" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Gom đơn cuối ca" } }
+      }
+    },
+    "config.photoSize": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Photo Frame Size" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kích thước khung ảnh" } }
+      }
+    },
+    "config.photoWidthMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Photo Width" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Rộng ảnh" } }
+      }
+    },
+    "config.photoHeightMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Photo Height" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cao ảnh" } }
+      }
+    },
+    "config.marginsAndGaps": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Margins, Gap & Bleed" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lề, Khe cắt & Tràn lề" } }
+      }
+    },
+    "config.gapMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Gap" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khe cắt" } }
+      }
+    },
+    "config.marginTop": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Top" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lề trên" } }
+      }
+    },
+    "config.marginBottom": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bottom" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lề dưới" } }
+      }
+    },
+    "config.marginLeft": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Left" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lề trái" } }
+      }
+    },
+    "config.marginRight": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Right" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lề phải" } }
+      }
+    },
+    "config.bleedMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bleed" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tràn lề" } }
+      }
+    },
+    "config.borderAndCorner": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Border & Corner Radius" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Viền ảnh & Bo góc" } }
+      }
+    },
+    "config.borderStyle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Border Style" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kiểu viền" } }
+      }
+    },
+    "config.border.thickBase": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Thick Base (Polaroid)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chân dày (Polaroid)" } }
+      }
+    },
+    "config.border.thin": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Thin Border" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Viền mỏng" } }
+      }
+    },
+    "config.border.none": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Borderless" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Không viền" } }
+      }
+    },
+    "config.polaroidToggle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1-Tap Polaroid Border Switch" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đổi nhanh Chân dày / Viền mỏng" } }
+      }
+    },
+    "config.cornerRadiusMm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Corner Radius" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bo 4 góc" } }
+      }
+    },
+    "config.allowRotation": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Allow 90° Auto-Rotate" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tự xoay ngang tối ưu" } }
+      }
+    },
+    "config.cutLinesSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Manual Cut Lines" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đường cắt thủ công" } }
+      }
+    },
+    "config.hasCutLines": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Show Cut Lines" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hiển thị vạch cắt" } }
+      }
+    },
+    "config.cutStyle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cut Style" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kiểu đường cắt" } }
+      }
+    },
+    "config.cutStyle.marginTicks": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Margin Ticks (Keep after 1st cut)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Vạch ngoài lề (Giữ dấu cắt đầu)" } }
+      }
+    },
+    "config.cutStyle.fullThrough": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Full-Through (Punch-out photos)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xuyên suốt mép (Tránh ruột ảnh)" } }
+      }
+    },
+    "config.cutStyle.sharedCut": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shared Seam (gap = 0)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cắt chung 1 nét (khe = 0)" } }
+      }
+    },
+    "config.cutStyle.cornerTicks": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Corner Crosshairs" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dấu chữ thập 4 góc" } }
+      }
+    },
+    "config.cutThicknessPt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Line Weight (pt)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ dày nét (pt)" } }
+      }
+    },
+    "config.cutContrast": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Contrast" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tương phản" } }
+      }
+    },
+    "config.cutContrast.dualTone": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dual-Tone Halo" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hai tông (Quầng sáng + tối)" } }
+      }
+    },
+    "config.cutContrast.darkGray": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dark Gray" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xám đậm đơn sắc" } }
+      }
+    },
+    "config.manualCutOpt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Minimize Straight Cut Passes" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tối ưu hành lang cắt thẳng" } }
+      }
+    },
+    "config.showMarginLabels": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Print Margin Sheet Info" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhãn thông số ngoài lề" } }
+      }
+    },
+    "config.suggestGifts": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Suggest Empty-Slot Gift" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Gợi ý ô trống tặng khách" } }
+      }
+    },
+    "config.exportPdf": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Export 300 DPI PDF" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xuất PDF 300 DPI" } }
+      }
+    },
+    "config.directPrint": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Direct Print 1:1" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "In thẳng ra máy" } }
+      }
+    },
+    "config.markBatchOriginPrinted": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Mark Origin Orders Printed" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đánh dấu đơn gốc đã in" } }
+      }
+    },
+    "gallery.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "50 Seasonal Frames & Specialized Templates" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bộ 50 Khung Theo Mùa & Mẫu Chuyên Biệt" } }
+      }
+    },
+    "gallery.allSeasons": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "All (50)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tất cả (50)" } }
+      }
+    },
+    "gallery.christmas": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Christmas (20)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giáng sinh (20)" } }
+      }
+    },
+    "gallery.tet": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tet / Lunar (12)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tết Nguyên Đán (12)" } }
+      }
+    },
+    "gallery.teachersDay": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Teachers' Day (9)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tri ân 20/11 (9)" } }
+      }
+    },
+    "gallery.summer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Summer & Film (9)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mùa hè & Film (9)" } }
+      }
+    },
+    "gallery.specialized": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Quick Specialized Layouts" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mẫu nhanh chuyên dụng" } }
+      }
+    },
+    "gallery.id3x4Max49": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ID 3x4 Max (49 / A4)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ảnh thẻ 3x4 Tối đa (49/A4)" } }
+      }
+    },
+    "gallery.id3x4Safe36": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ID 3x4 Safe (36 / A4)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ảnh thẻ 3x4 An toàn (36/A4)" } }
+      }
+    },
+    "gallery.id3x4Ten10x15": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ID 3x4 (10 / 10x15)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ảnh thẻ 3x4 (10/10x15)" } }
+      }
+    },
+    "gallery.polaroidMini10": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Polaroid Mini (10 / A4)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Polaroid Mini (10/A4)" } }
+      }
+    },
+    "gallery.photobooth4Strip": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Photobooth 4-Strip" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dải Photobooth 4 ảnh" } }
+      }
+    },
+    "gallery.applyAll": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply to All Photos" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Áp cho cả đơn" } }
+      }
+    },
+    "gallery.applySelected": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply to Selected" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Áp ảnh đang chọn" } }
+      }
+    },
+    "gallery.clearFrame": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove Frame" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bỏ khung viền" } }
+      }
+    },
+    "gallery.flagshipBadge": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Flagship" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chủ đạo" } }
+      }
+    },
+    "crop.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Crop, Pan & Non-Destructive Color" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cắt cúp, Kéo tâm & Chỉnh màu Không phá hủy" } }
+      }
+    },
+    "crop.zoom": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Crop Zoom" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thu phóng cắt" } }
+      }
+    },
+    "crop.panX": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pan X" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dịch ngang" } }
+      }
+    },
+    "crop.panY": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pan Y" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dịch dọc" } }
+      }
+    },
+    "crop.resetCrop": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Reset Crop" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đặt lại khung" } }
+      }
+    },
+    "crop.colorSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Color Adjustments" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tinh chỉnh màu sắc" } }
+      }
+    },
+    "crop.autoEnhance": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Auto Enhance" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tự chỉnh" } }
+      }
+    },
+    "crop.presetNone": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Original" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Màu gốc" } }
+      }
+    },
+    "crop.presetBrightSkin": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bright Skin" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Da sáng" } }
+      }
+    },
+    "crop.presetClear": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Crisp Clear" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Trong trẻo" } }
+      }
+    },
+    "crop.brightness": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Brightness" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ sáng" } }
+      }
+    },
+    "crop.contrast": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Contrast" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tương phản" } }
+      }
+    },
+    "crop.temperature": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Warmth" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ ấm/lạnh" } }
+      }
+    },
+    "crop.applySingle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save This Photo" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu ảnh này" } }
+      }
+    },
+    "crop.applyBatch": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply Color to All Order Photos" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Áp dụng màu hàng loạt" } }
+      }
+    },
+    "crop.nonDestructiveHint": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Original source file on disk is never modified." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tệp ảnh gốc trên ổ đĩa luôn được giữ nguyên 100%." } }
+      }
+    },
+    "crop.done": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Done" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xong" } }
+      }
+    },
+    "ai.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Local AI Upscale & Restore" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Làm nét AI Cục bộ" } }
+      }
+    },
+    "ai.tierFast": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Fast Batch (Core ML)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhanh hàng loạt (Core ML)" } }
+      }
+    },
+    "ai.tierSeedVR2": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "High Detail Restore (SeedVR2)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phục hồi chi tiết cao (SeedVR2)" } }
+      }
+    },
+    "ai.modelSelect": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mô hình" } }
+      }
+    },
+    "ai.scaleFactor": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Scale" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ phóng" } }
+      }
+    },
+    "ai.vaeTiling": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enable VAE Tiling (24 GB Safe)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bật VAE Tiling (An toàn 24 GB)" } }
+      }
+    },
+    "ai.preserveLab": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Preserve Original CIE LAB Color" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giữ nguyên tông màu gốc (CIE LAB)" } }
+      }
+    },
+    "ai.runUpscale": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Run Upscale" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chạy làm nét" } }
+      }
+    },
+    "ai.cancel": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancel" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hủy ngay" } }
+      }
+    },
+    "ai.beforeLabel": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Before" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Trước" } }
+      }
+    },
+    "ai.afterLabel": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "After" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sau" } }
+      }
+    },
+    "ai.applyResult": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use Restored Photo" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dùng bản nét mới" } }
+      }
+    },
+    "print.trialTitle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1:1 Physical Print Check" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhắc nhở In thử 1 tờ 1:1" } }
+      }
+    },
+    "print.trialMessage": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Recommended: print 1 trial sheet first to verify exact 1:1 mm dimensions and color before running the full batch." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Khuyến nghị in thử 1 tờ mẫu trước để kiểm tra chuẩn kích thước milimet 1:1 và màu sắc trước khi in hàng loạt." } }
+      }
+    },
+    "print.print1TrialFirst": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Print 1 Trial Sheet First" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "In thử 1 tờ trước" } }
+      }
+    },
+    "print.confirmPrintAll": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Print Full Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "In toàn bộ đơn" } }
+      }
+    },
+    "print.cancel": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancel" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hủy" } }
+      }
+    },
+    "print.copies": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copies" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Số bản in" } }
+      }
+    },
+    "print.applyCalibrationToPdf": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply Printer Offset to PDF" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Áp bù lệch máy in khi xuất PDF" } }
+      }
+    },
+    "kanban.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Order Kanban Board" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bảng điều phối Kanban" } }
+      }
+    },
+    "kanban.onlyUnpaid": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unpaid Only" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chưa thu tiền" } }
+      }
+    },
+    "kanban.totalUnpaidBanner": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Total Outstanding Debt" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tổng công nợ chưa thu" } }
+      }
+    },
+    "kanban.searchPlaceholder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Search code, order, customer, phone..." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tìm mã đơn, tên khách, SĐT..." } }
+      }
+    },
+    "kanban.col.new": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mới" } }
+      }
+    },
+    "kanban.col.inProgress": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In Progress" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đang làm" } }
+      }
+    },
+    "kanban.col.printed": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Printed" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đã in" } }
+      }
+    },
+    "kanban.col.delivered": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delivered" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đã giao" } }
+      }
+    },
+    "kanban.openInStudio": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open in 2D Studio" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mở trong Xưởng 2D" } }
+      }
+    },
+    "kanban.cloneOrder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Clone Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhân bản đơn" } }
+      }
+    },
+    "kanban.recordPayment": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Mark Paid" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thu tiền đủ" } }
+      }
+    },
+    "kanban.printReceipt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Receipt" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phiếu thu" } }
+      }
+    },
+    "crm.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Customer Directory (FTS5 CRM)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sổ Khách Quen (FTS5 CRM)" } }
+      }
+    },
+    "crm.addCustomer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Customer" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thêm khách hàng" } }
+      }
+    },
+    "crm.searchPlaceholder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Instant search name, phone, Zalo..." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tìm tức thì theo tên, SĐT, Zalo..." } }
+      }
+    },
+    "crm.fullName": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Full Name" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Họ và tên" } }
+      }
+    },
+    "crm.phone": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phone" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Số điện thoại" } }
+      }
+    },
+    "crm.zalo": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Zalo" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tài khoản Zalo" } }
+      }
+    },
+    "crm.notes": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Preference Notes" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ghi chú sở thích" } }
+      }
+    },
+    "crm.totalOrders": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Orders" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tổng đơn" } }
+      }
+    },
+    "crm.totalSpent": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Total Revenue" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tổng doanh thu" } }
+      }
+    },
+    "crm.debt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Debt" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Công nợ" } }
+      }
+    },
+    "crm.cloneLastOrder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "1-Tap Clone Order" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Nhân bản đơn cũ 1 chạm" } }
+      }
+    },
+    "crm.save": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save Customer" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu khách hàng" } }
+      }
+    },
+    "pricing.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tiered Services & Shift Presets" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bảng giá Bậc thang & Bộ Preset" } }
+      }
+    },
+    "pricing.servicesTab": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Services & Addons" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dịch vụ & Gia công" } }
+      }
+    },
+    "pricing.presetsTab": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Print Presets" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bộ Preset dàn trang" } }
+      }
+    },
+    "pricing.addService": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Service" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thêm dịch vụ" } }
+      }
+    },
+    "pricing.unitPrice": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unit Price (VND)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đơn giá (VNĐ)" } }
+      }
+    },
+    "pricing.threshold": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tier Qty" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ngưỡng bậc thang" } }
+      }
+    },
+    "pricing.tieredPrice": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tiered Price (VND)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giá sỉ bậc thang (VNĐ)" } }
+      }
+    },
+    "pricing.addonBadge": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Addon" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Gia công" } }
+      }
+    },
+    "backup.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Database Backup, Purge & External SSD" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sao lưu CSDL, Dọn rác & Ổ cứng ngoài" } }
+      }
+    },
+    "backup.runBackup": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Backup CRM & Orders Now" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sao lưu ngay (Giữ 14 bản)" } }
+      }
+    },
+    "backup.runPurge": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Purge Delivered Caches" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dọn tệp tạm đơn đã giao" } }
+      }
+    },
+    "backup.purgeDays14": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Older than 14 days" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Quá 14 ngày" } }
+      }
+    },
+    "backup.purgeDays30": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Older than 30 days" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Quá 30 ngày" } }
+      }
+    },
+    "backup.externalRoot": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Projects & AI Models Folder" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thư mục lưu Dự án & Mô hình AI" } }
+      }
+    },
+    "backup.chooseFolder": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Choose Folder…" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn thư mục…" } }
+      }
+    },
+    "backup.resetDefaultRoot": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use Default App Support" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dùng thư mục mặc định" } }
+      }
+    },
+    "printer.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Printer Calibration & ICC Color Profiles" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Căn lề Máy in & Hồ sơ màu ICC" } }
+      }
+    },
+    "printer.addPrinter": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Printer Profile" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Thêm cấu hình máy in" } }
+      }
+    },
+    "printer.detectedMacPrinters": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "macOS Print Queues" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hàng đợi máy in macOS" } }
+      }
+    },
+    "printer.name": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Display Name" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tên hiển thị" } }
+      }
+    },
+    "printer.driver": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System Queue" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tên hàng đợi máy in" } }
+      }
+    },
+    "printer.colorSpace": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Output Color Space" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Không gian màu xuất" } }
+      }
+    },
+    "printer.iccProfile": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ICC Profile (.icc/.icm)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Hồ sơ màu ICC (.icc/.icm)" } }
+      }
+    },
+    "printer.chooseIcc": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Select ICC File…" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn tệp ICC…" } }
+      }
+    },
+    "printer.clearIcc": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Clear ICC" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xóa ICC" } }
+      }
+    },
+    "printer.dpi": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Default DPI" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ phân giải mặc định" } }
+      }
+    },
+    "printer.generateTestSheet": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Generate 15 mm Calibration Test Sheet" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tạo trang kiểm tra căn lề 15 mm" } }
+      }
+    },
+    "printer.offsetTop": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Top Offset (mm)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sai lệch Trên (mm)" } }
+      }
+    },
+    "printer.offsetBottom": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bottom Offset (mm)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sai lệch Dưới (mm)" } }
+      }
+    },
+    "printer.offsetLeft": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Left Offset (mm)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sai lệch Trái (mm)" } }
+      }
+    },
+    "printer.offsetRight": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Right Offset (mm)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sai lệch Phải (mm)" } }
+      }
+    },
+    "printer.computedShift": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rigid 1:1 Centering Shift" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Độ dịch cân tâm 1:1" } }
+      }
+    },
+    "printer.anisotropicWarning": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Asymmetric paper feed drift detected — rigid 1:1 centering keeps photo size exact." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phát hiện lệch cuốn giấy bất đối xứng — giữ nguyên tỷ lệ 1:1 không co méo." } }
+      }
+    },
+    "printer.savePrinter": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save Printer Config" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lưu cấu hình máy in" } }
+      }
+    },
+    "hub.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Local Open-Source AI Model Hub" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Trung tâm Mô hình AI Mở Cục bộ" } }
+      }
+    },
+    "hub.memoryBudget": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unified Memory Guard: 1 heavy model active (max 17.5 GB / 24 GB)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bảo vệ Unified Memory: tối đa 1 model nặng tại một thời điểm (17.5 GB / 24 GB)" } }
+      }
+    },
+    "hub.unloadIdle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unload Idle Models" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giải phóng bộ nhớ rỗi" } }
+      }
+    },
+    "hub.category2D": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "2D Upscale & Restore (Phase 1)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Làm nét Ảnh 2D (Giai đoạn 1)" } }
+      }
+    },
+    "hub.categoryBg": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Background Removal (Phase 2)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tách nền AI (Giai đoạn 2)" } }
+      }
+    },
+    "hub.category3D": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "macOS 3D Reconstruction (Phase 2)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dựng mô hình 3D macOS (Giai đoạn 2)" } }
+      }
+    },
+    "hub.download": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Download & Verify SHA-256" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tải & Kiểm tra SHA-256" } }
+      }
+    },
+    "hub.verify": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Verify Integrity" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kiểm tra toàn vẹn" } }
+      }
+    },
+    "hub.delete": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xóa" } }
+      }
+    },
+    "hub.status.ready": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Ready" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Sẵn sàng" } }
+      }
+    },
+    "hub.status.notInstalled": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not Downloaded" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chưa tải" } }
+      }
+    },
+    "hub.status.downloading": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloading" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đang tải" } }
+      }
+    },
+    "hub.status.verifying": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Verifying SHA-256" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đang kiểm tra SHA-256" } }
+      }
+    },
+    "hub.status.corrupted": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Corrupted" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tệp lỗi" } }
+      }
+    },
+    "hub.status.phase2": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phase 2 Roadmap" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Lộ trình Giai đoạn 2" } }
+      }
+    },
+    "studio3d.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "3D Studio & Gemini Creative (Phase 2–3 Seam)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Xưởng 3D & Gemini Sáng tạo (Khung Giai đoạn 2–3)" } }
+      }
+    },
+    "studio3d.banner": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phase 1 validates environment readiness and defines contracts honestly. Generative 3D reconstruction (Phase 2) and C++20 Manifold part-splitting/joints (Phase 3) will activate in upcoming releases without disrupting 2D printing." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giai đoạn 1 kiểm tra sẵn sàng môi trường và giữ ranh giới trung thực. Dựng hình 3D & Gemini (Giai đoạn 2) cùng Tách part/khớp/chốt C++20 Manifold (Giai đoạn 3) sẽ kích hoạt ở bản tiếp theo mà không ảnh hưởng luồng in 2D." } }
+      }
+    },
+    "studio3d.envSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Local Workstation Environment Probe" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Kiểm tra Môi trường Máy trạm Cục bộ" } }
+      }
+    },
+    "studio3d.uvRuntime": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "uv Python Worker Runtime" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Trình chạy uv Python 3D" } }
+      }
+    },
+    "studio3d.xcodeCpp": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Xcode C++20 Toolchain (Manifold)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Bộ biên dịch Xcode C++20 (Manifold)" } }
+      }
+    },
+    "studio3d.agyCli": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Confirmed agy CLI (Google One AI Pro)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Tệp thực thi agy CLI đã xác nhận" } }
+      }
+    },
+    "studio3d.available": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Detected" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Đã sẵn sàng" } }
+      }
+    },
+    "studio3d.missing": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not Configured" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chưa cấu hình" } }
+      }
+    },
+    "studio3d.geminiSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Gemini Creative Privacy Gate (Opt-In)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cổng Riêng tư Gemini Creative (Tùy chọn)" } }
+      }
+    },
+    "studio3d.connectorMode": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connector Mode" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Phương thức kết nối" } }
+      }
+    },
+    "studio3d.chooseAgy": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Select agy Binary…" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn tệp agy…" } }
+      }
+    },
+    "studio3d.roadmap5Step": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phase 2 Studio Mode (5 Steps from form3d)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chế độ Studio 5 Bước (Kế thừa form3d)" } }
+      }
+    },
+    "studio3d.roadmapLite4Step": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phase 2 Lite Mode (4 Steps + Gutter Crosshair + Quick Swap L/R)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chế độ Lite 4 Bước (Căn vạch kéo thả + Hoán đổi L/R)" } }
+      }
+    },
+    "studio3d.roadmapManifold": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Phase 3 Watertight Print Prep (C++20 Manifold)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Giai đoạn 3 Tách Part, Khớp & Chốt (C++20 Manifold)" } }
+      }
+    }
+  }
+}

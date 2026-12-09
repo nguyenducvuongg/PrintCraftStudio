@@ -347,6 +347,14 @@ private extension StreamingPdfExporter {
             pdfCache: &pdfCache,
             in: pdfContext
         )
+        let trimRectPt = PdfSheetOverlayRenderer.pdfRect(from: slot.frameMm, paperHeightMm: paperH)
+        PdfSlotContentRenderer.drawSeasonalFrameOverlayIfPresent(
+            frameStyleId: slot.frameStyleId,
+            trimRectPt: trimRectPt,
+            cornerPt: cornerPt,
+            isRotated90: slot.isRotated90,
+            in: pdfContext
+        )
     }
 
     func recordMissingSourceWarning(
