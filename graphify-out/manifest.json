@@ -208,5 +208,995 @@
     "seen": 1796408965.990898,
     "ast_hash": "d86a3a586811876e11ad8a4939251f2a",
     "semantic_hash": "d86a3a586811876e11ad8a4939251f2a"
+  },
+  ".swiftlint.yml": {
+    "mtime": 1796452348.0305622,
+    "seen": 1796824938.4657412,
+    "ast_hash": "9345618ae978254be70ec0ece53840f1",
+    "semantic_hash": ""
+  },
+  "Package.swift": {
+    "mtime": 1796828371.301965,
+    "seen": 1796831356.4818208,
+    "ast_hash": "02af950265b6d42fa79623e02ae284c9",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Geometry/CutMarksGenerator.swift": {
+    "mtime": 1796456134.4379349,
+    "seen": 1796824938.465742,
+    "ast_hash": "dbae0a1fb333be972eb30c878eef98cf",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Geometry/GeometryTypes.swift": {
+    "mtime": 1796456005.0820377,
+    "seen": 1796824938.465743,
+    "ast_hash": "7d792861b42fcf2f4f3e875122a449b7",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Geometry/LayoutContractTypes.swift": {
+    "mtime": 1796456005.0898328,
+    "seen": 1796824938.4657438,
+    "ast_hash": "2bb1fc029632b47b3d68408d9b9a45e5",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Geometry/LayoutSolverSupport.swift": {
+    "mtime": 1796456067.2396753,
+    "seen": 1796824938.4657438,
+    "ast_hash": "e74bec6e47755e0c57c507f46691102e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Imaging/ColorSyncSoftProofing.swift": {
+    "mtime": 1796825188.3563168,
+    "seen": 1796831356.481827,
+    "ast_hash": "27ea9eff036980b55d766db195b21a3f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Imaging/CoreImageAdjustmentPipeline.swift": {
+    "mtime": 1796824874.6441796,
+    "seen": 1796824938.465745,
+    "ast_hash": "c0631d4aefbc30af42dddade8450b266",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Imaging/DpiAnalyzer.swift": {
+    "mtime": 1796824671.6831808,
+    "seen": 1796824938.465746,
+    "ast_hash": "ed8d1865422d2f40767fbff672882dd5",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Imaging/OrderIntakeService.swift": {
+    "mtime": 1796825176.7565684,
+    "seen": 1796831356.48183,
+    "ast_hash": "40f7eff11859106f5e05ea97d2df5e0b",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Imaging/PdfPageExtractor.swift": {
+    "mtime": 1796825176.7288897,
+    "seen": 1796831356.48183,
+    "ast_hash": "d5ede89d758c329999ecee338eb10094",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Layout/BasicLayoutSolvers.swift": {
+    "mtime": 1796456067.2500362,
+    "seen": 1796824938.465748,
+    "ast_hash": "733df230a1be26c6edf5acb1d1758d38",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Layout/FreeRectBin.swift": {
+    "mtime": 1796824002.5605175,
+    "seen": 1796824938.465748,
+    "ast_hash": "3366602113afd6dd569d3896309c4754",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Layout/MultiSizeMaxRectsSolver.swift": {
+    "mtime": 1796823954.6425083,
+    "seen": 1796824938.465749,
+    "ast_hash": "3f208319d802c7e1c0a5440d98b106ff",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Layout/ShelfStripPacker.swift": {
+    "mtime": 1796824002.5650096,
+    "seen": 1796824938.465749,
+    "ast_hash": "6e5cae5b7c7b926aca4beb8d187ecf70",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Layout/SpecializedTemplateSolver.swift": {
+    "mtime": 1796824002.572126,
+    "seen": 1796824938.46575,
+    "ast_hash": "eb10b6b39856a50c439e4c7d6f182d87",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/PrintCraft2DEngine.swift": {
+    "mtime": 1796452348.040259,
+    "seen": 1796824938.46575,
+    "ast_hash": "36485b36bd2ee7a00eed8267a040d94c",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft3DBridge/PrintCraft3DBridge.swift": {
+    "mtime": 1796827919.1642084,
+    "seen": 1796831356.4818401,
+    "ast_hash": "e833c88df8741afbe150ddc4e7eb8667",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/PrintCraftAI.swift": {
+    "mtime": 1796452348.043103,
+    "seen": 1796824938.465751,
+    "ast_hash": "76fc0355c43a777156676384d27a5480",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Memory/MacBookResourceMonitor.swift": {
+    "mtime": 1796453430.3452878,
+    "seen": 1796824938.4657521,
+    "ast_hash": "d8d99466aca2245c4c69f6bb4b097b87",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Memory/MemoryArbiter.swift": {
+    "mtime": 1796453594.0282524,
+    "seen": 1796824938.465753,
+    "ast_hash": "d1b976a2ecdd7b12a4582360770c1401",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Memory/ProcessMemoryProbe.swift": {
+    "mtime": 1796453594.0335674,
+    "seen": 1796824938.465753,
+    "ast_hash": "900a0902799af3ac88cba5009a824b5d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/AIAnd3DEntities.swift": {
+    "mtime": 1796452858.350897,
+    "seen": 1796824938.465754,
+    "ast_hash": "c6ff4c51cf335bfd5cee0dfe1ea1047c",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/AppPreferences.swift": {
+    "mtime": 1796452858.354245,
+    "seen": 1796824938.465754,
+    "ast_hash": "3273ad858bd27575141081a39bdcd95e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/Customer.swift": {
+    "mtime": 1796452858.3391805,
+    "seen": 1796824938.465755,
+    "ast_hash": "e10416ae7afeceddcc0dce7a5cf709c3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/OrderPhotoItem.swift": {
+    "mtime": 1796452858.3451345,
+    "seen": 1796824938.465755,
+    "ast_hash": "863a9ad50e5a3b1199da5d999f59e7a7",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/PrintOrder.swift": {
+    "mtime": 1796452858.342041,
+    "seen": 1796824938.465755,
+    "ast_hash": "9228208e4a6ef3de612f95ae310c8284",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/ShopCatalogEntities.swift": {
+    "mtime": 1796452893.1627815,
+    "seen": 1796824938.465756,
+    "ast_hash": "d4de782f11872e46a160dbb50ed2216e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Models/ShopEnums.swift": {
+    "mtime": 1796452858.3328729,
+    "seen": 1796824938.465756,
+    "ast_hash": "c5e7b9cfdea013edd8042b2763f0cd5f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/PrintCraftCore.swift": {
+    "mtime": 1796452348.0341578,
+    "seen": 1796824938.465757,
+    "ast_hash": "1a2919cc82ae74c9921ae5c853bcd39b",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Storage/APFSCoWHelper.swift": {
+    "mtime": 1796453153.6455233,
+    "seen": 1796824938.465757,
+    "ast_hash": "24e11e9a61c38df246be1318960b1a7b",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Storage/IDValidator.swift": {
+    "mtime": 1796453153.635068,
+    "seen": 1796824938.4657578,
+    "ast_hash": "f1cc41fb1462fcafb735e7a6cdbeea16",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Storage/SecurityScopedBookmarkService.swift": {
+    "mtime": 1796453153.6426916,
+    "seen": 1796824938.4657578,
+    "ast_hash": "1d9a0efddeebff3103c2a360f6a67261",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftCore/Storage/StoragePaths.swift": {
+    "mtime": 1796453153.6387491,
+    "seen": 1796824938.465759,
+    "ast_hash": "5473bb61a36e2e07abebb154190e273b",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Database/AppDatabase.swift": {
+    "mtime": 1796454057.1419017,
+    "seen": 1796824938.465759,
+    "ast_hash": "af9de3c7e2c8c758342039bb09f52ab5",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Database/DatabaseRecords.swift": {
+    "mtime": 1796453975.1697373,
+    "seen": 1796824938.46576,
+    "ast_hash": "658bc20450614d14f46d48ebeb349065",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Database/SeedDataProvider.swift": {
+    "mtime": 1796454083.5681038,
+    "seen": 1796824938.46576,
+    "ast_hash": "66b497f18379da6cb5be3a72b9f21a75",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Maintenance/DeliveredOrderPurgeService.swift": {
+    "mtime": 1796454969.47638,
+    "seen": 1796824938.465761,
+    "ast_hash": "b656356dbaba4eecebea30ff78fd3ba9",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Maintenance/SQLiteBackupService.swift": {
+    "mtime": 1796454969.4728253,
+    "seen": 1796824938.465761,
+    "ast_hash": "efc39dfad9b74266ad3f05c454358029",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Pricing/TieredPricingCalculator.swift": {
+    "mtime": 1796454488.658307,
+    "seen": 1796824938.4657621,
+    "ast_hash": "164843d7caa60552ae0f7485054ff379",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/PrintCraftShop.swift": {
+    "mtime": 1796452348.037214,
+    "seen": 1796824938.4657621,
+    "ast_hash": "5225c275c663b83914fb6934988430ce",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Repositories/GRDBShopRepository+Items.swift": {
+    "mtime": 1796830988.1008754,
+    "seen": 1796831356.481869,
+    "ast_hash": "9062573a0cce1a196734678c9cc5525d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Repositories/GRDBShopRepository+Orders.swift": {
+    "mtime": 1796455388.520568,
+    "seen": 1796824938.465763,
+    "ast_hash": "289ff972aae5ba6b23865191880ac6d3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Repositories/GRDBShopRepository.swift": {
+    "mtime": 1796455388.5120416,
+    "seen": 1796824938.465764,
+    "ast_hash": "3126c2b0e17944b80b56c045a786989c",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftShop/Repositories/ShopRepositoryProtocol.swift": {
+    "mtime": 1796830988.0917146,
+    "seen": 1796831356.4818711,
+    "ast_hash": "7ca0c1c3450bc0dd7b9d6671af62f4c8",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/Engine2DTestFixtures.swift": {
+    "mtime": 1796825969.7523253,
+    "seen": 1796831356.4818718,
+    "ast_hash": "6bbb24da6c45b594067c49d48db7e61c",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/GridAndBasicLayoutTests.swift": {
+    "mtime": 1796456023.6598356,
+    "seen": 1796824938.4657652,
+    "ast_hash": "4e3216285850a227c02ecd9efbf9a4f8",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/ImageAdjustmentAndDpiTests.swift": {
+    "mtime": 1796825140.7198682,
+    "seen": 1796831356.4818728,
+    "ast_hash": "a5015abe9104939844e170e79a22f249",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/MultiSizeAndBatchTests.swift": {
+    "mtime": 1796456753.2082343,
+    "seen": 1796824938.465766,
+    "ast_hash": "a12c1bf178461571b8e8242818a2ef7f",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/SmokeTests.swift": {
+    "mtime": 1796452348.0565617,
+    "seen": 1796824938.465766,
+    "ast_hash": "56e2e171313cb5de7cb3420138458b3f",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/SpecializedTemplatesTests.swift": {
+    "mtime": 1796824002.578314,
+    "seen": 1796824938.465767,
+    "ast_hash": "5c98750b0893bb12f9207f34474f2eac",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/TestImageFixture.swift": {
+    "mtime": 1796825140.6589656,
+    "seen": 1796831356.481877,
+    "ast_hash": "c0b22034f6acaf118f57c1d6e5f92200",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft3DBridgeTests/SmokeTests.swift": {
+    "mtime": 1796452348.0607111,
+    "seen": 1796824938.4657679,
+    "ast_hash": "20107c2e25d112176b3a5ce1f853c765",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftAITests/SmokeTests.swift": {
+    "mtime": 1796452348.058564,
+    "seen": 1796824938.465769,
+    "ast_hash": "8720ed6ac0e31c6a010d7c35d23fc4cd",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/BookmarkRelinkTests.swift": {
+    "mtime": 1796453127.316687,
+    "seen": 1796824938.465769,
+    "ast_hash": "51d0d37390f34027832a27474abde69d",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/DomainModelsValidationTests.swift": {
+    "mtime": 1796452893.169623,
+    "seen": 1796824938.46577,
+    "ast_hash": "d945994df9261977d27f02008d06bb10",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/MemoryArbiterTests.swift": {
+    "mtime": 1796453615.5645027,
+    "seen": 1796824938.46577,
+    "ast_hash": "7c74e0cd6a529d494660faaa32bf0c2c",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/SmokeTests.swift": {
+    "mtime": 1796452348.052609,
+    "seen": 1796824938.465771,
+    "ast_hash": "253dac509f25f4f91513e0560a34a4a0",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/StorageAndSecurityTests.swift": {
+    "mtime": 1796453189.816493,
+    "seen": 1796824938.465771,
+    "ast_hash": "b6527405ba6684f69f9512c1bbaf975c",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/CRMAndMaintenanceTests.swift": {
+    "mtime": 1796455411.810407,
+    "seen": 1796824938.465772,
+    "ast_hash": "f45a1bb92c4022c0d9062de0f028da56",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/DatabaseMigrationTests.swift": {
+    "mtime": 1796454057.1543586,
+    "seen": 1796824938.465772,
+    "ast_hash": "a3ec92fd472054ab55138f6ec1fef2bd",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/OrderIngestionAndReorderTests.swift": {
+    "mtime": 1796830947.3368783,
+    "seen": 1796831356.481886,
+    "ast_hash": "90d55ce3cbf19b13189e0485547cb67e",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/ShopTestFixtures.swift": {
+    "mtime": 1796455066.4099653,
+    "seen": 1796824938.465773,
+    "ast_hash": "abb9da22869f3af2f307ff1f3d2febd4",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/SmokeTests.swift": {
+    "mtime": 1796452348.0545368,
+    "seen": 1796824938.465774,
+    "ast_hash": "e1a9eb01345b84cc64dab8bbdb5c8f89",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftShopTests/TieredPricingTests.swift": {
+    "mtime": 1796454537.7241385,
+    "seen": 1796824938.465774,
+    "ast_hash": "1517c2fea0d57f3564f576ece0d5d3b2",
+    "semantic_hash": ""
+  },
+  "Scripts/package_dmg.sh": {
+    "mtime": 1796831240.8553364,
+    "seen": 1796831356.481823,
+    "ast_hash": "784b610ed6e892a783c86d8eda4e5692",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/CalibrationTestSheetGenerator.swift": {
+    "mtime": 1796825940.5818129,
+    "seen": 1796831356.4818351,
+    "ast_hash": "aaaf82b7662ca4252cdd835c6d21a2c3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/DirectPrintManager.swift": {
+    "mtime": 1796826175.1463506,
+    "seen": 1796831356.4818351,
+    "ast_hash": "ef7d135e357a87b9a50267515ebbe2d1",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/PdfExportTypes.swift": {
+    "mtime": 1796826113.9473553,
+    "seen": 1796831356.481836,
+    "ast_hash": "a77e77249e74f4b9171d6eaefa92efe1",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/PdfSheetOverlayRenderer.swift": {
+    "mtime": 1796826113.954949,
+    "seen": 1796831356.481836,
+    "ast_hash": "c2ea7635cd02613540312afbf53d1274",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/PdfSlotContentRenderer.swift": {
+    "mtime": 1796828505.385804,
+    "seen": 1796831356.481837,
+    "ast_hash": "67cdb77656d2d133b16c991cab6da33f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Printing/StreamingPdfExporter.swift": {
+    "mtime": 1796830988.1373792,
+    "seen": 1796831356.481837,
+    "ast_hash": "8957205e5c3f1c70efa0033a452a7f62",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/SeasonalFrameBundle.swift": {
+    "mtime": 1796829056.7735558,
+    "seen": 1796831356.481838,
+    "ast_hash": "7e9654cb90f1dcd59d8f1e57d695fc01",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft3DBridge/Catalog/OpenSourceMacOS3DModelCatalog.swift": {
+    "mtime": 1796827922.1855693,
+    "seen": 1796831356.481838,
+    "ast_hash": "80427841db4b99c0436e1429d85ab992",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft3DBridge/Contracts/GeminiCreativeSeam.swift": {
+    "mtime": 1796827919.168765,
+    "seen": 1796831356.4818392,
+    "ast_hash": "f4b6e88de7da678104abfe8ff4862c55",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft3DBridge/Contracts/Seam3DProtocols.swift": {
+    "mtime": 1796827919.1754615,
+    "seen": 1796831356.4818401,
+    "ast_hash": "e2c35d0f1485f7ee2c710b632ab18452",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/AIEnhancementTypes.swift": {
+    "mtime": 1796827419.670008,
+    "seen": 1796831356.4818408,
+    "ast_hash": "79e8489c8201208908602c2af4254176",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/ModelHub/ModelCatalog.swift": {
+    "mtime": 1796827419.6740897,
+    "seen": 1796831356.4818408,
+    "ast_hash": "19ef7ccc90f2e3b8cb23ed3f847c3c7f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/ModelHub/Sha256VerifiedDownloader.swift": {
+    "mtime": 1796827515.788578,
+    "seen": 1796831356.4818418,
+    "ast_hash": "2379680b2ab2388ad72e16e34f001cf3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/Upscalers/FastBatchCoreMLUpscaler.swift": {
+    "mtime": 1796827515.7998674,
+    "seen": 1796831356.481843,
+    "ast_hash": "5c2f0a877624cc0ad263050fecfcded3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/Upscalers/LabColorMatcher.swift": {
+    "mtime": 1796827419.6848717,
+    "seen": 1796831356.481843,
+    "ast_hash": "111b23b344d0de6a994e3a3e3214b3f4",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/Upscalers/SeedVR2MLXUpscaler.swift": {
+    "mtime": 1796827515.8049521,
+    "seen": 1796831356.481844,
+    "ast_hash": "b90f67845b46a266450811def1dc88df",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftAI/Upscalers/UpscalerImageSupport.swift": {
+    "mtime": 1796827515.7943919,
+    "seen": 1796831356.481844,
+    "ast_hash": "5a895adab278c189ef856d4f6e817619",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/AppL10n.swift": {
+    "mtime": 1796828553.476454,
+    "seen": 1796831356.481845,
+    "ast_hash": "abd4d5c4f0335ef2248ccb25485e2bc4",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/NavigationShellView.swift": {
+    "mtime": 1796828567.9242992,
+    "seen": 1796831356.481845,
+    "ast_hash": "28dbcefb8e6b51e3d31f714724332cde",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/OnboardingOverlayView.swift": {
+    "mtime": 1796828739.4779794,
+    "seen": 1796831356.481846,
+    "ast_hash": "fefa17f04827592c5fdf24d0c142c005",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/PrintCraftStudioApp.swift": {
+    "mtime": 1796828686.5441456,
+    "seen": 1796831356.481846,
+    "ast_hash": "8194991c309560642eff23e635592360",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/StudioAppStore+Actions.swift": {
+    "mtime": 1796829085.0276294,
+    "seen": 1796831356.481847,
+    "ast_hash": "8e5fc9e0f3b7d4650ef68dbb6ffce870",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/StudioAppStore+Layout.swift": {
+    "mtime": 1796830988.110531,
+    "seen": 1796831356.481847,
+    "ast_hash": "aa15de3e4ec7bffd61ba47a7d4c31f41",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/StudioAppStore+Printing.swift": {
+    "mtime": 1796831011.1527262,
+    "seen": 1796831356.481848,
+    "ast_hash": "a59c859743481ba9e7c7b3ff978d2c58",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/StudioAppStore+ShopOps.swift": {
+    "mtime": 1796828778.6161864,
+    "seen": 1796831356.481848,
+    "ast_hash": "e98bd2c4e1cd825bc49c30b0c1be456f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/App/StudioAppStore.swift": {
+    "mtime": 1796828718.889672,
+    "seen": 1796831356.4818492,
+    "ast_hash": "6ad565b06593d698f8a63db428c44164",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/ModelHubUI/UnifiedModelHubView.swift": {
+    "mtime": 1796828686.5296752,
+    "seen": 1796831356.4818492,
+    "ast_hash": "3d8b0fa5adc050c2f5efbea09d300ec7",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/AIUpscaleCompareView.swift": {
+    "mtime": 1796828637.5588598,
+    "seen": 1796831356.4818501,
+    "ast_hash": "e815bb7b8fceb28065fdb29a1ee53131",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/Canvas1to1View.swift": {
+    "mtime": 1796831011.1623344,
+    "seen": 1796831356.4818501,
+    "ast_hash": "16be6810d436320d7488be0350f4883a",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/ColorAdjustmentPanelView.swift": {
+    "mtime": 1796828600.4549346,
+    "seen": 1796831356.4818509,
+    "ast_hash": "a01d6cca464e7883305f4af834d44aa1",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/CropPanOverlayView.swift": {
+    "mtime": 1796828637.5498013,
+    "seen": 1796831356.4818509,
+    "ast_hash": "546be30a5344a5c10677f8e90cc0017f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/LayoutConfigSidebarView.swift": {
+    "mtime": 1796828778.5966358,
+    "seen": 1796831356.4818518,
+    "ast_hash": "5809a9ad15cbff882800b6414aa18f23",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/PhotoWorkspaceView.swift": {
+    "mtime": 1796828804.6827326,
+    "seen": 1796831356.4818518,
+    "ast_hash": "d4646ffaf4cc2d7264df294b7e582b9d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/TemplateGalleryView.swift": {
+    "mtime": 1796830996.4320264,
+    "seen": 1796831356.481853,
+    "ast_hash": "4110acba7044a00907da6288e534aba8",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/Printers/PrinterCalibrationView.swift": {
+    "mtime": 1796828686.5198133,
+    "seen": 1796831356.481853,
+    "ast_hash": "e15a008e1cb3be464fd58e88244c0d81",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/ShopOps/CustomerCRMView.swift": {
+    "mtime": 1796828661.3982923,
+    "seen": 1796831356.481854,
+    "ast_hash": "7d1875566674d4f6ddfd65b42429b52d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/ShopOps/KanbanBoardView.swift": {
+    "mtime": 1796828661.38744,
+    "seen": 1796831356.481854,
+    "ast_hash": "55fbd54fae1eab5d29b416787f36a4b0",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/ShopOps/PricingConfigView.swift": {
+    "mtime": 1796828661.4053786,
+    "seen": 1796831356.481854,
+    "ast_hash": "ac66e1b55351508f6a4fc54efc7e83a8",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/ShopOps/StorageBackupSettingsView.swift": {
+    "mtime": 1796828661.4122822,
+    "seen": 1796831356.481855,
+    "ast_hash": "b67a97b3919fa0073a7de4233356022c",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/Studio3DPreview/Studio3DPreviewView.swift": {
+    "mtime": 1796828686.537188,
+    "seen": 1796831356.481855,
+    "ast_hash": "86519b4d82009e263f246231c2954885",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/CalibrationAndDirectPrintTests.swift": {
+    "mtime": 1796826882.0649524,
+    "seen": 1796831356.4818718,
+    "ast_hash": "63bec87546a59fce7edd3ba7bfbcaf1e",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/PdfAccuracyAndCalibrationTests.swift": {
+    "mtime": 1796826882.078924,
+    "seen": 1796831356.481875,
+    "ast_hash": "538a13cb4f1aef75faa9c215eb1ac827",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/SeasonalFrameBundleTests.swift": {
+    "mtime": 1796830988.1460853,
+    "seen": 1796831356.481875,
+    "ast_hash": "bbf66909a3aa5fe3f543e076c7f0e6bd",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft2DEngineTests/StreamingPdfBenchmarkTests.swift": {
+    "mtime": 1796826882.095408,
+    "seen": 1796831356.481877,
+    "ast_hash": "7b2a86bea45984f7d2ed0705cc19bec6",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraft3DBridgeTests/SeamContractTests.swift": {
+    "mtime": 1796827950.047682,
+    "seen": 1796831356.481878,
+    "ast_hash": "0cca5456d1d7a7948db4cfc7e755a359",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftAITests/AITestFixtures.swift": {
+    "mtime": 1796827536.1683192,
+    "seen": 1796831356.481879,
+    "ast_hash": "32c89afb34034fdae1c27d47a7d027fb",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftAITests/ModelHubTests.swift": {
+    "mtime": 1796827536.177536,
+    "seen": 1796831356.48188,
+    "ast_hash": "61ba8f031e36e5f81a044882fcfd8c06",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftAITests/UpscalerAndPdfExtractTests.swift": {
+    "mtime": 1796827536.18463,
+    "seen": 1796831356.4818811,
+    "ast_hash": "2a33a16c78ade2d136e90de6489f3580",
+    "semantic_hash": ""
+  },
+  "Tests/PrintCraftCoreTests/LocalizationAndAppearanceTests.swift": {
+    "mtime": 1796828270.6361687,
+    "seen": 1796831356.4818828,
+    "ast_hash": "fd0a7d094d7475829daff579b8476117",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_film_border.png": {
+    "mtime": 1796828351.832792,
+    "seen": 1796831356.4819012,
+    "ast_hash": "46246d8278cfd5efc820c68b75ad4e97",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_lemon_cream.png": {
+    "mtime": 1796828351.814708,
+    "seen": 1796831356.4819021,
+    "ast_hash": "9410858c74811b3444d4d17530b2a765",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_mint_wave.png": {
+    "mtime": 1796828351.8298426,
+    "seen": 1796831356.481903,
+    "ast_hash": "24548fb84095c3e379bacceef6bf25e3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_palm_linen.png": {
+    "mtime": 1796828351.817679,
+    "seen": 1796831356.481903,
+    "ast_hash": "f80de5d4a9b7a8c9d13f14bac1c7b405",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_sand_minimal.png": {
+    "mtime": 1796828351.8237166,
+    "seen": 1796831356.481904,
+    "ast_hash": "50e636b9e6a0a14e1bbca60aeaafb65d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_sea_breeze.png": {
+    "mtime": 1796828351.8085458,
+    "seen": 1796831356.481904,
+    "ast_hash": "5ccc6aa6344f904526f604eb6540372d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_sky_clouds.png": {
+    "mtime": 1796828351.820763,
+    "seen": 1796831356.481905,
+    "ast_hash": "edc6f7f1196334d98ae93d9dbb69418f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_sunset_coral.png": {
+    "mtime": 1796828351.8117754,
+    "seen": 1796831356.481905,
+    "ast_hash": "0afe54e515523a9d59299a17c7e5ff58",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_summer_terracotta_arc.png": {
+    "mtime": 1796828351.826728,
+    "seen": 1796831356.481905,
+    "ast_hash": "be0d2a9adb88760ea41ca777552b9664",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_chalkboard.png": {
+    "mtime": 1796828351.7809434,
+    "seen": 1796831356.481906,
+    "ast_hash": "81b27a37c28993ef6f227a5e0ec7c994",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_coral_bouquet.png": {
+    "mtime": 1796828351.8053722,
+    "seen": 1796831356.481906,
+    "ast_hash": "8b4f92b30a20ce3d0df5b9127ff9cd8e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_daisy_cream.png": {
+    "mtime": 1796828351.7839448,
+    "seen": 1796831356.481907,
+    "ast_hash": "f40de50ad6bc729c8cf1b49a334f1fd9",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_ivory_gold_pen.png": {
+    "mtime": 1796828351.8023474,
+    "seen": 1796831356.481907,
+    "ast_hash": "fbeeb702e766a0a4fbdf2cd8558c76a8",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_lavender_ribbon.png": {
+    "mtime": 1796828351.796214,
+    "seen": 1796831356.481908,
+    "ast_hash": "99904084cf297310a3b448fddc9b400e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_mint_laurel.png": {
+    "mtime": 1796828351.7992814,
+    "seen": 1796831356.481909,
+    "ast_hash": "ba3e070a8309a25a6f7c371dac2a02d2",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_notebook_grid.png": {
+    "mtime": 1796828351.7871985,
+    "seen": 1796831356.481909,
+    "ast_hash": "5be6d44398f76382e35b370f22a99308",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_sunflower_gold.png": {
+    "mtime": 1796828351.7901478,
+    "seen": 1796831356.48191,
+    "ast_hash": "e4978f07f2211c1ac6055043220e2188",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_teachers_vintage_kraft.png": {
+    "mtime": 1796828351.79319,
+    "seen": 1796831356.48191,
+    "ast_hash": "f38d212fa1576efeffaf568e7361b1a2",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_apricot_gold.png": {
+    "mtime": 1796828351.7443502,
+    "seen": 1796831356.481911,
+    "ast_hash": "ee21188619bbae91e060c3c9c6e93b3a",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_bamboo_ivory.png": {
+    "mtime": 1796828351.7689848,
+    "seen": 1796831356.481911,
+    "ast_hash": "fa0862721f277da1a710a3f4bb1fd024",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_brocade_ruby.png": {
+    "mtime": 1796828351.7749848,
+    "seen": 1796831356.4819121,
+    "ast_hash": "8d2ab0072f8e1dc99b59e45260f4510a",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_calligraphy_cream.png": {
+    "mtime": 1796828351.7596958,
+    "seen": 1796831356.481913,
+    "ast_hash": "20113ccfaa7146139fcc233de4cbc58d",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_crimson_lucky.png": {
+    "mtime": 1796828351.750263,
+    "seen": 1796831356.481914,
+    "ast_hash": "1ec8ec01cd6c14d0028ecd12111b0c7f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_firework_night.png": {
+    "mtime": 1796828351.7719471,
+    "seen": 1796831356.481914,
+    "ast_hash": "8b38418e8e10ba129832acb6648e06eb",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_golden_cloud.png": {
+    "mtime": 1796828351.7629368,
+    "seen": 1796831356.481915,
+    "ast_hash": "74d6550336ca372b94e05f9fdad8bd29",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_jade_banh_chung.png": {
+    "mtime": 1796828351.7565887,
+    "seen": 1796831356.481915,
+    "ast_hash": "ed9ca5823243a6488eb5ebed33580168",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_lacquer_plum.png": {
+    "mtime": 1796828351.7659023,
+    "seen": 1796831356.481916,
+    "ast_hash": "1ba7fbe34a37ffadc75fe32ec3673eb2",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_lantern_silk.png": {
+    "mtime": 1796828351.7532864,
+    "seen": 1796831356.481916,
+    "ast_hash": "876509b446277ca9ca66a0bd8a4681e1",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_peach_blossom.png": {
+    "mtime": 1796828351.7472634,
+    "seen": 1796831356.481917,
+    "ast_hash": "3bfe328070014be652def66b94051190",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_tet_spring_pastel.png": {
+    "mtime": 1796828351.7779498,
+    "seen": 1796831356.481917,
+    "ast_hash": "a8ce709d8d2877d5456e09eee3afe3a6",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_candle_warm.png": {
+    "mtime": 1796828351.726017,
+    "seen": 1796831356.4819179,
+    "ast_hash": "fba822886ec5187d25ee4fa1dc3f86e7",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_candy_cane.png": {
+    "mtime": 1796828351.6985047,
+    "seen": 1796831356.4819179,
+    "ast_hash": "eded759bf90a8795a956978646a845e3",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_cinnamon_plaid.png": {
+    "mtime": 1796828351.7351735,
+    "seen": 1796831356.481919,
+    "ast_hash": "4ab2a3cd1d19dd2e3d84dc7af49da2a4",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_cream_gold_dots.png": {
+    "mtime": 1796828351.689013,
+    "seen": 1796831356.481919,
+    "ast_hash": "a153a74772f9f102b5cbbb07fff574cf",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_frost_silver.png": {
+    "mtime": 1796828351.7201638,
+    "seen": 1796831356.48192,
+    "ast_hash": "8469978cfbe20c3ffce5dfde11fc59db",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_gingerbread.png": {
+    "mtime": 1796828351.7171388,
+    "seen": 1796831356.48192,
+    "ast_hash": "d277bfa461dee1b18a60b6b7e5cb5dc9",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_gold_star.png": {
+    "mtime": 1796828351.6953244,
+    "seen": 1796831356.481921,
+    "ast_hash": "0abd650a4b7f66fa39f4e8b810d25fdf",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_holly_berry.png": {
+    "mtime": 1796828351.7080598,
+    "seen": 1796831356.481921,
+    "ast_hash": "c1d8f89f25ace1c730c80da2a4dc69b8",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_kraft_gift.png": {
+    "mtime": 1796828351.7016628,
+    "seen": 1796831356.4819221,
+    "ast_hash": "530f3f451a91f55bd250be33619f5a12",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_midnight_stars.png": {
+    "mtime": 1796828351.7319083,
+    "seen": 1796831356.4819221,
+    "ast_hash": "9dd2bb8d12f9a74362f6182caecbeac2",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_mistletoe_mint.png": {
+    "mtime": 1796828351.7230828,
+    "seen": 1796831356.481923,
+    "ast_hash": "898e084336b562fb8ca838280d9541d1",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_nordic_knit.png": {
+    "mtime": 1796828351.711095,
+    "seen": 1796831356.481923,
+    "ast_hash": "130c612be10f5923271f1e9f28b3db9b",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_pine_beige.png": {
+    "mtime": 1796828351.6860633,
+    "seen": 1796831356.481924,
+    "ast_hash": "3c4fa4412b9ddc2e8b9708f6794bad50",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_pine_stripes.png": {
+    "mtime": 1796828351.704932,
+    "seen": 1796831356.481924,
+    "ast_hash": "af571479d3b1c873b75cea8e5a2ae09e",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_pinecone_cream.png": {
+    "mtime": 1796828351.7413807,
+    "seen": 1796831356.481924,
+    "ast_hash": "61bac7eb42dc1e4dff74044a729b852f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_red_plaid.png": {
+    "mtime": 1796828351.692393,
+    "seen": 1796831356.481925,
+    "ast_hash": "e8c0c92f7f3dfe373e5f7f38cfe8965f",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_reindeer_kraft.png": {
+    "mtime": 1796828351.7289922,
+    "seen": 1796831356.481925,
+    "ast_hash": "64a4970cf8bc9e765061b00446db31fd",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_ribbon_ivory.png": {
+    "mtime": 1796828351.73822,
+    "seen": 1796831356.481926,
+    "ast_hash": "4bdf089a3e11dc672dff165565e42a49",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_snow_ice.png": {
+    "mtime": 1796828351.6829476,
+    "seen": 1796831356.481926,
+    "ast_hash": "e4050ab527782f871dd5f877d97f61ee",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraft2DEngine/Resources/SeasonalFrames/tpl_xmas_velvet_emerald.png": {
+    "mtime": 1796828351.714094,
+    "seen": 1796831356.481927,
+    "ast_hash": "0ea805370444afd5516cfa226cd11bc7",
+    "semantic_hash": ""
   }
 }
