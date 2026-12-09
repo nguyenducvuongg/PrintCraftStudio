@@ -1,4 +1,4 @@
-import PrintCraftCore
+@_exported import PrintCraftCore
 
 /// Phase 2/3 3D pipeline bridge contracts namespace.
 public enum PrintCraft3DBridgeModule {
