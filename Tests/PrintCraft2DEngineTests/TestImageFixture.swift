@@ -18,12 +18,14 @@ enum TestImageFixture {
         width: Int,
         height: Int,
         solidRgb: (UInt8, UInt8, UInt8)? = nil,
+        solidRgba: (UInt8, UInt8, UInt8, UInt8)? = nil,
         quadrantColors: Bool = false
     ) throws -> URL {
         let image = try makePatternCGImage(
             width: width,
             height: height,
             solidRgb: solidRgb,
+            solidRgba: solidRgba,
             quadrantColors: quadrantColors
         )
         try writeCGImage(image, at: url, type: UTType.png.identifier, properties: nil)
@@ -44,6 +46,7 @@ enum TestImageFixture {
             width: width,
             height: height,
             solidRgb: solidRgb,
+            solidRgba: nil,
             quadrantColors: quadrantColors
         )
         var props: [CFString: Any] = [
@@ -176,6 +179,7 @@ enum TestImageFixture {
         width: Int,
         height: Int,
         solidRgb: (UInt8, UInt8, UInt8)?,
+        solidRgba: (UInt8, UInt8, UInt8, UInt8)?,
         quadrantColors: Bool
     ) throws -> CGImage {
         let safeW = max(1, width)
@@ -189,6 +193,7 @@ enum TestImageFixture {
             width: safeW,
             height: safeH,
             solidRgb: solidRgb,
+            solidRgba: solidRgba,
             quadrantColors: quadrantColors
         )
         let bitmapInfo = CGImageAlphaInfo.premultipliedLast.rawValue
@@ -218,23 +223,25 @@ enum TestImageFixture {
         width: Int,
         height: Int,
         solidRgb: (UInt8, UInt8, UInt8)?,
+        solidRgba: (UInt8, UInt8, UInt8, UInt8)?,
         quadrantColors: Bool
     ) {
         for row in 0..<height {
             for col in 0..<width {
                 let offset = (row * width + col) * 4
-                let (red, green, blue) = colorAt(
+                let (red, green, blue, alpha) = colorAt(
                     col: col,
                     row: row,
                     width: width,
                     height: height,
                     solidRgb: solidRgb,
+                    solidRgba: solidRgba,
                     quadrantColors: quadrantColors
                 )
                 pixels[offset] = red
                 pixels[offset + 1] = green
                 pixels[offset + 2] = blue
-                pixels[offset + 3] = 255
+                pixels[offset + 3] = alpha
             }
         }
     }
@@ -245,25 +252,35 @@ enum TestImageFixture {
         width: Int,
         height: Int,
         solidRgb: (UInt8, UInt8, UInt8)?,
+        solidRgba: (UInt8, UInt8, UInt8, UInt8)?,
         quadrantColors: Bool
-    ) -> (UInt8, UInt8, UInt8) {
+    ) -> (UInt8, UInt8, UInt8, UInt8) {
+        if let solidRgba {
+            let factor = Double(solidRgba.3) / 255.0
+            return (
+                UInt8((Double(solidRgba.0) * factor).rounded()),
+                UInt8((Double(solidRgba.1) * factor).rounded()),
+                UInt8((Double(solidRgba.2) * factor).rounded()),
+                solidRgba.3
+            )
+        }
         if let solidRgb {
-            return solidRgb
+            return (solidRgb.0, solidRgb.1, solidRgb.2, 255)
         }
         if quadrantColors {
             let rightHalf = col >= width / 2
             let bottomHalf = row >= height / 2
             switch (rightHalf, bottomHalf) {
-            case (false, false): return (235, 30, 30)   // Top-left: Red
-            case (true, false): return (30, 220, 40)    // Top-right: Green
-            case (false, true): return (30, 60, 235)    // Bottom-left: Blue
-            case (true, true): return (240, 220, 30)    // Bottom-right: Yellow
+            case (false, false): return (235, 30, 30, 255)   // Top-left: Red
+            case (true, false): return (30, 220, 40, 255)    // Top-right: Green
+            case (false, true): return (30, 60, 235, 255)    // Bottom-left: Blue
+            case (true, true): return (240, 220, 30, 255)    // Bottom-right: Yellow
             }
         }
         let rVal = UInt8((col * 255) / max(1, width - 1))
         let gVal = UInt8((row * 255) / max(1, height - 1))
         let bVal = UInt8(((col ^ row) & 0x7F) + 64)
-        return (rVal, gVal, bVal)
+        return (rVal, gVal, bVal, 255)
     }
 
     private static func writeCGImage(

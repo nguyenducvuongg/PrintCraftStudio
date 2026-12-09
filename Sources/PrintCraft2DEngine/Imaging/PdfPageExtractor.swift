@@ -87,7 +87,36 @@ public struct PdfPageExtractor: PdfExtractionServiceProtocol {
               let page = document.page(at: pageIndex) else {
             throw PdfExtractionError.pageIndexOutOfBounds(index: pageIndex, pageCount: document.pageCount)
         }
+        return try renderPage(page, pageIndex: pageIndex, maxPixelDimension: maxPixelDimension)
+    }
 
+    /// Opens `pdfURL` once and streams page descriptors + thumbnails while draining `autoreleasepool` per page.
+    func extractPages(
+        pdfURL: URL,
+        thumbnailMaxPixelDimension: Int,
+        onBeforePages: () -> Bool,
+        onPage: (PdfPageDescriptor, CGImage?) -> Void
+    ) throws {
+        let document = try openUnlockedDocument(at: pdfURL)
+        guard onBeforePages() else { return }
+
+        for pageIndex in 0..<document.pageCount {
+            autoreleasepool {
+                guard let page = document.page(at: pageIndex) else {
+                    return
+                }
+                let desc = descriptor(for: page, pageIndex: pageIndex)
+                let thumb = try? renderPage(
+                    page,
+                    pageIndex: pageIndex,
+                    maxPixelDimension: thumbnailMaxPixelDimension
+                )
+                onPage(desc, thumb)
+            }
+        }
+    }
+
+    private func renderPage(_ page: PDFPage, pageIndex: Int, maxPixelDimension: Int) throws -> CGImage {
         let (boxType, displayRect) = normalizedBox(for: page)
         guard displayRect.width > 0.0, displayRect.height > 0.0 else {
             throw PdfExtractionError.renderFailed(pageIndex: pageIndex)

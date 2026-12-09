@@ -1,6 +1,7 @@
 import CoreGraphics
 import CryptoKit
 import Foundation
+import ImageIO
 @testable import PrintCraft2DEngine
 @testable import PrintCraftCore
 import Testing
@@ -317,4 +318,35 @@ import Testing
         unproofed, outputColorSpace: .srgb, iccProfileURL: nil
     )
     #expect(srgbImage.colorSpace?.model == .rgb)
+}
+
+@Test func colorSyncConvertToCmykCompositesTransparentPngOnWhitePaper() throws {
+    let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: tmp) }
+
+    let iccURL = try TestImageFixture.writeGenericCMYKProfile(at: tmp.appendingPathComponent("printer.icc"))
+    let transparentPngURL = try TestImageFixture.writePng(
+        at: tmp.appendingPathComponent("transparent.png"),
+        width: 16,
+        height: 16,
+        solidRgba: (0, 0, 0, 0)
+    )
+    let source = try #require(CGImageSourceCreateWithURL(transparentPngURL as CFURL, nil))
+    let transparentCG = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+
+    // Soft-proof must keep transparent alpha intact
+    let softProofed = try ColorSyncSoftProofing.softProof(transparentCG, iccProfileURL: iccURL)
+    let proofedPx = try TestImageFixture.pixelRGBA(in: softProofed, x: 8, y: 8)
+    #expect(proofedPx.a == 0)
+
+    // CMYK export has no alpha channel and must composite transparent regions onto white paper (not black)
+    let cmykImage = try ColorSyncSoftProofing.convertToCMYK(transparentCG, cmykIccURL: iccURL)
+    let cmykData = try #require(cmykImage.dataProvider?.data as Data?)
+    let cmykBytes = [UInt8](cmykData)
+    #expect(cmykBytes.count >= 4)
+    #expect(cmykBytes[0] <= 5 && cmykBytes[1] <= 5 && cmykBytes[2] <= 5 && cmykBytes[3] <= 5)
+
+    let renderedWhite = try TestImageFixture.pixelRGBA(in: cmykImage, x: 8, y: 8)
+    #expect(renderedWhite.r > 245 && renderedWhite.g > 245 && renderedWhite.b > 245)
 }

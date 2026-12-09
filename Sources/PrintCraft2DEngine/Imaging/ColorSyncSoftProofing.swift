@@ -40,7 +40,7 @@ public enum ColorSyncSoftProofing: Sendable {
     public static func softProof(_ image: CGImage, iccProfileURL: URL) throws -> CGImage {
         let proof = try loadValidatedProfile(at: iccProfileURL)
         let display = try sRGBProfile()
-        let source = try extractRGBABuffer(from: image)
+        let source = try extractRGBABuffer(from: image, compositeOnWhite: false)
 
         let keys = try TransformKeys()
         let sequence: [[String: Any]] = [
@@ -141,7 +141,7 @@ public enum ColorSyncSoftProofing: Sendable {
             target = try genericCMYKProfile()
         }
 
-        let source = try extractRGBABuffer(from: image)
+        let source = try extractRGBABuffer(from: image, compositeOnWhite: true)
         let keys = try TransformKeys()
         let sequence: [[String: Any]] = [
             [
@@ -265,22 +265,8 @@ private extension ColorSyncSoftProofing {
         return ValidatedProfile(colorSpace: space, colorSyncProfile: prof)
     }
 
-    static func extractRGBABuffer(from image: CGImage) throws -> RGBABuffer {
-        let fallback = try sRGBProfile()
-        let chosenSpace: CGColorSpace
-        let chosenProfile: ColorSyncProfile
-
-        if let imgSpace = image.colorSpace,
-           imgSpace.model == .rgb,
-           let icc = imgSpace.copyICCData(),
-           let prof = ColorSyncProfileCreate(icc, nil)?.takeRetainedValue() {
-            chosenSpace = imgSpace
-            chosenProfile = prof
-        } else {
-            chosenSpace = fallback.colorSpace
-            chosenProfile = fallback.profile
-        }
-
+    static func extractRGBABuffer(from image: CGImage, compositeOnWhite: Bool = false) throws -> RGBABuffer {
+        let (chosenSpace, chosenProfile) = try resolveSourceColorSpace(for: image)
         let width = image.width
         let height = image.height
         var rgba = [UInt8](repeating: 0, count: width * height * 4)
@@ -298,6 +284,12 @@ private extension ColorSyncSoftProofing {
                   ) else {
                 return false
             }
+            if compositeOnWhite {
+                let white = CGColor(colorSpace: chosenSpace, components: [1.0, 1.0, 1.0, 1.0])
+                    ?? CGColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
+                ctx.setFillColor(white)
+                ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
+            }
             ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
             return true
         }
@@ -306,6 +298,28 @@ private extension ColorSyncSoftProofing {
         }
 
         let pixelCount = width * height
+        if compositeOnWhite {
+            return RGBABuffer(
+                profile: chosenProfile,
+                unpremultipliedBytes: rgba,
+                originalAlpha: [UInt8](repeating: 255, count: pixelCount)
+            )
+        }
+        let alphas = unpremultiplyRGBABuffer(&rgba, pixelCount: pixelCount)
+        return RGBABuffer(profile: chosenProfile, unpremultipliedBytes: rgba, originalAlpha: alphas)
+    }
+
+    static func resolveSourceColorSpace(for image: CGImage) throws -> (CGColorSpace, ColorSyncProfile) {
+        if let imgSpace = image.colorSpace,
+           imgSpace.model == .rgb,
+           let icc = imgSpace.copyICCData(),
+           let prof = ColorSyncProfileCreate(icc, nil)?.takeRetainedValue() {
+            return (imgSpace, prof)
+        }
+        return try sRGBProfile()
+    }
+
+    static func unpremultiplyRGBABuffer(_ rgba: inout [UInt8], pixelCount: Int) -> [UInt8] {
         var alphas = [UInt8](repeating: 255, count: pixelCount)
         for index in 0..<pixelCount {
             let offset = index * 4
@@ -319,7 +333,7 @@ private extension ColorSyncSoftProofing {
             }
             rgba[offset + 3] = 255
         }
-        return RGBABuffer(profile: chosenProfile, unpremultipliedBytes: rgba, originalAlpha: alphas)
+        return alphas
     }
 
     static func rgbaLayout(alpha: ColorSyncAlphaInfo) -> ColorSyncDataLayout {

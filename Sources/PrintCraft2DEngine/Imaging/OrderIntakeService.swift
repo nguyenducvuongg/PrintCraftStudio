@@ -112,7 +112,9 @@ public struct OrderIntakeService: Sendable {
         )
 
         for fileURL in expandURLs(urls) {
-            processDiscoveredFile(fileURL, context: context, state: &state)
+            autoreleasepool {
+                processDiscoveredFile(fileURL, context: context, state: &state)
+            }
         }
         return IntakeBatchResult(
             acceptedItems: state.accepted,
@@ -256,36 +258,38 @@ private extension OrderIntakeService {
     }
 
     func ingestPdfFile(_ fileURL: URL, context: IntakeContext, state: inout IntakeBatchState) {
-        let descriptors: [PdfPageDescriptor]
+        var prepared: (bookmark: Data, archivedRelPath: String?)?
         do {
-            descriptors = try pdfExtractor.inspectPages(pdfURL: fileURL)
+            try pdfExtractor.extractPages(
+                pdfURL: fileURL,
+                thumbnailMaxPixelDimension: Self.thumbnailMaxPixelSize,
+                onBeforePages: {
+                    let archiveGroupId = "pdf_\(UUID().uuidString.lowercased())"
+                    prepared = prepareBookmarkAndArchive(
+                        fileURL: fileURL,
+                        archiveId: archiveGroupId,
+                        context: context,
+                        skipped: &state.skipped
+                    )
+                    return prepared != nil
+                },
+                onPage: { descriptor, pageThumb in
+                    guard let prepared else { return }
+                    appendPdfPageItem(
+                        descriptor: descriptor,
+                        pageThumbnail: pageThumb,
+                        fileURL: fileURL,
+                        bookmark: prepared.bookmark,
+                        archivedRelPath: prepared.archivedRelPath,
+                        context: context,
+                        state: &state
+                    )
+                }
+            )
         } catch PdfExtractionError.passwordProtected {
             state.skipped.append(SkippedIntakeFile(url: fileURL, error: .passwordProtectedPDF(fileURL)))
-            return
         } catch {
             state.skipped.append(SkippedIntakeFile(url: fileURL, error: .unreadableOrCorruptPDF(fileURL)))
-            return
-        }
-
-        let archiveGroupId = "pdf_\(UUID().uuidString.lowercased())"
-        guard let (bookmark, archivedRelPath) = prepareBookmarkAndArchive(
-            fileURL: fileURL,
-            archiveId: archiveGroupId,
-            context: context,
-            skipped: &state.skipped
-        ) else {
-            return
-        }
-
-        for desc in descriptors {
-            appendPdfPageItem(
-                descriptor: desc,
-                fileURL: fileURL,
-                bookmark: bookmark,
-                archivedRelPath: archivedRelPath,
-                context: context,
-                state: &state
-            )
         }
     }
 
@@ -318,17 +322,14 @@ private extension OrderIntakeService {
 
     func appendPdfPageItem(
         descriptor: PdfPageDescriptor,
+        pageThumbnail: CGImage?,
         fileURL: URL,
         bookmark: Data,
         archivedRelPath: String?,
         context: IntakeContext,
         state: inout IntakeBatchState
     ) {
-        guard let pageThumb = try? pdfExtractor.renderPageThumbnail(
-            pdfURL: fileURL,
-            pageIndex: descriptor.pageIndex,
-            maxPixelDimension: Self.thumbnailMaxPixelSize
-        ) else {
+        guard let pageThumb = pageThumbnail else {
             state.skipped.append(SkippedIntakeFile(url: fileURL, error: .unreadableOrCorruptPDF(fileURL)))
             return
         }
