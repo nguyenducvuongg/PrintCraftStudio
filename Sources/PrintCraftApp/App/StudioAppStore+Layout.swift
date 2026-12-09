@@ -27,6 +27,7 @@ extension StudioAppStore {
             widthMm: preset.photoWidthMm, heightMm: preset.photoHeightMm,
             border: preset.borderType, cornerRadiusMm: preset.cornerRadiusMm
         )
+        syncOrderLayoutSettings(presetId: .some(preset.id))
     }
 
     func updateAllItemsDimensionsAndBorder(
@@ -93,6 +94,9 @@ extension StudioAppStore {
         )
         recomputeLayout()
         persistItemsAsync(updated, orderId: aggregate.order.id)
+        if applyToAll {
+            syncOrderLayoutSettings(templateId: .some(frameId))
+        }
     }
 
     func applyColorToAllItems(_ adjustments: ColorAdjustmentValues) async {
@@ -162,6 +166,128 @@ extension StudioAppStore {
         )
         recomputeLayout()
         await persistItemsNow(items, orderId: aggregate.order.id, replaceInMemoryItems: true)
+    }
+
+    func syncOrderLayoutSettings(
+        templateId: String?? = nil,
+        presetId: String?? = nil,
+        targetPrinterId: String?? = nil,
+        applyCalibrationToPdf: Bool? = nil,
+        primaryServiceId: String?? = nil
+    ) {
+        guard let aggregate = activeOrder else {
+            recomputeLayout()
+            return
+        }
+        var order = aggregate.order
+        order.paperSize = layoutConfig.paperSize
+        order.customPaperWidthMm = layoutConfig.paperSize == .custom
+            ? layoutConfig.customPaperDimensionsMm?.width
+            : nil
+        order.customPaperHeightMm = layoutConfig.paperSize == .custom
+            ? layoutConfig.customPaperDimensionsMm?.height
+            : nil
+        order.layoutMode = layoutConfig.layoutMode
+        order.gapBetweenPhotosMm = layoutConfig.gapBetweenPhotosMm
+        order.marginTopMm = layoutConfig.marginMm.top
+        order.marginBottomMm = layoutConfig.marginMm.bottom
+        order.marginLeftMm = layoutConfig.marginMm.left
+        order.marginRightMm = layoutConfig.marginMm.right
+        order.bleedMarginMm = layoutConfig.bleedMarginMm
+        order.hasCutLines = layoutConfig.hasCutLines
+        order.cutLineStyle = layoutConfig.cutLineStyle
+        order.cutLineThicknessPt = layoutConfig.cutLineThicknessPt
+        order.cutLineContrastMode = layoutConfig.cutLineContrastMode
+        order.manualCutOptimization = layoutConfig.manualCutOptimization
+        order.showMarginCutLabels = layoutConfig.showMarginCutLabels
+        if let templateId { order.templateId = templateId }
+        if let presetId { order.presetId = presetId }
+        if let targetPrinterId { order.targetPrinterId = targetPrinterId }
+        if let applyCalibrationToPdf { order.applyPrinterCalibrationToPdf = applyCalibrationToPdf }
+        if let primaryServiceId { order.primaryServiceId = primaryServiceId }
+
+        activeOrder = PrintOrderAggregate(
+            order: order, customer: aggregate.customer,
+            items: aggregate.items, addons: aggregate.addons, metadata3D: aggregate.metadata3D
+        )
+        recomputeLayout()
+
+        let snapshot = order
+        persistOrderSettingsTask?.cancel()
+        persistOrderSettingsTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(180))
+            guard !Task.isCancelled else { return }
+            do {
+                let updatedOrder = try await self?.repository.updateOrder(snapshot)
+                guard let self, let updatedOrder, self.activeOrder?.order.id == updatedOrder.id,
+                      let current = self.activeOrder else {
+                    return
+                }
+                self.activeOrder = PrintOrderAggregate(
+                    order: updatedOrder, customer: current.customer,
+                    items: current.items, addons: current.addons, metadata3D: current.metadata3D
+                )
+            } catch {
+                self?.errorBanner = error.localizedDescription
+            }
+        }
+    }
+
+    func updateSelectedItemProperties(
+        itemId: String,
+        photoWidthMm: Double,
+        photoHeightMm: Double,
+        quantity: Int,
+        serviceItemId: String?
+    ) {
+        guard let aggregate = activeOrder,
+              let existing = aggregate.items.first(where: { $0.id == itemId }) else {
+            return
+        }
+        let updatedItem = OrderPhotoItem(
+            id: existing.id, orderId: existing.orderId, serviceItemId: serviceItemId,
+            sourceOriginOrderId: existing.sourceOriginOrderId, sourcePathDisplay: existing.sourcePathDisplay,
+            bookmarkData: existing.bookmarkData, archivedRelPath: existing.archivedRelPath,
+            sourceKind: existing.sourceKind, pdfPageIndex: existing.pdfPageIndex,
+            pixelWidth: existing.pixelWidth, pixelHeight: existing.pixelHeight,
+            photoWidthMm: photoWidthMm, photoHeightMm: photoHeightMm, quantity: max(1, quantity),
+            cropX: existing.cropX, cropY: existing.cropY, cropZoom: existing.cropZoom,
+            brightness: existing.brightness, contrast: existing.contrast, temperature: existing.temperature,
+            colorPreset: existing.colorPreset, borderStyle: existing.borderStyle,
+            cornerRadiusMm: existing.cornerRadiusMm, enableBleed: existing.enableBleed,
+            frameStyleId: existing.frameStyleId, isPolaroidMini: existing.isPolaroidMini,
+            isGiftBonusSlot: existing.isGiftBonusSlot, aiEnhanced: existing.aiEnhanced,
+            aiEnhancementModel: existing.aiEnhancementModel, enhancedCacheRelPath: existing.enhancedCacheRelPath,
+            slotOrder: existing.slotOrder
+        )
+        updateSingleItem(updatedItem)
+    }
+
+    func setOrderAddon(service: ServiceItem, enabled: Bool, quantity: Int) async {
+        guard let aggregate = activeOrder else { return }
+        var addons = aggregate.addons.filter { $0.serviceItemId != service.id }
+        if enabled {
+            let safeQty = max(1, quantity)
+            addons.append(OrderAddonItem(
+                orderId: aggregate.order.id,
+                serviceItemId: service.id,
+                quantity: safeQty,
+                appliedUnitPriceVnd: service.unitPriceVnd
+            ))
+        }
+        do {
+            let updated = try await repository.saveOrderAddons(orderId: aggregate.order.id, addons: addons)
+            if activeOrder?.order.id == updated.order.id {
+                let currentItems = activeOrder?.items ?? updated.items
+                activeOrder = PrintOrderAggregate(
+                    order: updated.order, customer: updated.customer,
+                    items: currentItems, addons: updated.addons, metadata3D: updated.metadata3D
+                )
+            }
+            await refreshKanban()
+        } catch {
+            errorBanner = error.localizedDescription
+        }
     }
 
     private func persistItemsAsync(_ items: [OrderPhotoItem], orderId: String) {

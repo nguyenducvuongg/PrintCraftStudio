@@ -90,13 +90,18 @@ public actor Sha256VerifiedDownloader: AIModelHubProtocol {
         self.catalogOrder = catalogModels.map(\.modelId)
         var map: [String: InstalledAIModel] = [:]
         for model in catalogModels {
-            map[model.modelId] = model
+            map[model.modelId] = Self.reconcileWithDisk(model, storagePaths: storagePaths)
         }
         self.modelsById = map
     }
 
     public func catalog() async -> [InstalledAIModel] {
-        catalogOrder.compactMap { modelsById[$0] }
+        for modelId in catalogOrder where !activeDownloads.contains(modelId) {
+            if let existing = modelsById[modelId] {
+                modelsById[modelId] = Self.reconcileWithDisk(existing, storagePaths: storagePaths)
+            }
+        }
+        return catalogOrder.compactMap { modelsById[$0] }
     }
 
     public func downloadModel(
@@ -425,9 +430,34 @@ private extension Sha256VerifiedDownloader {
     }
 
     func safeModelFileName(for model: InstalledAIModel, remoteURL: URL) -> String {
+        Self.safeModelFileName(for: model, remoteURL: remoteURL)
+    }
+
+    static func safeModelFileName(for model: InstalledAIModel, remoteURL: URL) -> String {
         let ext = remoteURL.pathExtension
         let safeExt = ext.isEmpty ? "bin" : ext.filter { $0.isLetter || $0.isNumber }
         let extSuffix = safeExt.isEmpty ? "bin" : safeExt
         return "\(model.modelId).\(extSuffix)"
+    }
+
+    static func reconcileWithDisk(_ model: InstalledAIModel, storagePaths: StoragePaths) -> InstalledAIModel {
+        guard model.status != .corrupted,
+              let rawURL = model.downloadSourceUrl,
+              let remoteURL = URL(string: rawURL) else {
+            return model
+        }
+        let fileName = safeModelFileName(for: model, remoteURL: remoteURL)
+        guard let candidate = try? IDValidator.safeChildURL(parent: storagePaths.modelsDir, childName: fileName) else {
+            return model
+        }
+        var updated = model
+        if FileManager.default.fileExists(atPath: candidate.path) {
+            updated.localRelPath = fileName
+            updated.status = .ready
+        } else if updated.status == .ready {
+            updated.localRelPath = nil
+            updated.status = updated.category == .upscale2D ? .notInstalled : .phase2Planned
+        }
+        return updated
     }
 }

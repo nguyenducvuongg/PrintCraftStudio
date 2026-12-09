@@ -226,6 +226,46 @@ import Testing
     }
 }
 
+@Test func downloaderReconcilesExistingModelFilesOnDiskAcrossRestart() async throws {
+    let paths = StoragePaths.temporaryFixture()
+    defer { try? FileManager.default.removeItem(at: paths.rootDirectory) }
+
+    let pinnedURL = try #require(
+        URL(string: "https://huggingface.co/printcraft/test/resolve/4444444444444444444444444444444444444444/model.safetensors")
+    )
+    let payload = Data("persisted-weights".utf8)
+    let model = InstalledAIModel(
+        modelId: "persisted-test-model",
+        displayName: "Persisted Test Model",
+        category: .upscale2D,
+        runtime: .mlxSwift,
+        downloadSourceUrl: pinnedURL.absoluteString,
+        expectedSha256: sha256Hex(of: payload),
+        estimatedDownloadMb: 1,
+        estimatedPeakRamGb: 4.0
+    )
+
+    let firstSession = Sha256VerifiedDownloader(
+        storagePaths: paths,
+        catalogModels: [model],
+        transferClient: MockModelTransferClient(payloadByURL: [pinnedURL: payload]),
+        availableDiskSpaceProvider: { _ in 100 * Sha256VerifiedDownloader.bytesPerMb }
+    )
+    let downloaded = try await firstSession.downloadModel(modelId: model.modelId) { _ in }
+    #expect(downloaded.status == .ready)
+
+    let restartedSession = Sha256VerifiedDownloader(
+        storagePaths: paths,
+        catalogModels: [model],
+        transferClient: MockModelTransferClient(payloadByURL: [:]),
+        availableDiskSpaceProvider: { _ in 100 * Sha256VerifiedDownloader.bytesPerMb }
+    )
+    let reconciled = try #require(await restartedSession.catalog().first(where: { $0.modelId == model.modelId }))
+    #expect(reconciled.status == .ready)
+    #expect(reconciled.localRelPath == "persisted-test-model.safetensors")
+    #expect(try await restartedSession.verifyModelIntegrity(modelId: model.modelId))
+}
+
 private final class ProgressPhaseTracker: Sendable {
     private let phases = Mutex<[AIModelInstallStatus]>([])
 

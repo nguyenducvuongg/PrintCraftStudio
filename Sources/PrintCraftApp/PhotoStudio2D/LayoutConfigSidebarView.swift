@@ -10,7 +10,6 @@ struct LayoutConfigSidebarView: View {
     @State private var customPaperWidthMm: Double = 130.0
     @State private var customPaperHeightMm: Double = 190.0
     @State private var presetNameDraft: String = ""
-    @State private var applyCalibrationToPdf: Bool = false
     @State private var printCopies: Int = 1
 
     var body: some View {
@@ -19,6 +18,8 @@ struct LayoutConfigSidebarView: View {
                 paperAndModeSection
                 Divider()
                 photoSizeAndBorderSection
+                Divider()
+                SelectedItemAndAddonSection(store: store)
                 Divider()
                 marginsAndBleedSection
                 Divider()
@@ -50,13 +51,15 @@ struct LayoutConfigSidebarView: View {
                     TextField(store.t("config.presetName"), text: $presetNameDraft)
                         .textFieldStyle(.roundedBorder)
                     Button(store.t("config.saveCustomPreset")) {
+                        let widthMm = store.layoutConfig.customPaperDimensionsMm?.width ?? customPaperWidthMm
+                        let heightMm = store.layoutConfig.customPaperDimensionsMm?.height ?? customPaperHeightMm
                         let name = presetNameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-                        let fallbackName = "Custom \(Int(customPaperWidthMm))x\(Int(customPaperHeightMm))"
+                        let fallbackName = "Custom \(Int(widthMm))x\(Int(heightMm))"
                         let preset = PrintPreset(
                             presetName: name.isEmpty ? fallbackName : name,
                             paperSize: .custom,
-                            customPaperWidthMm: customPaperWidthMm,
-                            customPaperHeightMm: customPaperHeightMm,
+                            customPaperWidthMm: widthMm,
+                            customPaperHeightMm: heightMm,
                             photoWidthMm: store.defaultPhotoWidthMm,
                             photoHeightMm: store.defaultPhotoHeightMm,
                             gapBetweenPhotosMm: store.layoutConfig.gapBetweenPhotosMm,
@@ -202,7 +205,7 @@ struct LayoutConfigSidebarView: View {
 
     private var outputActionsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Toggle(store.t("print.applyCalibrationToPdf"), isOn: $applyCalibrationToPdf)
+            Toggle(store.t("print.applyCalibrationToPdf"), isOn: applyCalibrationBinding)
                 .font(.caption)
 
             Stepper("\(store.t("print.copies")): \(printCopies)", value: $printCopies, in: 1...500)
@@ -250,7 +253,7 @@ private extension LayoutConfigSidebarView {
                         width: customPaperWidthMm, height: customPaperHeightMm
                     )
                 }
-                store.recomputeLayout()
+                store.syncOrderLayoutSettings()
             }
         )
     }
@@ -259,11 +262,12 @@ private extension LayoutConfigSidebarView {
         Binding(
             get: { store.layoutConfig.customPaperDimensionsMm?.width ?? customPaperWidthMm },
             set: { val in
-                customPaperWidthMm = min(1500.0, max(10.0, val))
-                store.layoutConfig.customPaperDimensionsMm = SizeMm(
-                    width: customPaperWidthMm, height: customPaperHeightMm
-                )
-                store.recomputeLayout()
+                let clamped = min(1500.0, max(10.0, val))
+                let existingH = store.layoutConfig.customPaperDimensionsMm?.height ?? customPaperHeightMm
+                customPaperWidthMm = clamped
+                customPaperHeightMm = existingH
+                store.layoutConfig.customPaperDimensionsMm = SizeMm(width: clamped, height: existingH)
+                store.syncOrderLayoutSettings()
             }
         )
     }
@@ -272,11 +276,12 @@ private extension LayoutConfigSidebarView {
         Binding(
             get: { store.layoutConfig.customPaperDimensionsMm?.height ?? customPaperHeightMm },
             set: { val in
-                customPaperHeightMm = min(1500.0, max(10.0, val))
-                store.layoutConfig.customPaperDimensionsMm = SizeMm(
-                    width: customPaperWidthMm, height: customPaperHeightMm
-                )
-                store.recomputeLayout()
+                let clamped = min(1500.0, max(10.0, val))
+                let existingW = store.layoutConfig.customPaperDimensionsMm?.width ?? customPaperWidthMm
+                customPaperWidthMm = existingW
+                customPaperHeightMm = clamped
+                store.layoutConfig.customPaperDimensionsMm = SizeMm(width: existingW, height: clamped)
+                store.syncOrderLayoutSettings()
             }
         )
     }
@@ -286,7 +291,7 @@ private extension LayoutConfigSidebarView {
             get: { store.layoutConfig.layoutMode },
             set: { mode in
                 store.layoutConfig.layoutMode = mode
-                store.recomputeLayout()
+                store.syncOrderLayoutSettings()
             }
         )
     }
@@ -351,84 +356,84 @@ private extension LayoutConfigSidebarView {
     var gapBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.gapBetweenPhotosMm },
-            set: { store.layoutConfig.gapBetweenPhotosMm = min(50.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.gapBetweenPhotosMm = min(50.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var bleedBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.bleedMarginMm },
-            set: { store.layoutConfig.bleedMarginMm = min(20.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.bleedMarginMm = min(20.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var marginTopBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.marginMm.top },
-            set: { store.layoutConfig.marginMm.top = min(100.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.marginMm.top = min(100.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var marginBottomBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.marginMm.bottom },
-            set: { store.layoutConfig.marginMm.bottom = min(100.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.marginMm.bottom = min(100.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var marginLeftBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.marginMm.left },
-            set: { store.layoutConfig.marginMm.left = min(100.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.marginMm.left = min(100.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var marginRightBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.marginMm.right },
-            set: { store.layoutConfig.marginMm.right = min(100.0, max(0.0, $0)); store.recomputeLayout() }
+            set: { store.layoutConfig.marginMm.right = min(100.0, max(0.0, $0)); store.syncOrderLayoutSettings() }
         )
     }
 
     var hasCutLinesBinding: Binding<Bool> {
         Binding(
             get: { store.layoutConfig.hasCutLines },
-            set: { store.layoutConfig.hasCutLines = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.hasCutLines = $0; store.syncOrderLayoutSettings() }
         )
     }
 
     var cutStyleBinding: Binding<CutLineStyle> {
         Binding(
             get: { store.layoutConfig.cutLineStyle },
-            set: { store.layoutConfig.cutLineStyle = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.cutLineStyle = $0; store.syncOrderLayoutSettings() }
         )
     }
 
     var cutContrastBinding: Binding<CutLineContrastMode> {
         Binding(
             get: { store.layoutConfig.cutLineContrastMode },
-            set: { store.layoutConfig.cutLineContrastMode = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.cutLineContrastMode = $0; store.syncOrderLayoutSettings() }
         )
     }
 
     var cutThicknessBinding: Binding<Double> {
         Binding(
             get: { store.layoutConfig.cutLineThicknessPt },
-            set: { store.layoutConfig.cutLineThicknessPt = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.cutLineThicknessPt = $0; store.syncOrderLayoutSettings() }
         )
     }
 
     var manualCutOptBinding: Binding<Bool> {
         Binding(
             get: { store.layoutConfig.manualCutOptimization },
-            set: { store.layoutConfig.manualCutOptimization = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.manualCutOptimization = $0; store.syncOrderLayoutSettings() }
         )
     }
 
     var marginLabelsBinding: Binding<Bool> {
         Binding(
             get: { store.layoutConfig.showMarginCutLabels },
-            set: { store.layoutConfig.showMarginCutLabels = $0; store.recomputeLayout() }
+            set: { store.layoutConfig.showMarginCutLabels = $0; store.syncOrderLayoutSettings() }
         )
     }
 
@@ -439,12 +444,20 @@ private extension LayoutConfigSidebarView {
         )
     }
 
+    var applyCalibrationBinding: Binding<Bool> {
+        Binding(
+            get: { store.activeOrder?.order.applyPrinterCalibrationToPdf ?? false },
+            set: { store.syncOrderLayoutSettings(applyCalibrationToPdf: $0) }
+        )
+    }
+
     func savePdfWithPanel() {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.pdf]
         panel.nameFieldStringValue = "\(store.activeOrder?.order.orderCode ?? "PrintCraft")_300dpi.pdf"
+        let applyCal = store.activeOrder?.order.applyPrinterCalibrationToPdf ?? false
         if panel.runModal() == .OK, let url = panel.url {
-            Task { await store.exportPdf(to: url, applyPrinterCalibration: applyCalibrationToPdf) }
+            Task { await store.exportPdf(to: url, applyPrinterCalibration: applyCal) }
         }
     }
 }

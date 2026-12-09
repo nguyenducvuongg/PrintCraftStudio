@@ -1561,6 +1561,48 @@
         "en": { "stringUnit": { "state": "translated", "value": "Phase 3 Watertight Print Prep (C++20 Manifold)" } },
         "vi": { "stringUnit": { "state": "translated", "value": "Giai đoạn 3 Tách Part, Khớp & Chốt (C++20 Manifold)" } }
       }
+    },
+    "config.selectedItem": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Selected Photo (Multi-size)" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Ảnh đang chọn (Đa cỡ)" } }
+      }
+    },
+    "config.noItemSelected": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tap a photo slot on the sheet to edit its individual size & quantity." } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Chọn một ô ảnh trên tờ in để chỉnh cỡ & số lượng riêng." } }
+      }
+    },
+    "config.itemQuantity": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copies for This Photo" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Số lượng ảnh này" } }
+      }
+    },
+    "config.itemService": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Item Pricing Service" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Dịch vụ tính giá" } }
+      }
+    },
+    "config.addonsSection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Finishing Add-ons" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Gia công cộng thêm" } }
+      }
+    },
+    "config.targetPrinter": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Target Printer" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Máy in đích" } }
+      }
+    },
+    "config.systemDefaultPrinter": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System Default" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Mặc định hệ thống" } }
+      }
     }
   }
 }

@@ -1,17 +1,17 @@
 # Graph Report - 2-3D_printer_project  (2026-12-09)
 
 ## Corpus Check
-- 150 files · ~128,468 words
+- 151 files · ~130,269 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .resolved 1, .xcstrings 1)
 
 ## Summary
-- 2476 nodes · 7011 edges · 98 communities (81 shown, 17 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 482 edges (avg confidence: 0.85)
+- 2530 nodes · 7117 edges · 116 communities (84 shown, 32 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 486 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d688eb8a`
+- Built from commit: `d4a97fb4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,21 +29,21 @@
 - OrderPhotoItem
 - Implementation Plan Template
 - CutLineStyle Enum (marginTicks, fullThroughLines, sharedCutLines, cornerTicks)
-- StreamingPdfExporter
+- .mmToPt
 - PDF Vector Invitation Preservation
 - Double
 - PrintOrderAggregate
 - StoragePaths
 - MemoryArbiter
 - Sendable
-- Codable
+- PaperSize
 - BinRect
-- ServiceItem
+- Customer
 - OrderIntakeService
 - ColorSyncError
 - .calculate
-- AIModelInstallStatus
-- RectMm
+- InstalledAIModel
+- EdgeInsetsMm
 - CoreImageAdjustmentPipeline
 - .swiftlint.yml
 - ImageAdjustmentAndDpiTests.swift
@@ -71,7 +71,7 @@
 - PrintStylePreset
 - UpscaleRequest
 - StudioAppStore
-- .makeSlot
+- StreamingPdfExporter
 - LabColorMatcher
 - Package.swift
 - PhotoWorkspaceView
@@ -83,43 +83,54 @@
 - AIUpscaleCompareView
 - NavigationShellView
 - MacBookResourceMonitor
-- AppPreferences
+- .safeChildURL
 - PrinterCalibrationView
 - seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe
 - Studio3DStep
 - TemplateGalleryView
 - MockModelTransferClient
 - CustomerCRMView
-- PrintStylePreset
+- .drawMarginCutLabelIfFits
 - seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe
-- PhotoSourceKind
 - AppDestination
 - UnifiedModelHubView
 - CropPanOverlayView
-- FastBatchCoreMLUpscaler
-- .exportPdf
-- SeedVR2MLXUpscaler.swift
-- Studio3DPreviewView
+- BinRect
 - StudioAppStore
+- AIError
+- Studio3DPreviewView
+- SelectedItemAndAddonSection
+- StudioAppStore
+- PdfExportWarning
 - PricingConfigView
 - Seam3DError
+- LayoutResult
 - OnboardingOverlayView
-- Studio2DStep
+- SlotCanvasTile
 - ColorAdjustmentPanelView
 - .validateOrderID
 - .clamped
 - package_dmg.sh
+- AIModelLease
+- PdfExportError
+- ModelCatalog
+- Optional
+- .unitField
+- .addonRow
+- PrintCraft2DEngine.swift
+- PrintCraft3DBridge.swift
+- PrintCraftAI.swift
 
 ## God Nodes (most connected - your core abstractions)
-1. `PrintCraftCore` - 88 edges
+1. `PrintCraftCore` - 89 edges
 2. `SizeMm` - 86 edges
-3. `OrderPhotoItem` - 69 edges
-4. `PrintOrder` - 67 edges
-5. `InstalledAIModel` - 60 edges
-6. `LayoutSheetConfiguration` - 55 edges
-7. `StudioAppStore` - 52 edges
+3. `PrintOrder` - 70 edges
+4. `OrderPhotoItem` - 64 edges
+5. `InstalledAIModel` - 64 edges
+6. `StudioAppStore` - 55 edges
+7. `LayoutSheetConfiguration` - 55 edges
 8. `RectMm` - 49 edges
-9. `ServiceItem` - 47 edges
+9. `LayoutConfigSidebarView` - 46 edges
 10. `PaperSize` - 46 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -127,12 +138,12 @@
   docs/superpowers/plans/2026-12-05-phase1-2d-studio-and-shop-core.md → .specify/memory/constitution.md
 - `Custom Dimensions & Optimal Manual Hand-Cut Guides (4 Styles + Dual-Tone + Margin Labels)` --references--> `CutLineStyle Enum (marginTicks, fullThroughLines, sharedCutLines, cornerTicks)`  [INFERRED]
   docs/superpowers/specs/2026-12-05-printcraft-studio-design.md → specs/001-unified-studio-2d-mvp/contracts/LayoutEngineContract.md
-- `foreignKeysAndRecordRoundTripsEnforceRelationalIntegrity()` --calls--> `OrderPhotoItem`  [INFERRED]
-  Tests/PrintCraftShopTests/DatabaseMigrationTests.swift → Sources/PrintCraftCore/Models/OrderPhotoItem.swift
-- `seasonalFrameOverlayRendersCleanlyIn300DpiPdf()` --calls--> `StreamingPdfExporter`  [INFERRED]
-  Tests/PrintCraft2DEngineTests/SeasonalFrameBundleTests.swift → Sources/PrintCraft2DEngine/Printing/StreamingPdfExporter.swift
-- `cutMarkStylesPunchOutAndAvoidInteriors()` --calls--> `RectMm`  [INFERRED]
-  Tests/PrintCraft2DEngineTests/GridAndBasicLayoutTests.swift → Sources/PrintCraft2DEngine/Geometry/GeometryTypes.swift
+- `downloaderEnforcesTwoXDiskSpaceGuardBeforeTransfer()` --calls--> `Sha256VerifiedDownloader`  [INFERRED]
+  Tests/PrintCraftAITests/ModelHubTests.swift → Sources/PrintCraftAI/ModelHub/Sha256VerifiedDownloader.swift
+- `downloaderReconcilesExistingModelFilesOnDiskAcrossRestart()` --calls--> `Sha256VerifiedDownloader`  [INFERRED]
+  Tests/PrintCraftAITests/ModelHubTests.swift → Sources/PrintCraftAI/ModelHub/Sha256VerifiedDownloader.swift
+- `downloaderRejectsPathTraversalModelIdentifiers()` --calls--> `Sha256VerifiedDownloader`  [INFERRED]
+  Tests/PrintCraftAITests/ModelHubTests.swift → Sources/PrintCraftAI/ModelHub/Sha256VerifiedDownloader.swift
 
 ## Import Cycles
 - None detected.
@@ -148,7 +159,7 @@
 - **24 GB Unified Memory & Storage Discipline Mechanisms** — specs_001_unified_studio_2d_mvp_research_zero_blob_bookmarks, specs_001_unified_studio_2d_mvp_research_streaming_pdf_colorsync_print, specs_001_unified_studio_2d_mvp_research_two_tier_ai_memory_arbiter [INFERRED 0.85]
 - **Spec-Kit Workflow Document Templates** — specify_templates_constitution_template_document, specify_templates_spec_template_document, specify_templates_plan_template_document, specify_templates_tasks_template_document, specify_templates_checklist_template_document [INFERRED 0.85]
 
-## Communities (98 total, 17 thin omitted)
+## Communities (116 total, 32 thin omitted)
 
 ### Community 0 - "PrintCraftCore Module"
 Cohesion: 0.12
@@ -192,7 +203,7 @@ Nodes (13): Generation3DWorkerProtocol, MeshPrintPrepProtocol, PartSplitRequest,
 
 ### Community 10 - "OrderPhotoItem"
 Cohesion: 0.11
-Nodes (16): EmptySlotSuggestion, LayoutError, .errorDescription, invalidConfiguration, invalidPaperDimensions, itemExceedsPrintableArea, LayoutResult, LayoutSheet (+8 more)
+Nodes (12): OrientationChoice, .capacity, ResolvedContext, SpecializedPresetHelper, GridPresetSpec, PhotoboothGeometry, SpecializedTemplateSolver, OrderPhotoItem (+4 more)
 
 ### Community 11 - "Implementation Plan Template"
 Cohesion: 0.22
@@ -202,61 +213,61 @@ Nodes (7): Requirements Checklist Template, Project Constitution Template, Imple
 Cohesion: 0.15
 Nodes (7): Repeat, Single, Collage & Batch Layout Modes, Contract: PrintCraft2DEngine — Layout & Bin Packing Engine, Grid Layout Mode & Bleed Clamping, SwiftPM Target: PrintCraft2DEngine, US2: 6-Mode Auto Layout, Multi-Size Paper Optimization, Manual Cutting & 1,000-Photo Batch, Task Component: CutMarksGenerator & Manual Cut-Line Styles (T019, T021), Phase 4: US2 Implementation (T019-T024 Layout Solvers, CutMarks & 1,000-Photo Batch)
 
-### Community 13 - "StreamingPdfExporter"
-Cohesion: 0.06
-Nodes (22): CalibrationTestSheetError, .errorDescription, paperTooSmallForCalibrationInset, pdfContextCreationFailed, CalibrationTestSheetGenerator, TextAlignment, center, leading (+14 more)
+### Community 13 - ".mmToPt"
+Cohesion: 0.16
+Nodes (9): CalibrationTestSheetError, .errorDescription, paperTooSmallForCalibrationInset, pdfContextCreationFailed, CalibrationTestSheetGenerator, TextAlignment, center, leading (+1 more)
 
 ### Community 16 - "Double"
-Cohesion: 0.08
-Nodes (27): CutMarkAxis, horizontal, vertical, CutMarkOutput, CutMarksGenerator, CutMarkSpan, CutMarkSpanGeometry, CutMarkSegmentKind (+19 more)
+Cohesion: 0.06
+Nodes (38): CutMarkAxis, horizontal, vertical, CutMarkOutput, CutMarksGenerator, CutMarkSpan, CutMarkSpanGeometry, CutMarkSegmentKind (+30 more)
 
 ### Community 17 - "PrintOrderAggregate"
-Cohesion: 0.08
-Nodes (10): StudioAppStore, ColorPresetName, auto, brightSkin, clear, none, ColorAdjustmentValues, PrintOrderAggregate (+2 more)
+Cohesion: 0.07
+Nodes (11): ColorPresetName, auto, brightSkin, clear, none, ColorAdjustmentValues, PrintOrderAggregate, PrintOrderSummary (+3 more)
 
 ### Community 18 - "StoragePaths"
 Cohesion: 0.06
 Nodes (21): StoragePaths, .aiTempDir, .backupsDir, .dataRoot, .dbFileURL, .models3DDir, .modelsDir, .orders2DDir (+13 more)
 
 ### Community 19 - "MemoryArbiter"
-Cohesion: 0.13
-Nodes (14): AIModelLease, AIResourceError, exceedsSafeMemoryBudget, modelBusy, MemoryArbiter, .currentIdleUnloadGenerationForTesting, .currentLoadedHeavyModelId, .hasActiveHeavyLease (+6 more)
+Cohesion: 0.14
+Nodes (14): DefaultCoreMLFastBatchBackend, FastBatchCoreMLUpscaler, FastBatchInferenceBackend, MemoryArbiter, .currentIdleUnloadGenerationForTesting, .currentLoadedHeavyModelId, .hasActiveHeavyLease, fastBatchCoreMLUpscalerScales2xAnd4xWithoutMutatingSource() (+6 more)
 
 ### Community 20 - "Sendable"
-Cohesion: 0.06
-Nodes (51): Code, borderlessPrinterRequired, itemSkipped, marginTooNarrowForCutLabels, CalibrationWarning, anisotropicFeedDrift, PdfExportProgress, PdfExportServiceProtocol (+43 more)
+Cohesion: 0.04
+Nodes (84): Code, borderlessPrinterRequired, itemSkipped, marginTooNarrowForCutLabels, SystemPrinterDescriptor, PdfExportProgress, Code, anisotropicFeedDrift (+76 more)
 
-### Community 21 - "Codable"
-Cohesion: 0.07
-Nodes (41): PrintOrder, CutLineContrastMode, darkGray, highContrastDualTone, CutLineStyle, cornerTicks, fullThroughLines, marginTicks (+33 more)
+### Community 21 - "PaperSize"
+Cohesion: 0.13
+Nodes (18): Order3DMetadata, .id, OrderAddonItem, PrinterConfiguration, PrintPreset, PrintTemplate, ServiceItem, PaperSize (+10 more)
 
 ### Community 22 - "BinRect"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (9): ShelfOrientationPolicy, maxRowFill, minHeight, ShelfStripPacker, ShelfRow, SizeGroup, .frontOrder, .hasRemaining (+1 more)
 
-### Community 23 - "ServiceItem"
-Cohesion: 0.05
-Nodes (20): Order3DMetadata, .id, Customer, OrderAddonItem, PrinterConfiguration, PrintPreset, PrintTemplate, ServiceItem (+12 more)
+### Community 23 - "Customer"
+Cohesion: 0.08
+Nodes (3): Customer, GRDBShopRepository, CustomerDetailSummary
 
 ### Community 24 - "OrderIntakeService"
 Cohesion: 0.05
 Nodes (44): IntakeBatchResult, IntakeSkipError, archiveCopyFailed, bookmarkCreationFailed, .errorDescription, fileNotFound, passwordProtectedPDF, thumbnailGenerationFailed (+36 more)
 
 ### Community 25 - "ColorSyncError"
-Cohesion: 0.12
-Nodes (13): ColorSyncError, conversionFailed, .errorDescription, invalidICCProfile, nonCMYKProfile, unreadableProfile, unsupportedProfileExtension, ColorSyncSoftProofing (+5 more)
+Cohesion: 0.11
+Nodes (14): ColorSync, ColorSyncError, conversionFailed, .errorDescription, invalidICCProfile, nonCMYKProfile, unreadableProfile, unsupportedProfileExtension (+6 more)
 
 ### Community 26 - ".calculate"
-Cohesion: 0.10
-Nodes (15): KanbanBoardView, .body, .headerBar, .receiptSheet, .unpaidTotalPill, OrderPricingBreakdown, OrderPricingLineItem, ReceiptFormatter (+7 more)
+Cohesion: 0.09
+Nodes (16): KanbanBoardView, .body, .headerBar, .receiptSheet, .unpaidTotalPill, ServiceItem, OrderPricingBreakdown, OrderPricingLineItem (+8 more)
 
-### Community 27 - "AIModelInstallStatus"
-Cohesion: 0.20
-Nodes (8): AIModelInstallStatus, corrupted, downloading, notInstalled, phase2Planned, ready, verifying, ProgressPhaseTracker
+### Community 27 - "InstalledAIModel"
+Cohesion: 0.12
+Nodes (13): InstalledAIModel, .id, AIModelCategory, bgRemove, gen3D, upscale2D, AIModelInstallStatus, corrupted (+5 more)
 
-### Community 28 - "RectMm"
-Cohesion: 0.11
-Nodes (14): RectMm, .areaMm2, .height, .maxX, .maxY, .midX, .midY, .minX (+6 more)
+### Community 28 - "EdgeInsetsMm"
+Cohesion: 0.12
+Nodes (21): EdgeInsetsMm, .horizontalTotal, .verticalTotal, LayoutError, .errorDescription, invalidConfiguration, invalidPaperDimensions, itemExceedsPrintableArea (+13 more)
 
 ### Community 29 - "CoreImageAdjustmentPipeline"
 Cohesion: 0.06
@@ -271,32 +282,32 @@ Cohesion: 0.19
 Nodes (6): TestImageFixture, TestImageFixtureError, cgContextCreationFailed, iccProfileUnavailable, imageEncodingFailed, pdfCreationFailed
 
 ### Community 33 - "Foundation"
-Cohesion: 0.08
-Nodes (13): ColorSync, CoreML, CoreText, Dispatch, Foundation, GRDB, os, PrintCraftCore (+5 more)
+Cohesion: 0.10
+Nodes (7): CoreText, Dispatch, Foundation, GRDB, os, PrintCraftShopModule, PrinterConfiguration
 
 ### Community 34 - "DirectPrintManager"
-Cohesion: 0.11
+Cohesion: 0.08
 Nodes (20): DirectPrintError, calibrationPdfWriteFailed, cancelledByTrialReminder, emptyPdf, .errorDescription, invalidPaperDimensions, passwordProtectedPdf, printOperationCreationFailed (+12 more)
 
 ### Community 35 - "EdgeInsetsMm"
-Cohesion: 0.08
-Nodes (27): EdgeInsetsMm, .horizontalTotal, .verticalTotal, LayoutSheetConfiguration, LayoutSolverProtocol, BatchCollector, GridSolver, RepeatSolver (+19 more)
+Cohesion: 0.10
+Nodes (10): LayoutSolverProtocol, BatchCollector, GridSolver, RepeatSolver, SingleSolver, countImageXObjects(), pageContainsCMYKImageXObject(), PdfAccuracyAndCalibrationTests (+2 more)
 
 ### Community 36 - "BorderStyle"
-Cohesion: 0.13
-Nodes (17): SeasonalFrameMetadata, BorderStyle, none, thickBase, thin, SeasonType, christmas, summer (+9 more)
+Cohesion: 0.17
+Nodes (11): SeasonType, christmas, summer, teachersDay, tet, TemplateCategory, general, identityCard (+3 more)
 
 ### Community 37 - ".inMemory"
 Cohesion: 0.14
-Nodes (17): GRDBShopRepository, catalogTemplatesAndPrintersRoundTrip(), fts5CustomerSearchUnder100MsOn2000Customers(), fts5SearchHandlesVietnameseDiacriticsSpecialCharactersAndEmptyQuery(), updateOrderStatusClearsPurgedAtWhenMovingDeliveredOrderBackToKanban(), upsertCustomerPreservesTransactionalCountersWhenEditingProfile(), customersFtsTriggersSyncInsertUpdateDeleteAndDiacritics(), ftsCustomerIds() (+9 more)
+Nodes (17): catalogTemplatesAndPrintersRoundTrip(), fts5CustomerSearchUnder100MsOn2000Customers(), fts5SearchHandlesVietnameseDiacriticsSpecialCharactersAndEmptyQuery(), updateOrderStatusClearsPurgedAtWhenMovingDeliveredOrderBackToKanban(), upsertCustomerPreservesTransactionalCountersWhenEditingProfile(), customersFtsTriggersSyncInsertUpdateDeleteAndDiacritics(), ftsCustomerIds(), migrationsAndSeedDataPopulate5Services4PresetsAnd50SeasonalFrames() (+9 more)
 
 ### Community 38 - "Task 14: PrintCraftApp Apple HIG SwiftUI/AppKit Views (Light/Dark + VI/EN)"
 Cohesion: 0.20
 Nodes (15): AppPreferences (AppearanceMode, AppLanguage vi-default, GeminiConnectorMode, CloudPrivacyConsent), BasicLayoutSolvers (Grid, Repeat, Single, Batch), CutMarksGenerator (marginTicks, fullThroughLines, sharedCutLines, cornerTicks, Dual-Tone & Margin Labels), CalibrationTestSheetGenerator & DirectPrintManager (1:1 NSPrintOperation), Task 2: Canonical Domain Models, Enums & Field Validation, GeometryTypes (mm/pt Conversion & Bleed Clamping), Task 10: Intake, DPI, Non-Destructive CoreImage Metal, ColorSync & PDF Extractor, Localizable.xcstrings (Vietnamese Default sourceLanguage & English) (+7 more)
 
 ### Community 39 - "CoreGraphics"
-Cohesion: 0.16
-Nodes (7): CoreGraphics, CoreImage, CoreImage.CIFilterBuiltins, ImageIO, Metal, PDFKit, rasterizeFirstPdfPage()
+Cohesion: 0.15
+Nodes (9): CoreGraphics, CoreImage, CoreImage.CIFilterBuiltins, CoreML, ImageIO, Metal, PDFKit, rasterizeFirstPdfPage() (+1 more)
 
 ### Community 40 - "Implementation Plan: PrintCraft Studio (plan.md)"
 Cohesion: 0.16
@@ -310,61 +321,53 @@ Nodes (6): Darwin, ProcessMemoryProbe, APFSCoWHelper, StreamingPdfBenchmarkTests
 Cohesion: 0.12
 Nodes (14): AIModelHubProtocol, MemoryArbiter Actor, InstalledAIModel (installed_ai_models table), MacBookResourceMonitor (Thermal, Memory Pressure & Battery Throttling), SwiftPM Target: PrintCraftCore, Target Environment: MacBook Pro M4 Pro 24 GB / macOS 15+, Validation Scenario V1: Automated Core Suite (swift test --parallel), Entity: InstalledAIModel (+6 more)
 
-### Community 43 - "SeedDataProvider"
-Cohesion: 0.27
-Nodes (3): SeedDataProvider, AIModelDescriptor, PresetDescriptor
-
 ### Community 44 - "PrintCraft2DEngine"
-Cohesion: 0.13
-Nodes (7): AppKit, Observation, PrintCraft2DEngine, PrintCraftAI, PrintCraftShop, SwiftUI, UniformTypeIdentifiers
+Cohesion: 0.17
+Nodes (7): AppKit, Observation, PrintCraft2DEngine, PrintCraftAI, PrintCraftCore, PrintCraftShop, SwiftUI
 
 ### Community 45 - "Testing"
-Cohesion: 0.11
-Nodes (6): PrintCraft3DBridge, .paperSurfaceColor, Testing, appPreferencesDefaultToVietnameseAndPrivacyProtectedLocalFirst(), printOrderComputesUnpaidAmountAndEnforcesBatchInvariants(), vietnameseDefaultAndWhitePaperSurfaceAcrossThemes()
+Cohesion: 0.09
+Nodes (8): PrintCraft3DBridge, .paperSurfaceColor, Testing, appPreferencesDefaultToVietnameseAndPrivacyProtectedLocalFirst(), printerCalibrationClampsOffsetsToMinus25Through25MmAndValidatesDpi(), printerCalibrationRigidTranslationPreservesCenterAnd1to1Scale(), printOrderComputesUnpaidAmountAndEnforcesBatchInvariants(), vietnameseDefaultAndWhitePaperSurfaceAcrossThemes()
 
 ### Community 46 - "PrintOrder"
-Cohesion: 0.08
-Nodes (9): GRDBShopRepository, ShopRepositoryError, backupFailed, customerNotFound, invalidOrderCode, invalidOrderName, invalidPaymentAmount, invalidSlotReorder (+1 more)
+Cohesion: 0.05
+Nodes (21): PrintOrder, OrderKind, mixed, model3D, photo2D, OrderStatus, delivered, inProgress (+13 more)
 
 ### Community 47 - "BinRect"
-Cohesion: 0.11
-Nodes (20): LayoutSolverSupport, SlotOccurrence, BinRect, .area, .maxX, .maxY, .minX, .minY (+12 more)
-
-### Community 48 - "AIError"
-Cohesion: 0.10
-Nodes (17): AIError, checksumMismatch, downloadFailed, .errorDescription, exceedsSafeMemoryBudget, fileSystemError, insufficientDiskSpace, invalidUpscaleRequest (+9 more)
+Cohesion: 0.16
+Nodes (16): LayoutSheetConfiguration, LayoutSolverSupport, SlotOccurrence, PlacementMetric, bestAreaFit, bestShortSideFit, ItemSortOrdering, areaDesc (+8 more)
 
 ### Community 49 - "LayoutConfigSidebarView"
-Cohesion: 0.06
-Nodes (30): LayoutConfigSidebarView, .batchControls, .bleedBinding, .body, .borderStyleBinding, .cornerRadiusBinding, .customHeightBinding, .customWidthBinding (+22 more)
+Cohesion: 0.07
+Nodes (27): LayoutConfigSidebarView, .applyCalibrationBinding, .batchControls, .bleedBinding, .borderStyleBinding, .cornerRadiusBinding, .customHeightBinding, .customWidthBinding (+19 more)
 
 ### Community 50 - "String"
 Cohesion: 0.11
-Nodes (13): SeasonalFrameBundle, AppL10n, .body, .step1NewOrderStrip, .presetsPane, AppLanguage, english, vietnamese (+5 more)
+Nodes (20): SeasonalFrameBundle, SeasonalFrameMetadata, ModelDownloadProgress, AppL10n, .body, .paperAndModeSection, .presetsPane, AppLanguage (+12 more)
 
 ### Community 51 - "SeedVR2BackendConfiguration"
 Cohesion: 0.09
-Nodes (10): DefaultTiledSeedVR2Backend, TilePlan, SeedVR2BackendConfiguration, SeedVR2InferenceBackend, AsyncInferenceGate, BackendEventTracker, BlockingSeedVR2Backend, ColorShiftingSeedVR2Backend (+2 more)
+Nodes (10): MLX, DefaultTiledSeedVR2Backend, TilePlan, MLXSeedVR2WeightProvider, SeedVR2BackendConfiguration, SeedVR2InferenceBackend, AsyncInferenceGate, BackendEventTracker (+2 more)
 
 ### Community 52 - "Sha256VerifiedDownloader"
-Cohesion: 0.09
-Nodes (14): CryptoKit, AIModelHubProtocol, ModelTransferClient, Sha256VerifiedDownloader, URLSessionModelTransferClient, InstalledAIModel, .id, Synchronization (+6 more)
+Cohesion: 0.16
+Nodes (4): ModelTransferClient, Sha256VerifiedDownloader, URLSessionModelTransferClient, downloaderRejectsChecksumMismatchAndUnpinnedUrls()
 
 ### Community 53 - "View"
-Cohesion: 0.13
-Nodes (9): Canvas1to1View, .activeCutSegments, .activeSheet, .body, .canvasToolbar, .sheetPaginator, SlotCanvasTile, .badgeOverlay (+1 more)
+Cohesion: 0.23
+Nodes (6): Canvas1to1View, .activeCutSegments, .activeSheet, .body, .canvasToolbar, .sheetPaginator
 
 ### Community 54 - "PrintStylePreset"
-Cohesion: 0.25
-Nodes (4): CloudPrivacyConsentToken, CreativeImageRequest, CreativeImageResult, geminiPrivacyConsentTokenEnforcesExplicitOptIn()
+Cohesion: 0.13
+Nodes (15): CloudPrivacyConsentToken, CreativeImageRequest, CreativeImageResult, PrintStylePreset, animeWatercolor2D, chibiVinylToy, clayFigurine, .defaultAspectRatio (+7 more)
 
 ### Community 55 - "UpscaleRequest"
-Cohesion: 0.17
-Nodes (12): ImageUpscalerProtocol, UpscaleRequest, UpscaleResult, UpscaleTier, fastBatch, seedVR2Restore, FastBatchCoreMLUpscaler, SeedVR2MLXUpscaler (+4 more)
+Cohesion: 0.18
+Nodes (11): ImageUpscalerProtocol, UpscaleRequest, UpscaleResult, UpscaleTier, fastBatch, seedVR2Restore, SeedVR2MLXUpscaler, seedVR2EnforcesTilingFor7BAndLabColorPreservation() (+3 more)
 
-### Community 57 - ".makeSlot"
-Cohesion: 0.21
-Nodes (6): PaperRegistry, OrientationChoice, .capacity, SpecializedPresetHelper, GridPresetSpec, PhotoboothGeometry
+### Community 57 - "StreamingPdfExporter"
+Cohesion: 0.19
+Nodes (5): PdfExportServiceProtocol, StreamingPdfExporter, ExportRunState, SheetRenderContext, CalibrationShiftMm
 
 ### Community 58 - "LabColorMatcher"
 Cohesion: 0.20
@@ -375,68 +378,56 @@ Cohesion: 0.13
 Nodes (10): PhotoWorkspaceView, .body, .cropItemBinding, .currentSheet, .emptyDropOverlay, .step2IntakeStrip, .telemetryFooter, .upscaleItemBinding (+2 more)
 
 ### Community 61 - "StudioAppStore"
-Cohesion: 0.12
-Nodes (5): PendingDirectPrintJob, StudioAppStore, .lang, .preferences, .preferredColorScheme
+Cohesion: 0.09
+Nodes (12): PendingDirectPrintJob, Studio2DStep, configure, .id, intake, .localizationKey, newOrder, output (+4 more)
 
 ### Community 63 - "Seam3DProtocols.swift"
-Cohesion: 0.22
-Nodes (9): CutRegion, infinitePlane, scopedBoundingBox, Generation3DProgressEvent, JointPrepRequest, MeshPrintPrepProtocol, PartSplitRequest, PartSplitResult (+1 more)
+Cohesion: 0.17
+Nodes (13): CutRegion, infinitePlane, scopedBoundingBox, Generation3DProgressEvent, JointKind, ballAndSocket, snapHinge, JointPrepRequest (+5 more)
 
 ### Community 64 - "Model3DEngineKind"
-Cohesion: 0.08
-Nodes (24): MacOS3DModelSpec, .id, .modelId, OpenSourceMacOS3DModelCatalog, Model3DEngineKind, hunyuan3d2MiniTurbo, hunyuan3d2MvTurbo, .localMacOSEngines (+16 more)
-
-### Community 65 - "TestImageFixture"
-Cohesion: 0.23
-Nodes (5): AITestFixtureError, contextCreationFailed, imageEncodingFailed, imageLoadFailed, TestImageFixture
+Cohesion: 0.14
+Nodes (14): MacOS3DModelSpec, .id, .modelId, OpenSourceMacOS3DModelCatalog, Model3DEngineKind, hunyuan3d2MiniTurbo, hunyuan3d2MvTurbo, .localMacOSEngines (+6 more)
 
 ### Community 66 - "AIUpscaleCompareView"
-Cohesion: 0.13
-Nodes (6): AIUpscaleCompareView, .body, .comparisonCanvas, .footerRow, .headerRow, .tierModels
+Cohesion: 0.12
+Nodes (7): AIUpscaleCompareView, .body, .comparisonCanvas, .controlsRow, .footerRow, .headerRow, .tierModels
 
 ### Community 67 - "NavigationShellView"
 Cohesion: 0.14
 Nodes (8): NavigationShellView, .bannerStrip, .body, .resourceStatusBadge, .sidebarContent, .toolbarContent, PrintCraftStudioApp, .body
 
 ### Community 68 - "MacBookResourceMonitor"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (4): MacBookResourceMonitor, MemoryPressureObserver, .isUnderWarningOrCritical, resourceMonitorThrottlesUnderThermalPowerOrMemoryPressure()
 
-### Community 69 - "AppPreferences"
-Cohesion: 0.14
-Nodes (15): GeminiConnectorStatus, AppearanceMode, dark, light, system, AppPreferences, CanvasSurfacePolicy, GeminiConnectorMode (+7 more)
+### Community 69 - ".safeChildURL"
+Cohesion: 0.13
+Nodes (9): CryptoKit, AIModelHubProtocol, Synchronization, downloaderReconcilesExistingModelFilesOnDiskAcrossRestart(), downloaderRejectsPathTraversalModelIdentifiers(), downloaderVerifiesSha256DetectsCorruptionAndDeletesCleanly(), ProgressPhaseTracker, sha256Hex() (+1 more)
 
 ### Community 70 - "PrinterCalibrationView"
 Cohesion: 0.20
 Nodes (6): PrinterCalibrationView, .body, .calibrationCard, .identityAndColorCard, .leftPrinterList, .rightCalibrationForm
 
 ### Community 72 - "Studio3DStep"
-Cohesion: 0.12
-Nodes (11): Generation3DRequest, Studio3DStep, step1PromptOptimize, step2Turnaround2x2, step3SliceAndRemoveBg, step4MultimodalViewQA, step5ReconstructAndPostprocess, TurnaroundSheetCalibration (+3 more)
+Cohesion: 0.13
+Nodes (16): Generation3DRequest, OrthoCameraView, back, front, left, right, Studio3DStep, step1PromptOptimize (+8 more)
 
 ### Community 73 - "TemplateGalleryView"
 Cohesion: 0.19
 Nodes (7): .inspectorContent, TemplateGalleryView, .body, .filteredFrames, .seasonalSection, .seasonFilterBar, .specializedSection
 
 ### Community 74 - "MockModelTransferClient"
-Cohesion: 0.17
-Nodes (4): ModelCatalog, MockModelTransferClient, TransferCallRecorder, modelCatalogListsAllPinned2DAnd3DOpenSourceModels()
+Cohesion: 0.19
+Nodes (7): AITestFixtureError, contextCreationFailed, imageEncodingFailed, imageLoadFailed, MockModelTransferClient, TransferCallRecorder, downloaderEnforcesTwoXDiskSpaceGuardBeforeTransfer()
 
 ### Community 75 - "CustomerCRMView"
 Cohesion: 0.26
 Nodes (5): CustomerCRMView, .body, .formFields, .leftListPane, .rightDetailPane
 
-### Community 76 - "PrintStylePreset"
-Cohesion: 0.18
-Nodes (11): PrintStylePreset, animeWatercolor2D, chibiVinylToy, clayFigurine, .defaultAspectRatio, .defaultDestination, idPhotoBackdropClean, outpaintBleedExtend (+3 more)
-
 ### Community 77 - "seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe"
 Cohesion: 0.27
 Nodes (5): GeminiCreativeStudioProtocol, Generation3DWorkerProtocol, seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe(), StubGeminiCreativeStudio, StubGeneration3DWorker
-
-### Community 78 - "PhotoSourceKind"
-Cohesion: 0.29
-Nodes (3): PhotoSourceKind, image, pdfPage
 
 ### Community 79 - "AppDestination"
 Cohesion: 0.17
@@ -447,52 +438,84 @@ Cohesion: 0.27
 Nodes (3): UnifiedModelHubView, .body, .headerBanner
 
 ### Community 81 - "CropPanOverlayView"
-Cohesion: 0.26
-Nodes (6): CropPanOverlayView, .body, .controlsColumn, .draftKey, .headerBar, .previewStage
+Cohesion: 0.23
+Nodes (7): CropPanOverlayView, .body, .controlsColumn, .dpiBadge, .draftKey, .headerBar, .previewStage
+
+### Community 82 - "BinRect"
+Cohesion: 0.24
+Nodes (8): BinRect, .area, .maxX, .maxY, .minX, .minY, FreeRectBin, PlacementCandidate
+
+### Community 84 - "AIError"
+Cohesion: 0.12
+Nodes (16): AIError, checksumMismatch, downloadFailed, .errorDescription, exceedsSafeMemoryBudget, fileSystemError, insufficientDiskSpace, invalidUpscaleRequest (+8 more)
 
 ### Community 85 - "Studio3DPreviewView"
 Cohesion: 0.20
 Nodes (7): GeminiConnectorPolicy, Studio3DPreviewView, .body, .environmentProbeCard, .geminiPrivacyGateCard, .honestBoundaryBanner, .openSource3DEnginesCard
+
+### Community 86 - "SelectedItemAndAddonSection"
+Cohesion: 0.25
+Nodes (7): .body, SelectedItemAndAddonSection, .body, .selectedItem, .selectedItemSection, .targetPrinterBinding, .totalBillablePhotoCount
+
+### Community 88 - "PdfExportWarning"
+Cohesion: 0.26
+Nodes (5): CalibrationWarning, anisotropicFeedDrift, PdfExportSummary, PdfExportWarning, PdfRenderOptions
 
 ### Community 89 - "PricingConfigView"
 Cohesion: 0.12
 Nodes (10): .detailContent, PricingConfigView, .body, .newServiceForm, .servicesPane, StorageBackupSettingsView, .backupCard, .body (+2 more)
 
 ### Community 90 - "Seam3DError"
-Cohesion: 0.25
+Cohesion: 0.14
 Nodes (8): Seam3DError, emptySourceImages, invalidCalibration, invalidProjectID, invalidStepRange, invalidTargetHeight, phase2NotImplemented, phase3NotImplemented
+
+### Community 91 - "LayoutResult"
+Cohesion: 0.37
+Nodes (4): EmptySlotSuggestion, LayoutResult, LayoutSheet, LayoutWarning
 
 ### Community 92 - "OnboardingOverlayView"
 Cohesion: 0.33
 Nodes (5): OnboardingOverlayView, .body, .footerControls, .slideCard, .slides
 
-### Community 93 - "Studio2DStep"
-Cohesion: 0.29
-Nodes (7): Studio2DStep, configure, .id, intake, .localizationKey, newOrder, output
+### Community 93 - "SlotCanvasTile"
+Cohesion: 0.22
+Nodes (3): SlotCanvasTile, .badgeOverlay, .contentLayer
 
 ### Community 94 - "ColorAdjustmentPanelView"
 Cohesion: 0.33
 Nodes (3): ColorAdjustmentPanelView, .body, .presetButtons
 
+### Community 101 - "AIModelLease"
+Cohesion: 0.31
+Nodes (4): AIModelLease, AIResourceError, exceedsSafeMemoryBudget, modelBusy
+
+### Community 102 - "PdfExportError"
+Cohesion: 0.25
+Nodes (8): PdfExportError, emptyLayout, .errorDescription, invalidPaperDimensions, invalidTargetDpi, missingSourceAsset, pdfContextCreationFailed, unreadablePdfSource
+
+### Community 104 - "Optional"
+Cohesion: 0.29
+Nodes (3): .step1NewOrderStrip, .printerTargetSection, Optional
+
 ## Knowledge Gaps
-- **414 isolated node(s):** `.errorDescription`, `invalidConfiguration`, `invalidPaperDimensions`, `itemExceedsPrintableArea`, `.capacity` (+409 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 703 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **418 isolated node(s):** `Observation`, `studio2D`, `kanban`, `crm`, `pricing` (+413 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 720 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `String` connect `String` to `OrderPhotoItem`, `StreamingPdfExporter`, `Double`, `PrintOrderAggregate`, `StoragePaths`, `MemoryArbiter`, `Sendable`, `Codable`, `ServiceItem`, `OrderIntakeService`, `ColorSyncError`, `.calculate`, `AIModelInstallStatus`, `RectMm`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `DirectPrintManager`, `EdgeInsetsMm`, `BorderStyle`, `.inMemory`, `SeedDataProvider`, `Testing`, `PrintOrder`, `BinRect`, `AIError`, `LayoutConfigSidebarView`, `Sha256VerifiedDownloader`, `View`, `PrintStylePreset`, `UpscaleRequest`, `StudioAppStore`, `.makeSlot`, `PhotoWorkspaceView`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `AIUpscaleCompareView`, `NavigationShellView`, `AppPreferences`, `PrinterCalibrationView`, `seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe`, `Studio3DStep`, `TemplateGalleryView`, `MockModelTransferClient`, `CustomerCRMView`, `PrintStylePreset`, `PhotoSourceKind`, `AppDestination`, `UnifiedModelHubView`, `.exportPdf`, `Studio3DPreviewView`, `StudioAppStore`, `PricingConfigView`, `OnboardingOverlayView`, `Studio2DStep`, `ColorAdjustmentPanelView`, `.validateOrderID`?**
-  _High betweenness centrality (0.217) - this node is a cross-community bridge._
-- **What connects `.errorDescription`, `invalidConfiguration`, `invalidPaperDimensions` to the rest of the system?**
-  _414 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `String` connect `String` to `OrderPhotoItem`, `.mmToPt`, `Double`, `PrintOrderAggregate`, `StoragePaths`, `MemoryArbiter`, `Sendable`, `PaperSize`, `Customer`, `OrderIntakeService`, `ColorSyncError`, `.calculate`, `InstalledAIModel`, `EdgeInsetsMm`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `DirectPrintManager`, `BorderStyle`, `.inMemory`, `SeedDataProvider`, `Testing`, `PrintOrder`, `BinRect`, `AIError`, `LayoutConfigSidebarView`, `Sha256VerifiedDownloader`, `View`, `PrintStylePreset`, `UpscaleRequest`, `StudioAppStore`, `StreamingPdfExporter`, `PhotoWorkspaceView`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `AIUpscaleCompareView`, `NavigationShellView`, `.safeChildURL`, `PrinterCalibrationView`, `seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe`, `Studio3DStep`, `TemplateGalleryView`, `MockModelTransferClient`, `CustomerCRMView`, `.drawMarginCutLabelIfFits`, `PhotoSourceKind`, `AppDestination`, `UnifiedModelHubView`, `StudioAppStore`, `AIError`, `Studio3DPreviewView`, `SelectedItemAndAddonSection`, `StudioAppStore`, `PdfExportWarning`, `PricingConfigView`, `LayoutResult`, `OnboardingOverlayView`, `ColorAdjustmentPanelView`, `.validateOrderID`, `.renderSlot`, `AIModelLease`, `PdfExportError`, `ModelCatalog`, `Optional`, `.unitField`?**
+  _High betweenness centrality (0.286) - this node is a cross-community bridge._
+- **What connects `Observation`, `studio2D`, `kanban` to the rest of the system?**
+  _418 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PrintCraftCore Module` be split into smaller, more focused modules?**
   _Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected._
-- **Why does `Double` connect `Double` to `OrderPhotoItem`, `StreamingPdfExporter`, `PrintOrderAggregate`, `MemoryArbiter`, `Sendable`, `Codable`, `BinRect`, `ServiceItem`, `OrderIntakeService`, `.calculate`, `RectMm`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `EdgeInsetsMm`, `BorderStyle`, `SeedDataProvider`, `BinRect`, `AIError`, `LayoutConfigSidebarView`, `String`, `Sha256VerifiedDownloader`, `View`, `PrintStylePreset`, `UpscaleRequest`, `.makeSlot`, `LabColorMatcher`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `AIUpscaleCompareView`, `AppPreferences`, `PrinterCalibrationView`, `Studio3DStep`, `CropPanOverlayView`, `ColorAdjustmentPanelView`, `.clamped`?**
-  _High betweenness centrality (0.097) - this node is a cross-community bridge._
+- **Why does `Double` connect `Double` to `OrderPhotoItem`, `.mmToPt`, `PrintOrderAggregate`, `MemoryArbiter`, `Sendable`, `PaperSize`, `BinRect`, `OrderIntakeService`, `.calculate`, `InstalledAIModel`, `EdgeInsetsMm`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `EdgeInsetsMm`, `SeedDataProvider`, `PrintOrder`, `BinRect`, `AIError`, `LayoutConfigSidebarView`, `String`, `Sha256VerifiedDownloader`, `View`, `PrintStylePreset`, `UpscaleRequest`, `StreamingPdfExporter`, `LabColorMatcher`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `AIUpscaleCompareView`, `PrinterCalibrationView`, `Studio3DStep`, `.drawMarginCutLabelIfFits`, `PhotoSourceKind`, `CropPanOverlayView`, `BinRect`, `StudioAppStore`, `SelectedItemAndAddonSection`, `PdfExportWarning`, `LayoutResult`, `SlotCanvasTile`, `ColorAdjustmentPanelView`, `.clamped`, `.renderSlot`, `AIModelLease`, `PdfExportError`, `.unitField`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
 - **Should `PrintCraft Studio Master Roadmap (4 Phases)` be split into smaller, more focused modules?**
   _Cohesion score 0.07207207207207207 - nodes in this community are weakly interconnected._
-- **Why does `InstalledAIModel` connect `Sha256VerifiedDownloader` to `Model3DEngineKind`, `AIUpscaleCompareView`, `MockModelTransferClient`, `SeedDataProvider`, `UnifiedModelHubView`, `Double`, `FastBatchCoreMLUpscaler`, `SeedVR2BackendConfiguration`, `MemoryArbiter`, `Codable`, `Sendable`, `UpscaleRequest`, `ServiceItem`, `String`, `AIModelInstallStatus`, `StudioAppStore`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `PrintCraftCore` connect `PrintCraft2DEngine` to `Double`, `PrintOrderAggregate`, `MemoryArbiter`, `PaperSize`, `BinRect`, `OrderIntakeService`, `ColorSyncError`, `.calculate`, `EdgeInsetsMm`, `Foundation`, `EdgeInsetsMm`, `.inMemory`, `CoreGraphics`, `Testing`, `BinRect`, `SeedVR2BackendConfiguration`, `Sha256VerifiedDownloader`, `PrintStylePreset`, `UpscaleRequest`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `.safeChildURL`, `LayoutResult`, `.validateOrderID`, `PrintCraft2DEngine.swift`, `PrintCraft3DBridge.swift`, `PrintCraftAI.swift`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `common.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.11470985155195682 - nodes in this community are weakly interconnected._

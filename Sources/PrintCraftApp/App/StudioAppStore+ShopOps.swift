@@ -33,7 +33,9 @@ extension StudioAppStore {
     }
 
     func refreshModelCatalog() async {
-        aiModels = await modelDownloader.catalog()
+        let currentCatalog = await modelDownloader.catalog()
+        aiModels = currentCatalog
+        try? await repository.syncInstalledAIModels(currentCatalog)
     }
 
     func updateOrderStatus(orderId: String, to status: OrderStatus) async {

@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Database/SeedDataProvider.swift": {
-    "mtime": 1796454083.5681038,
-    "seen": 1796824938.46576,
-    "ast_hash": "66b497f18379da6cb5be3a72b9f21a75",
+    "mtime": 1796832171.9407458,
+    "seen": 1796832529.608292,
+    "ast_hash": "b71b73b0f236f0c5953e166f75b27a2c",
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Maintenance/DeliveredOrderPurgeService.swift": {
@@ -456,27 +456,27 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Repositories/GRDBShopRepository+Items.swift": {
-    "mtime": 1796830988.1008754,
-    "seen": 1796831356.481869,
-    "ast_hash": "9062573a0cce1a196734678c9cc5525d",
+    "mtime": 1796832171.980412,
+    "seen": 1796832529.608295,
+    "ast_hash": "422d9acaa0332dbd640a50432c86abc4",
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Repositories/GRDBShopRepository+Orders.swift": {
-    "mtime": 1796455388.520568,
-    "seen": 1796824938.465763,
-    "ast_hash": "289ff972aae5ba6b23865191880ac6d3",
+    "mtime": 1796832171.9674273,
+    "seen": 1796832529.608295,
+    "ast_hash": "3344d95ff72a9d727cd95f67df91f56f",
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Repositories/GRDBShopRepository.swift": {
-    "mtime": 1796455388.5120416,
-    "seen": 1796824938.465764,
-    "ast_hash": "3126c2b0e17944b80b56c045a786989c",
+    "mtime": 1796832244.5003116,
+    "seen": 1796832529.608296,
+    "ast_hash": "7eae400258e6e73e14e6fafb7f7c4c69",
     "semantic_hash": ""
   },
   "Sources/PrintCraftShop/Repositories/ShopRepositoryProtocol.swift": {
-    "mtime": 1796830988.0917146,
-    "seen": 1796831356.4818711,
-    "ast_hash": "7ca0c1c3450bc0dd7b9d6671af62f4c8",
+    "mtime": 1796832244.4659283,
+    "seen": 1796832529.608296,
+    "ast_hash": "0506b71a0358e61366e379111867f14e",
     "semantic_hash": ""
   },
   "Tests/PrintCraft2DEngineTests/Engine2DTestFixtures.swift": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "Tests/PrintCraftShopTests/OrderIngestionAndReorderTests.swift": {
-    "mtime": 1796830947.3368783,
-    "seen": 1796831356.481886,
-    "ast_hash": "90d55ce3cbf19b13189e0485547cb67e",
+    "mtime": 1796832440.2292113,
+    "seen": 1796832529.608314,
+    "ast_hash": "f02e64804d3f927b1857ed54e64e9e84",
     "semantic_hash": ""
   },
   "Tests/PrintCraftShopTests/ShopTestFixtures.swift": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftAI/ModelHub/Sha256VerifiedDownloader.swift": {
-    "mtime": 1796827515.788578,
-    "seen": 1796831356.4818418,
-    "ast_hash": "2379680b2ab2388ad72e16e34f001cf3",
+    "mtime": 1796832172.0106351,
+    "seen": 1796832529.608264,
+    "ast_hash": "f0716b9b819876331e7caf6c89cc6067",
     "semantic_hash": ""
   },
   "Sources/PrintCraftAI/Upscalers/FastBatchCoreMLUpscaler.swift": {
@@ -732,15 +732,15 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Actions.swift": {
-    "mtime": 1796829085.0276294,
-    "seen": 1796831356.481847,
-    "ast_hash": "8e5fc9e0f3b7d4650ef68dbb6ffce870",
+    "mtime": 1796832244.5713334,
+    "seen": 1796832529.6082702,
+    "ast_hash": "8941ce0fc71ad6d7b5c773ec39e15f0a",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Layout.swift": {
-    "mtime": 1796830988.110531,
-    "seen": 1796831356.481847,
-    "ast_hash": "aa15de3e4ec7bffd61ba47a7d4c31f41",
+    "mtime": 1796832359.2495036,
+    "seen": 1796832529.6082702,
+    "ast_hash": "5604534a4810fd519b0eb72bff2cb17f",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Printing.swift": {
@@ -750,15 +750,15 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+ShopOps.swift": {
-    "mtime": 1796828778.6161864,
-    "seen": 1796831356.481848,
-    "ast_hash": "e98bd2c4e1cd825bc49c30b0c1be456f",
+    "mtime": 1796832244.5294504,
+    "seen": 1796832529.6082718,
+    "ast_hash": "8c95623944644285be7506a900dcdde0",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore.swift": {
-    "mtime": 1796828718.889672,
-    "seen": 1796831356.4818492,
-    "ast_hash": "6ad565b06593d698f8a63db428c44164",
+    "mtime": 1796832244.5159805,
+    "seen": 1796832529.6082718,
+    "ast_hash": "9a87f02d0341d5beb97b5c06e72f8b0e",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/ModelHubUI/UnifiedModelHubView.swift": {
@@ -774,9 +774,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/PhotoStudio2D/Canvas1to1View.swift": {
-    "mtime": 1796831011.1623344,
-    "seen": 1796831356.4818501,
-    "ast_hash": "16be6810d436320d7488be0350f4883a",
+    "mtime": 1796832268.7990687,
+    "seen": 1796832529.608274,
+    "ast_hash": "a39794227ee77106e475bd55ffa68bc4",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/PhotoStudio2D/ColorAdjustmentPanelView.swift": {
@@ -792,9 +792,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/PhotoStudio2D/LayoutConfigSidebarView.swift": {
-    "mtime": 1796828778.5966358,
-    "seen": 1796831356.4818518,
-    "ast_hash": "5809a9ad15cbff882800b6414aa18f23",
+    "mtime": 1796832288.7599669,
+    "seen": 1796832529.608276,
+    "ast_hash": "df20e6e85bccba384b992bef4343c00f",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/PhotoStudio2D/PhotoWorkspaceView.swift": {
@@ -804,9 +804,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/PhotoStudio2D/TemplateGalleryView.swift": {
-    "mtime": 1796830996.4320264,
-    "seen": 1796831356.481853,
-    "ast_hash": "4110acba7044a00907da6288e534aba8",
+    "mtime": 1796832310.7754872,
+    "seen": 1796832529.608278,
+    "ast_hash": "62bfe2fe7bb645831699e8d0dd37ee56",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/Printers/PrinterCalibrationView.swift": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "Tests/PrintCraftAITests/ModelHubTests.swift": {
-    "mtime": 1796827536.177536,
-    "seen": 1796831356.48188,
-    "ast_hash": "61ba8f031e36e5f81a044882fcfd8c06",
+    "mtime": 1796832139.431128,
+    "seen": 1796832529.608308,
+    "ast_hash": "fc734a563be89c84d379506b9c7d3e70",
     "semantic_hash": ""
   },
   "Tests/PrintCraftAITests/UpscalerAndPdfExtractTests.swift": {
@@ -1197,6 +1197,12 @@
     "mtime": 1796828351.714094,
     "seen": 1796831356.481927,
     "ast_hash": "0ea805370444afd5516cfa226cd11bc7",
+    "semantic_hash": ""
+  },
+  "Sources/PrintCraftApp/PhotoStudio2D/SelectedItemAndAddonSection.swift": {
+    "mtime": 1796832268.811862,
+    "seen": 1796832529.608277,
+    "ast_hash": "b1f689fd2307d16d3e67540a1c265a2e",
     "semantic_hash": ""
   }
 }

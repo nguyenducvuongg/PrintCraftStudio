@@ -60,6 +60,13 @@ extension StudioAppStore {
             defaultPhotoHeightMm = first.photoHeightMm
             selectedItemId = first.id
         } else {
+            if let preset = presets.first(where: { $0.id == aggregate.order.presetId }) {
+                defaultPhotoWidthMm = preset.photoWidthMm
+                defaultPhotoHeightMm = preset.photoHeightMm
+            } else if let svc = services.first(where: { $0.id == aggregate.order.primaryServiceId }) {
+                defaultPhotoWidthMm = svc.defaultPhotoWidthMm
+                defaultPhotoHeightMm = svc.defaultPhotoHeightMm
+            }
             selectedItemId = nil
         }
         resolveSourceURLsAndThumbnails(for: aggregate.items)
@@ -109,26 +116,33 @@ extension StudioAppStore {
     func relinkMissingFolder(_ folderURL: URL) {
         guard var order = activeOrder else { return }
         var updatedItems = order.items
-        var relinkedCount = 0
+        var relinkedItems: [OrderPhotoItem] = []
         for idx in updatedItems.indices where missingSourceItemIds.contains(updatedItems[idx].id) {
-            let candidate = folderURL.appendingPathComponent(updatedItems[idx].sourcePathDisplay)
-            if FileManager.default.fileExists(atPath: candidate.path),
-               let bookmark = try? SecurityScopedBookmarkService.createBookmark(for: candidate) {
-                updatedItems[idx].bookmarkData = bookmark
-                resolvedSourceURLs[updatedItems[idx].id] = candidate
-                missingSourceItemIds.remove(updatedItems[idx].id)
-                relinkedCount += 1
+            let rawName = String(updatedItems[idx].sourcePathDisplay.split(separator: "#").first ?? "")
+            guard !rawName.isEmpty,
+                  let candidate = try? IDValidator.safeChildURL(parent: folderURL, childName: rawName),
+                  FileManager.default.fileExists(atPath: candidate.path),
+                  let bookmark = try? SecurityScopedBookmarkService.createBookmark(for: candidate) else {
+                continue
             }
+            updatedItems[idx].bookmarkData = bookmark
+            resolvedSourceURLs[updatedItems[idx].id] = candidate
+            missingSourceItemIds.remove(updatedItems[idx].id)
+            relinkedItems.append(updatedItems[idx])
         }
         order = PrintOrderAggregate(
             order: order.order, customer: order.customer,
             items: updatedItems, addons: order.addons, metadata3D: order.metadata3D
         )
         activeOrder = order
-        if relinkedCount > 0 {
+        if !relinkedItems.isEmpty {
+            let orderId = order.order.id
+            Task { [weak self] in
+                _ = try? await self?.repository.savePhotoItems(orderId: orderId, items: relinkedItems)
+            }
             statusBanner = lang == .vietnamese
-                ? "Đã liên kết lại \(relinkedCount) tệp ảnh gốc."
-                : "Relinked \(relinkedCount) original files."
+                ? "Đã liên kết lại \(relinkedItems.count) tệp ảnh gốc."
+                : "Relinked \(relinkedItems.count) original files."
         }
     }
 
@@ -230,14 +244,17 @@ private extension StudioAppStore {
 
     func resolveSourceURLsAndThumbnails(for items: [OrderPhotoItem]) {
         resolvedSourceURLs.removeAll()
+        thumbnailURLsByItemId.removeAll()
         missingSourceItemIds.removeAll()
         for item in items {
-            if let rel = item.archivedRelPath {
-                let candidate = storagePaths.orders2DDir.appendingPathComponent(rel)
-                if FileManager.default.fileExists(atPath: candidate.path) {
-                    resolvedSourceURLs[item.id] = candidate
-                    continue
-                }
+            if let thumbURL = existingThumbnailURL(forItemId: item.id) {
+                thumbnailURLsByItemId[item.id] = thumbURL
+            }
+            if let rel = item.archivedRelPath,
+               let candidate = safeArchiveURL(relativePath: rel),
+               FileManager.default.fileExists(atPath: candidate.path) {
+                resolvedSourceURLs[item.id] = candidate
+                continue
             }
             if let bookmark = item.bookmarkData {
                 if let resolved = try? SecurityScopedBookmarkService.resolveBookmark(bookmark) {
@@ -247,5 +264,24 @@ private extension StudioAppStore {
                 }
             }
         }
+    }
+
+    private func existingThumbnailURL(forItemId itemId: String) -> URL? {
+        for ext in ["heic", "jpg"] {
+            if let candidate = try? IDValidator.safeChildURL(
+                parent: storagePaths.thumbnailsCacheDir,
+                childName: "\(itemId).\(ext)"
+            ), FileManager.default.fileExists(atPath: candidate.path) {
+                return candidate
+            }
+        }
+        return nil
+    }
+
+    private func safeArchiveURL(relativePath: String) -> URL? {
+        let base = storagePaths.orders2DDir.standardizedFileURL
+        let candidate = base.appendingPathComponent(relativePath).standardizedFileURL
+        let prefix = base.path.hasSuffix("/") ? base.path : base.path + "/"
+        return candidate.path.hasPrefix(prefix) ? candidate : nil
     }
 }

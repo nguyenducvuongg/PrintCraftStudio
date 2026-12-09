@@ -268,6 +268,7 @@ public protocol ShopRepositoryProtocol: Sendable {
     func createOrder(_ draft: NewOrderDraft) async throws -> PrintOrderAggregate
     func fetchOrder(id: String) async throws -> PrintOrderAggregate?
     func fetchKanbanOrders(filter: KanbanFilter) async throws -> [OrderStatus: [PrintOrderSummary]]
+    func updateOrder(_ order: PrintOrder) async throws -> PrintOrder
     func updateOrderStatus(orderId: String, to status: OrderStatus) async throws -> PrintOrder
     func recordPayment(orderId: String, paidAmountVnd: Int64) async throws -> PrintOrder
     func cloneOrder(sourceOrderId: String, newOrderName: String?) async throws -> PrintOrderAggregate
@@ -275,6 +276,7 @@ public protocol ShopRepositoryProtocol: Sendable {
     // Items, Swaps, Batch Edits & Pricing
     func addPhotoItems(orderId: String, items: [OrderPhotoItem]) async throws -> PrintOrderAggregate
     func savePhotoItems(orderId: String, items: [OrderPhotoItem]) async throws -> PrintOrderAggregate
+    func saveOrderAddons(orderId: String, addons: [OrderAddonItem]) async throws -> PrintOrderAggregate
     func reorderPhotoSlots(orderId: String, orderedItemIds: [String]) async throws -> [OrderPhotoItem]
     func applyColorAdjustmentsToAllItems(
         orderId: String,
@@ -284,7 +286,7 @@ public protocol ShopRepositoryProtocol: Sendable {
 
     func markOriginOrdersPrinted(batchOrderId: String) async throws -> [PrintOrder]
 
-    // Services, Presets, Templates, Printers
+    // Services, Presets, Templates, Printers & AI Models
     func listServices(kind: OrderKind?) async throws -> [ServiceItem]
     func upsertService(_ service: ServiceItem) async throws -> ServiceItem
     func listPresets() async throws -> [PrintPreset]
@@ -292,6 +294,7 @@ public protocol ShopRepositoryProtocol: Sendable {
     func listTemplates(category: TemplateCategory?, season: SeasonType?) async throws -> [PrintTemplate]
     func listPrinters() async throws -> [PrinterConfiguration]
     func upsertPrinter(_ printer: PrinterConfiguration) async throws -> PrinterConfiguration
+    func syncInstalledAIModels(_ models: [InstalledAIModel]) async throws
 
     // Backup & Auto-Purge
     func performSafeSQLiteBackup(keepLastCount: Int) async throws -> URL

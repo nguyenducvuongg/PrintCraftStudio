@@ -375,3 +375,45 @@ import Testing
     #expect(persisted.colorPreset == .brightSkin)
     #expect(recolored.contains(where: { $0.id == giftItem.id && $0.isGiftBonusSlot }))
 }
+
+@Test func updateOrderPersistsLayoutAndAddonsSurviveCloneAndReopen() async throws {
+    let repo = GRDBShopRepository(database: try AppDatabase.inMemory(), storagePaths: .temporaryFixture())
+    let customer = try await repo.upsertCustomer(.fixture(id: "cust_update_01", fullName: "Thanh Hà"))
+    let orderId = "ord_update_layout_01"
+    var item = OrderPhotoItem.shopFixture(id: "item_upd_01", orderId: orderId, quantity: 10)
+    item.photoWidthMm = 100.0
+    item.photoHeightMm = 150.0
+    let created = try await repo.createOrder(
+        .fixture(id: orderId, customerId: customer.id, primaryServiceId: "svc_photo_10x15", items: [item])
+    )
+    var updatedDraft = created.order
+    updatedDraft.paperSize = .custom
+    updatedDraft.customPaperWidthMm = 130.0
+    updatedDraft.customPaperHeightMm = 190.0
+    updatedDraft.layoutMode = .multiSize
+    updatedDraft.cutLineStyle = .fullThroughLines
+    updatedDraft.templateId = "tpl_xmas_snow_ice"
+    updatedDraft.presetId = "preset_a4_grid_6x9"
+    updatedDraft.targetPrinterId = nil
+    updatedDraft.applyPrinterCalibrationToPdf = true
+    _ = try await repo.updateOrder(updatedDraft)
+
+    let epPlastic = OrderAddonItem(
+        id: "addon_ep_upd_01", orderId: orderId, serviceItemId: "svc_ep_plastic",
+        quantity: 10, appliedUnitPriceVnd: 2_000
+    )
+    let withAddons = try await repo.saveOrderAddons(orderId: orderId, addons: [epPlastic])
+    #expect(withAddons.order.paperSize == .custom)
+    #expect(withAddons.order.customPaperWidthMm == 130.0)
+    #expect(withAddons.order.cutLineStyle == .fullThroughLines)
+    #expect(withAddons.order.templateId == "tpl_xmas_snow_ice")
+    #expect(withAddons.order.applyPrinterCalibrationToPdf)
+    #expect(withAddons.order.totalAmountVnd == 50_000)
+
+    let cloned = try await repo.cloneOrder(sourceOrderId: orderId, newOrderName: "In lại")
+    #expect(cloned.order.paperSize == .custom)
+    #expect(cloned.order.customPaperWidthMm == 130.0)
+    #expect(cloned.order.cutLineStyle == .fullThroughLines)
+    #expect(cloned.order.templateId == "tpl_xmas_snow_ice")
+    #expect(cloned.order.applyPrinterCalibrationToPdf)
+}

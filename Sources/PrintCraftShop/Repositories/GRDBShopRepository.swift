@@ -139,6 +139,15 @@ public final class GRDBShopRepository: ShopRepositoryProtocol, Sendable {
         }
     }
 
+    public func syncInstalledAIModels(_ models: [InstalledAIModel]) async throws {
+        guard !models.isEmpty else { return }
+        try await database.dbWriter.write { database in
+            for model in models {
+                try model.save(database)
+            }
+        }
+    }
+
     // MARK: - Backup & Auto-Purge
 
     public func performSafeSQLiteBackup(keepLastCount: Int) async throws -> URL {

@@ -45,12 +45,14 @@ struct TemplateGalleryView: View {
                 store.updateAllItemsDimensionsAndBorder(
                     widthMm: 54.0, heightMm: 86.0, border: .thickBase, isPolaroidMini: true
                 )
+                store.syncOrderLayoutSettings(templateId: .some("tpl_spec_polaroid_mini"))
             }
             specializedButton(store.t("gallery.photobooth4Strip")) {
                 store.layoutConfig.layoutMode = .collage
                 store.updateAllItemsDimensionsAndBorder(
                     widthMm: 42.0, heightMm: 31.5, border: .thickBase, cornerRadiusMm: 2.0
                 )
+                store.syncOrderLayoutSettings(templateId: .some("tpl_spec_photobooth_4strip"))
             }
         }
     }
@@ -202,5 +204,6 @@ struct TemplateGalleryView: View {
             store.layoutConfig.cutLineStyle = .marginTicks
         }
         store.updateAllItemsDimensionsAndBorder(widthMm: 30.0, heightMm: 40.0, border: .thin, isPolaroidMini: false)
+        store.syncOrderLayoutSettings(templateId: .some("tpl_spec_id_3x4"))
     }
 }

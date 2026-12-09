@@ -336,7 +336,7 @@ extension SeedDataProvider {
             status: .notInstalled
         ),
         AIModelDescriptor(
-            id: "birefnet-bg-remove-onnx",
+            id: "birefnet-bg-remove",
             name: "BiRefNet Background Removal (Phase 2)",
             category: .bgRemove,
             runtime: .pythonMps,

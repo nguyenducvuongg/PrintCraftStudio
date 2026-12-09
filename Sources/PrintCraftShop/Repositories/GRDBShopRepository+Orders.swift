@@ -97,6 +97,33 @@ extension GRDBShopRepository {
         return grouped
     }
 
+    public func updateOrder(_ order: PrintOrder) async throws -> PrintOrder {
+        try await database.dbWriter.write { database in
+            guard let existing = try PrintOrder.fetchOne(database, key: order.id) else {
+                throw ShopRepositoryError.orderNotFound(order.id)
+            }
+            var copy = order
+            let now = Date()
+            copy.updatedAt = now
+            try copy.update(database)
+
+            let items = try OrderPhotoItem.filter(Column("order_id") == copy.id).fetchAll(database)
+            let addons = try OrderAddonItem.filter(Column("order_id") == copy.id).fetchAll(database)
+            let hasBillable = !copy.isInternalBatchRun
+                && copy.layoutMode != .batch
+                && hasBillablePricingInputs(order: copy, items: items, addons: addons)
+            if hasBillable {
+                _ = try Self.computeAndPersistOrderPricing(order: &copy, in: database, now: now)
+            } else {
+                if existing.customerId != copy.customerId {
+                    try Self.recalculateCustomerCounters(customerId: existing.customerId, in: database, now: now)
+                }
+                try Self.recalculateCustomerCounters(customerId: copy.customerId, in: database, now: now)
+            }
+            return try PrintOrder.fetchOne(database, key: copy.id) ?? copy
+        }
+    }
+
     public func updateOrderStatus(orderId: String, to status: OrderStatus) async throws -> PrintOrder {
         try await database.dbWriter.write { database in
             guard var order = try PrintOrder.fetchOne(database, key: orderId) else {

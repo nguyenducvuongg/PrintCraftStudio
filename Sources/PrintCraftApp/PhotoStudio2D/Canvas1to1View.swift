@@ -271,7 +271,7 @@ private struct SlotCanvasTile: View {
                 Image(nsImage: NSImage(cgImage: frameImg, size: CGSize(width: preRotW, height: preRotH)))
                     .resizable()
                     .frame(width: preRotW, height: preRotH)
-                    .rotationEffect(.degrees(slot.isRotated90 ? 90 : 0))
+                    .rotationEffect(.degrees(slot.isRotated90 ? -90 : 0))
                     .frame(width: frameSizePt.width, height: frameSizePt.height)
                     .clipShape(RoundedRectangle(cornerRadius: cornerPt))
             }
@@ -302,7 +302,7 @@ private struct SlotCanvasTile: View {
                 .scaledToFill()
                 .frame(width: preRotW, height: preRotH)
                 .clipped()
-                .rotationEffect(.degrees(slot.isRotated90 ? 90 : 0))
+                .rotationEffect(.degrees(slot.isRotated90 ? -90 : 0))
                 .frame(width: insetW, height: insetH)
                 .clipped()
                 .offset(x: insetLeft, y: insetTop)
