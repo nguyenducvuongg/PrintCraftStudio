@@ -15,12 +15,22 @@ DMG_PATH="${OUT_DIR}/PrintCraftStudio-macOS-arm64.dmg"
 SKIP_BUILD=false
 APP_ONLY=false
 DISABLE_SWIFTPM_SANDBOX=false
+DMG_TMP="${DMG_PATH}.tmp.dmg"
+
+cleanup() {
+  rm -rf "$DMG_STAGING" "$DMG_TMP"
+}
+trap cleanup EXIT INT TERM
 
 for arg in "$@"; do
   case "$arg" in
     --skip-build) SKIP_BUILD=true ;;
     --app-only) APP_ONLY=true ;;
     --disable-sandbox) DISABLE_SWIFTPM_SANDBOX=true ;;
+    -h|--help)
+      echo "Usage: $0 [--skip-build] [--app-only] [--disable-sandbox]"
+      exit 0
+      ;;
     *)
       echo "Unknown option: $arg" >&2
       echo "Usage: $0 [--skip-build] [--app-only] [--disable-sandbox]" >&2
@@ -54,8 +64,12 @@ if [ ! -f "$BINARY" ]; then
   echo "ERROR: Release binary not found at $BINARY" >&2
   exit 1
 fi
+if ! lipo -archs "$BINARY" | grep -qw arm64; then
+  echo "ERROR: Expected arm64 architecture in $BINARY" >&2
+  exit 1
+fi
 
-rm -rf "$APP_BUNDLE" "$DMG_STAGING"
+rm -rf "$APP_BUNDLE" "$DMG_STAGING" "$DMG_TMP"
 mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
 
 cp "$BINARY" "${APP_BUNDLE}/Contents/MacOS/${EXECUTABLE_NAME}"
@@ -68,6 +82,13 @@ for bundle in "${BIN_PATH}"/*.bundle; do
   cp -R "$bundle" "${APP_BUNDLE}/Contents/Resources/"
 done
 shopt -u nullglob
+
+for required_bundle in GRDB_GRDB.bundle PrintCraftStudio_PrintCraft2DEngine.bundle PrintCraftStudio_PrintCraftApp.bundle; do
+  if [ ! -d "${APP_BUNDLE}/Contents/Resources/${required_bundle}" ]; then
+    echo "ERROR: Missing required resource bundle: ${required_bundle}" >&2
+    exit 1
+  fi
+done
 
 cat > "${APP_BUNDLE}/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -107,10 +128,16 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
+plutil -lint "${APP_BUNDLE}/Contents/Info.plist" >/dev/null
+
 echo "Signing ${APP_BUNDLE}..."
 xattr -cr "${APP_BUNDLE}"
 SIGN_IDENTITY="${CODESIGN_IDENTITY:--}"
-codesign --force --deep --sign "${SIGN_IDENTITY}" "${APP_BUNDLE}"
+SIGN_ARGS=(--force --deep --sign "${SIGN_IDENTITY}")
+if [ "$SIGN_IDENTITY" != "-" ]; then
+  SIGN_ARGS+=(--options runtime)
+fi
+codesign "${SIGN_ARGS[@]}" "${APP_BUNDLE}"
 codesign --verify --deep --strict "${APP_BUNDLE}"
 echo "Verified signed bundle: ${APP_BUNDLE}"
 
@@ -118,12 +145,13 @@ if [ "$APP_ONLY" = true ]; then
   exit 0
 fi
 
-rm -f "$DMG_PATH"
+rm -f "$DMG_PATH" "$DMG_TMP"
 mkdir -p "$DMG_STAGING"
-cp -R "$APP_BUNDLE" "${DMG_STAGING}/"
+ditto "$APP_BUNDLE" "${DMG_STAGING}/${APP_NAME}.app"
 ln -s /Applications "${DMG_STAGING}/Applications"
 
 echo "Creating ${DMG_PATH}..."
-hdiutil create -volname "${APP_NAME}" -srcfolder "${DMG_STAGING}" -ov -format UDZO "${DMG_PATH}"
-rm -rf "$DMG_STAGING"
-echo "Created DMG: ${DMG_PATH}"
+hdiutil create -volname "${APP_NAME}" -srcfolder "${DMG_STAGING}" -ov -format UDZO "$DMG_TMP"
+mv "$DMG_TMP" "$DMG_PATH"
+hdiutil verify "$DMG_PATH"
+echo "Created & verified DMG: ${DMG_PATH}"
