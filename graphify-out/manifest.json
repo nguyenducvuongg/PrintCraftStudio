@@ -732,15 +732,15 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Actions.swift": {
-    "mtime": 1796832244.5713334,
-    "seen": 1796832529.6082702,
-    "ast_hash": "8941ce0fc71ad6d7b5c773ec39e15f0a",
+    "mtime": 1796832995.9812639,
+    "seen": 1796833097.770756,
+    "ast_hash": "015c7a85e3ef6112e89c8cfa1e7195c8",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Layout.swift": {
-    "mtime": 1796832359.2495036,
-    "seen": 1796832529.6082702,
-    "ast_hash": "5604534a4810fd519b0eb72bff2cb17f",
+    "mtime": 1796832996.0191312,
+    "seen": 1796833097.7707572,
+    "ast_hash": "dfdce6ec05901c4947c17ec5faba9ec5",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore+Printing.swift": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/App/StudioAppStore.swift": {
-    "mtime": 1796832244.5159805,
-    "seen": 1796832529.6082718,
-    "ast_hash": "9a87f02d0341d5beb97b5c06e72f8b0e",
+    "mtime": 1796832984.7457707,
+    "seen": 1796833097.7707589,
+    "ast_hash": "aeacac2fad2131b526d09dc9a55b6c38",
     "semantic_hash": ""
   },
   "Sources/PrintCraftApp/ModelHubUI/UnifiedModelHubView.swift": {

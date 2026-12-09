@@ -118,7 +118,10 @@ extension StudioAppStore {
         var updatedItems = order.items
         var relinkedItems: [OrderPhotoItem] = []
         for idx in updatedItems.indices where missingSourceItemIds.contains(updatedItems[idx].id) {
-            let rawName = String(updatedItems[idx].sourcePathDisplay.split(separator: "#").first ?? "")
+            let display = updatedItems[idx].sourcePathDisplay
+            let rawName = updatedItems[idx].sourceKind == .pdfPage
+                ? display.replacingOccurrences(of: #"#p\d+$"#, with: "", options: .regularExpression)
+                : display
             guard !rawName.isEmpty,
                   let candidate = try? IDValidator.safeChildURL(parent: folderURL, childName: rawName),
                   FileManager.default.fileExists(atPath: candidate.path),
@@ -136,10 +139,7 @@ extension StudioAppStore {
         )
         activeOrder = order
         if !relinkedItems.isEmpty {
-            let orderId = order.order.id
-            Task { [weak self] in
-                _ = try? await self?.repository.savePhotoItems(orderId: orderId, items: relinkedItems)
-            }
+            persistItemsAsync(relinkedItems, orderId: order.order.id)
             statusBanner = lang == .vietnamese
                 ? "Đã liên kết lại \(relinkedItems.count) tệp ảnh gốc."
                 : "Relinked \(relinkedItems.count) original files."

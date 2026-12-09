@@ -101,19 +101,32 @@ extension StudioAppStore {
 
     func applyColorToAllItems(_ adjustments: ColorAdjustmentValues) async {
         guard let aggregate = activeOrder else { return }
+        let pendingLayoutTask = persistOrderSettingsTask
+        let currentItemsTask = persistItemsTask
+        currentItemsTask?.cancel()
+        persistItemsTask = nil
+        _ = await currentItemsTask?.value
         do {
             _ = try await repository.savePhotoItems(orderId: aggregate.order.id, items: aggregate.items)
             let updated = try await repository.applyColorAdjustmentsToAllItems(
                 orderId: aggregate.order.id, adjustments: adjustments
             )
             let refreshed = try await repository.fetchOrder(id: aggregate.order.id)
-            activeOrder = PrintOrderAggregate(
-                order: refreshed?.order ?? aggregate.order,
-                customer: refreshed?.customer ?? aggregate.customer,
-                items: updated,
-                addons: refreshed?.addons ?? aggregate.addons,
-                metadata3D: refreshed?.metadata3D ?? aggregate.metadata3D
-            )
+            if let serverOrder = refreshed?.order {
+                let mergedOrder = mergedOrderPreservingPendingLayout(serverOrder)
+                activeOrder = PrintOrderAggregate(
+                    order: mergedOrder,
+                    customer: refreshed?.customer ?? aggregate.customer,
+                    items: updated,
+                    addons: refreshed?.addons ?? aggregate.addons,
+                    metadata3D: refreshed?.metadata3D ?? aggregate.metadata3D
+                )
+            } else if pendingLayoutTask == nil {
+                activeOrder = PrintOrderAggregate(
+                    order: aggregate.order, customer: aggregate.customer,
+                    items: updated, addons: aggregate.addons, metadata3D: aggregate.metadata3D
+                )
+            }
             recomputeLayout()
         } catch {
             errorBanner = error.localizedDescription
@@ -212,23 +225,36 @@ extension StudioAppStore {
         )
         recomputeLayout()
 
-        let snapshot = order
-        persistOrderSettingsTask?.cancel()
+        pendingOrderSave = order
+        persistOrderSettingsGeneration &+= 1
+        let generation = persistOrderSettingsGeneration
+        let previousTask = persistOrderSettingsTask
+        previousTask?.cancel()
         persistOrderSettingsTask = Task { [weak self] in
+            _ = await previousTask?.value
             try? await Task.sleep(for: .milliseconds(180))
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, let self, let toSave = self.pendingOrderSave else { return }
+            defer {
+                if self.persistOrderSettingsGeneration == generation {
+                    self.persistOrderSettingsTask = nil
+                }
+            }
             do {
-                let updatedOrder = try await self?.repository.updateOrder(snapshot)
-                guard let self, let updatedOrder, self.activeOrder?.order.id == updatedOrder.id,
+                let updatedOrder = try await self.repository.updateOrder(toSave)
+                if self.persistOrderSettingsGeneration == generation {
+                    self.pendingOrderSave = nil
+                }
+                guard self.activeOrder?.order.id == updatedOrder.id,
                       let current = self.activeOrder else {
                     return
                 }
+                let finalOrder = self.mergedOrderPreservingPendingLayout(updatedOrder)
                 self.activeOrder = PrintOrderAggregate(
-                    order: updatedOrder, customer: current.customer,
+                    order: finalOrder, customer: current.customer,
                     items: current.items, addons: current.addons, metadata3D: current.metadata3D
                 )
             } catch {
-                self?.errorBanner = error.localizedDescription
+                self.errorBanner = error.localizedDescription
             }
         }
     }
@@ -279,8 +305,9 @@ extension StudioAppStore {
             let updated = try await repository.saveOrderAddons(orderId: aggregate.order.id, addons: addons)
             if activeOrder?.order.id == updated.order.id {
                 let currentItems = activeOrder?.items ?? updated.items
+                let mergedOrder = mergedOrderPreservingPendingLayout(updated.order)
                 activeOrder = PrintOrderAggregate(
-                    order: updated.order, customer: updated.customer,
+                    order: mergedOrder, customer: updated.customer,
                     items: currentItems, addons: updated.addons, metadata3D: updated.metadata3D
                 )
             }
@@ -290,9 +317,17 @@ extension StudioAppStore {
         }
     }
 
-    private func persistItemsAsync(_ items: [OrderPhotoItem], orderId: String) {
-        Task { [weak self] in
-            await self?.persistItemsNow(items, orderId: orderId, replaceInMemoryItems: false)
+    func persistItemsAsync(_ items: [OrderPhotoItem], orderId: String) {
+        let previousTask = persistItemsTask
+        previousTask?.cancel()
+        persistItemsTask = Task { [weak self] in
+            _ = await previousTask?.value
+            try? await Task.sleep(for: .milliseconds(100))
+            guard !Task.isCancelled, let self else { return }
+            let latestItems = self.activeOrder?.order.id == orderId
+                ? (self.activeOrder?.items ?? items)
+                : items
+            await self.persistItemsNow(latestItems, orderId: orderId, replaceInMemoryItems: false)
         }
     }
 
@@ -305,8 +340,9 @@ extension StudioAppStore {
             let saved = try await repository.savePhotoItems(orderId: orderId, items: items)
             guard activeOrder?.order.id == saved.order.id else { return }
             let mergedItems = replaceInMemoryItems ? saved.items : (activeOrder?.items ?? saved.items)
+            let mergedOrder = mergedOrderPreservingPendingLayout(saved.order)
             activeOrder = PrintOrderAggregate(
-                order: saved.order,
+                order: mergedOrder,
                 customer: saved.customer,
                 items: mergedItems,
                 addons: saved.addons,
@@ -315,5 +351,20 @@ extension StudioAppStore {
         } catch {
             errorBanner = error.localizedDescription
         }
+    }
+
+    private func mergedOrderPreservingPendingLayout(_ serverOrder: PrintOrder) -> PrintOrder {
+        guard var localPending = pendingOrderSave, localPending.id == serverOrder.id else {
+            return serverOrder
+        }
+        localPending.totalAmountVnd = serverOrder.totalAmountVnd
+        localPending.paidAmountVnd = serverOrder.paidAmountVnd
+        localPending.unpaidAmountVnd = serverOrder.unpaidAmountVnd
+        localPending.paymentStatus = serverOrder.paymentStatus
+        localPending.status = serverOrder.status
+        localPending.purgedAt = serverOrder.purgedAt
+        localPending.updatedAt = serverOrder.updatedAt
+        pendingOrderSave = localPending
+        return localPending
     }
 }

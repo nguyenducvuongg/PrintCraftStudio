@@ -153,7 +153,10 @@ final class StudioAppStore {
     var upscaleItemId: String?
     var pendingPrintJob: PendingDirectPrintJob?
     var exportProgress: Double?
+    var pendingOrderSave: PrintOrder?
+    var persistOrderSettingsGeneration: UInt64 = 0
     var persistOrderSettingsTask: Task<Void, Never>?
+    var persistItemsTask: Task<Void, Never>?
     var statusBanner: String?
     var errorBanner: String?
 
