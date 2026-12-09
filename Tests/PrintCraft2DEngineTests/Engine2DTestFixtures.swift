@@ -50,3 +50,33 @@ extension OrderPhotoItem {
         )
     }
 }
+
+extension PrinterConfiguration {
+    static func fixture(
+        id: String = "printer_test_001",
+        printerName: String = "Test Photo Printer",
+        driverName: String = "TEST_PHOTO_PRINTER",
+        iccProfileRelPath: String? = nil,
+        offsetTop: Double = 0.0,
+        offsetBottom: Double = 0.0,
+        offsetLeft: Double = 0.0,
+        offsetRight: Double = 0.0,
+        outputColorSpace: PrintColorSpace = .srgb,
+        defaultResolutionDpi: Int = 300,
+        supportedPaperSizes: [PaperSize] = [.a4, .a5, .p10x15]
+    ) -> PrinterConfiguration {
+        PrinterConfiguration(
+            id: id,
+            printerName: printerName,
+            driverName: driverName,
+            iccProfileRelPath: iccProfileRelPath,
+            outputColorSpace: outputColorSpace,
+            offsetTopMm: offsetTop,
+            offsetBottomMm: offsetBottom,
+            offsetLeftMm: offsetLeft,
+            offsetRightMm: offsetRight,
+            defaultResolutionDpi: defaultResolutionDpi,
+            supportedPaperSizes: supportedPaperSizes
+        )
+    }
+}
