@@ -266,10 +266,13 @@ private struct SlotCanvasTile: View {
 
             if let frameId = slot.frameStyleId,
                let frameImg = SeasonalFrameBundle.overlayCGImage(forFrameId: frameId) {
-                Image(nsImage: NSImage(cgImage: frameImg, size: frameSizePt))
+                let preRotW = slot.isRotated90 ? frameSizePt.height : frameSizePt.width
+                let preRotH = slot.isRotated90 ? frameSizePt.width : frameSizePt.height
+                Image(nsImage: NSImage(cgImage: frameImg, size: CGSize(width: preRotW, height: preRotH)))
                     .resizable()
-                    .frame(width: frameSizePt.width, height: frameSizePt.height)
+                    .frame(width: preRotW, height: preRotH)
                     .rotationEffect(.degrees(slot.isRotated90 ? 90 : 0))
+                    .frame(width: frameSizePt.width, height: frameSizePt.height)
                     .clipShape(RoundedRectangle(cornerRadius: cornerPt))
             }
 
@@ -288,20 +291,25 @@ private struct SlotCanvasTile: View {
         )
         let insetLeft = (insetRect.minX - slot.frameMm.minX) * pointsPerMm
         let insetTop = (insetRect.minY - slot.frameMm.minY) * pointsPerMm
-        let insetW = insetRect.width * pointsPerMm
-        let insetH = insetRect.height * pointsPerMm
+        let insetW = max(1, insetRect.width * pointsPerMm)
+        let insetH = max(1, insetRect.height * pointsPerMm)
+        let preRotW = slot.isRotated90 ? insetH : insetW
+        let preRotH = slot.isRotated90 ? insetW : insetH
 
         if let nsImage = loadDisplayImage() {
             Image(nsImage: nsImage)
                 .resizable()
                 .scaledToFill()
-                .frame(width: max(1, insetW), height: max(1, insetH))
+                .frame(width: preRotW, height: preRotH)
+                .clipped()
+                .rotationEffect(.degrees(slot.isRotated90 ? 90 : 0))
+                .frame(width: insetW, height: insetH)
                 .clipped()
                 .offset(x: insetLeft, y: insetTop)
                 .frame(width: frameSizePt.width, height: frameSizePt.height, alignment: .topLeading)
         } else {
             Color(white: 0.94)
-                .frame(width: max(1, insetW), height: max(1, insetH))
+                .frame(width: insetW, height: insetH)
                 .offset(x: insetLeft, y: insetTop)
                 .frame(width: frameSizePt.width, height: frameSizePt.height, alignment: .topLeading)
         }
@@ -341,17 +349,19 @@ private struct SlotCanvasTile: View {
     }
 
     private func loadDisplayImage() -> NSImage? {
-        if store.softProofEnabled,
-           let item,
+        if let item,
            let sourceURL = store.resolvedSourceURLs[item.id],
-           let iccURL = activePrinterIccURL(),
-           let proofCG = try? store.imagePipeline.renderPreviewCGImage(
-               item: item,
-               sourceURL: sourceURL,
-               targetPixelSize: CGSize(width: max(60, frameSizePt.width * 2), height: max(60, frameSizePt.height * 2)),
-               softProofIccURL: iccURL
-           ) {
-            return NSImage(cgImage: proofCG, size: frameSizePt)
+           store.softProofEnabled || itemHasPreviewableEdits(item) {
+            let targetW = slot.isRotated90 ? frameSizePt.height : frameSizePt.width
+            let targetH = slot.isRotated90 ? frameSizePt.width : frameSizePt.height
+            if let rendered = try? store.imagePipeline.renderPreviewCGImage(
+                item: item,
+                sourceURL: sourceURL,
+                targetPixelSize: CGSize(width: max(60, targetW * 2), height: max(60, targetH * 2)),
+                softProofIccURL: store.softProofEnabled ? activePrinterIccURL() : nil
+            ) {
+                return NSImage(cgImage: rendered, size: CGSize(width: targetW, height: targetH))
+            }
         }
         if let thumbURL = store.thumbnailURLsByItemId[slot.orderItemId],
            let img = NSImage(contentsOf: thumbURL) {
@@ -361,6 +371,16 @@ private struct SlotCanvasTile: View {
             return NSImage(contentsOf: sourceURL)
         }
         return nil
+    }
+
+    private func itemHasPreviewableEdits(_ item: OrderPhotoItem) -> Bool {
+        abs(item.brightness) > 1e-6 ||
+            abs(item.contrast) > 1e-6 ||
+            abs(item.temperature) > 1e-6 ||
+            item.colorPreset != .none ||
+            abs(item.cropZoom - 1.0) > 1e-6 ||
+            abs(item.cropX - 0.5) > 1e-6 ||
+            abs(item.cropY - 0.5) > 1e-6
     }
 
     private func activePrinterIccURL() -> URL? {

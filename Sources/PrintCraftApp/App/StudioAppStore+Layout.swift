@@ -67,6 +67,7 @@ extension StudioAppStore {
             items: updated, addons: aggregate.addons, metadata3D: aggregate.metadata3D
         )
         recomputeLayout()
+        persistItemsAsync(updated, orderId: aggregate.order.id)
     }
 
     func applySeasonalFrame(_ frameId: String?, applyToAll: Bool) {
@@ -91,17 +92,23 @@ extension StudioAppStore {
             items: updated, addons: aggregate.addons, metadata3D: aggregate.metadata3D
         )
         recomputeLayout()
+        persistItemsAsync(updated, orderId: aggregate.order.id)
     }
 
     func applyColorToAllItems(_ adjustments: ColorAdjustmentValues) async {
         guard let aggregate = activeOrder else { return }
         do {
+            _ = try await repository.savePhotoItems(orderId: aggregate.order.id, items: aggregate.items)
             let updated = try await repository.applyColorAdjustmentsToAllItems(
                 orderId: aggregate.order.id, adjustments: adjustments
             )
+            let refreshed = try await repository.fetchOrder(id: aggregate.order.id)
             activeOrder = PrintOrderAggregate(
-                order: aggregate.order, customer: aggregate.customer,
-                items: updated, addons: aggregate.addons, metadata3D: aggregate.metadata3D
+                order: refreshed?.order ?? aggregate.order,
+                customer: refreshed?.customer ?? aggregate.customer,
+                items: updated,
+                addons: refreshed?.addons ?? aggregate.addons,
+                metadata3D: refreshed?.metadata3D ?? aggregate.metadata3D
             )
             recomputeLayout()
         } catch {
@@ -117,6 +124,7 @@ extension StudioAppStore {
             items: updated, addons: aggregate.addons, metadata3D: aggregate.metadata3D
         )
         recomputeLayout()
+        persistItemsAsync([updatedItem], orderId: aggregate.order.id)
     }
 
     func insertComplimentaryGiftSlot(_ suggestion: EmptySlotSuggestion) async {
@@ -153,5 +161,33 @@ extension StudioAppStore {
             items: items, addons: aggregate.addons, metadata3D: aggregate.metadata3D
         )
         recomputeLayout()
+        await persistItemsNow(items, orderId: aggregate.order.id, replaceInMemoryItems: true)
+    }
+
+    private func persistItemsAsync(_ items: [OrderPhotoItem], orderId: String) {
+        Task { [weak self] in
+            await self?.persistItemsNow(items, orderId: orderId, replaceInMemoryItems: false)
+        }
+    }
+
+    private func persistItemsNow(
+        _ items: [OrderPhotoItem],
+        orderId: String,
+        replaceInMemoryItems: Bool
+    ) async {
+        do {
+            let saved = try await repository.savePhotoItems(orderId: orderId, items: items)
+            guard activeOrder?.order.id == saved.order.id else { return }
+            let mergedItems = replaceInMemoryItems ? saved.items : (activeOrder?.items ?? saved.items)
+            activeOrder = PrintOrderAggregate(
+                order: saved.order,
+                customer: saved.customer,
+                items: mergedItems,
+                addons: saved.addons,
+                metadata3D: saved.metadata3D
+            )
+        } catch {
+            errorBanner = error.localizedDescription
+        }
     }
 }

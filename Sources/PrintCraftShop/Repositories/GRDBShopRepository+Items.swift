@@ -46,6 +46,38 @@ extension GRDBShopRepository {
         }
     }
 
+    public func savePhotoItems(orderId: String, items: [OrderPhotoItem]) async throws -> PrintOrderAggregate {
+        try await database.dbWriter.write { database in
+            guard var order = try PrintOrder.fetchOne(database, key: orderId) else {
+                throw ShopRepositoryError.orderNotFound(orderId)
+            }
+            guard !items.isEmpty else {
+                return try Self.loadOrderAggregate(orderId: orderId, in: database)
+                    ?? PrintOrderAggregate(order: order)
+            }
+
+            for item in items {
+                var copy = item
+                copy.orderId = orderId
+                try copy.save(database)
+            }
+
+            let now = Date()
+            let isBillable = try !order.isInternalBatchRun
+                && order.layoutMode != .batch
+                && hasBillableService(order: order, items: items, in: database)
+            if isBillable {
+                _ = try Self.computeAndPersistOrderPricing(order: &order, in: database, now: now)
+            } else {
+                order.updatedAt = now
+                try order.update(database)
+            }
+
+            return try Self.loadOrderAggregate(orderId: orderId, in: database)
+                ?? PrintOrderAggregate(order: order)
+        }
+    }
+
     public func reorderPhotoSlots(orderId: String, orderedItemIds: [String]) async throws -> [OrderPhotoItem] {
         try await database.dbWriter.write { database in
             guard var order = try PrintOrder.fetchOne(database, key: orderId) else {

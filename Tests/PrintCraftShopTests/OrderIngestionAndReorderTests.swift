@@ -326,3 +326,52 @@ import Testing
     #expect(statusById[orderProgress.order.id] == .printed)
     #expect(statusById[orderDelivered.order.id] == .delivered)
 }
+
+@Test func savePhotoItemsPersistsCropFrameSizeAndSurvivesBatchColorApply() async throws {
+    let repo = GRDBShopRepository(database: try AppDatabase.inMemory(), storagePaths: .temporaryFixture())
+    let orderId = "ord_save_items_01"
+    var item = OrderPhotoItem.shopFixture(id: "item_save_01", orderId: orderId)
+    item.photoWidthMm = 60.0
+    item.photoHeightMm = 90.0
+    _ = try await repo.createOrder(
+        .fixture(id: orderId, primaryServiceId: "svc_photo_10x15", items: [item])
+    )
+
+    item.cropX = 0.25
+    item.cropY = 0.75
+    item.cropZoom = 1.6
+    item.photoWidthMm = 100.0
+    item.photoHeightMm = 150.0
+    item.borderStyle = .thickBase
+    item.frameStyleId = "tpl_xmas_snow_ice"
+    item.aiEnhanced = true
+    item.aiEnhancementModel = .seedVR23BInt8
+
+    var giftItem = OrderPhotoItem.shopFixture(
+        id: "item_gift_saved",
+        orderId: orderId,
+        isGiftBonusSlot: true,
+        slotOrder: 1
+    )
+    giftItem.frameStyleId = "tpl_xmas_snow_ice"
+
+    let saved = try await repo.savePhotoItems(orderId: orderId, items: [item, giftItem])
+    #expect(saved.items.count == 2)
+
+    let recolored = try await repo.applyColorAdjustmentsToAllItems(
+        orderId: orderId,
+        adjustments: ColorAdjustmentValues(brightness: 12.0, contrast: 8.0, temperature: -4.0, colorPreset: .brightSkin)
+    )
+    let persisted = try #require(recolored.first(where: { $0.id == item.id }))
+    #expect(abs(persisted.cropX - 0.25) < 1e-6)
+    #expect(abs(persisted.cropY - 0.75) < 1e-6)
+    #expect(abs(persisted.cropZoom - 1.6) < 1e-6)
+    #expect(abs(persisted.photoWidthMm - 100.0) < 1e-6)
+    #expect(abs(persisted.photoHeightMm - 150.0) < 1e-6)
+    #expect(persisted.borderStyle == .thickBase)
+    #expect(persisted.frameStyleId == "tpl_xmas_snow_ice")
+    #expect(persisted.aiEnhanced)
+    #expect(persisted.brightness == 12.0)
+    #expect(persisted.colorPreset == .brightSkin)
+    #expect(recolored.contains(where: { $0.id == giftItem.id && $0.isGiftBonusSlot }))
+}

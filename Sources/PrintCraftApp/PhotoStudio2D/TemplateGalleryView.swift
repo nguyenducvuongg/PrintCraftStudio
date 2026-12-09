@@ -37,8 +37,11 @@ struct TemplateGalleryView: View {
             specializedButton(store.t("gallery.polaroidMini10")) {
                 store.layoutConfig.paperSize = .a4
                 store.layoutConfig.layoutMode = .grid
+                store.layoutConfig.allowRotation = true
                 store.layoutConfig.marginMm = EdgeInsetsMm(top: 7.5, left: 14.0, bottom: 7.5, right: 14.0)
                 store.layoutConfig.gapBetweenPhotosMm = 3.0
+                store.layoutConfig.bleedMarginMm = 1.5
+                store.layoutConfig.cutLineStyle = .fullThroughLines
                 store.updateAllItemsDimensionsAndBorder(
                     widthMm: 54.0, heightMm: 86.0, border: .thickBase, isPolaroidMini: true
                 )
@@ -181,6 +184,7 @@ struct TemplateGalleryView: View {
     private func applySpecializedID3x4(paper: PaperSize, max49: Bool) {
         store.layoutConfig.paperSize = paper
         store.layoutConfig.layoutMode = .repeat
+        store.layoutConfig.allowRotation = true
         if paper == .a4 && max49 {
             store.layoutConfig.marginMm = EdgeInsetsMm(top: 5.5, left: 0.0, bottom: 5.5, right: 0.0)
             store.layoutConfig.gapBetweenPhotosMm = 0.0

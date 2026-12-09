@@ -1,4 +1,5 @@
 import Foundation
+import PDFKit
 import PrintCraft2DEngine
 import PrintCraftCore
 import PrintCraftShop
@@ -68,8 +69,9 @@ extension StudioAppStore {
     func executeDirectPrint(_ job: PendingDirectPrintJob, isTrialSheet: Bool) async {
         pendingPrintJob = nil
         do {
+            let targetURL = isTrialSheet ? trialFirstPagePDF(from: job.pdfURL) : job.pdfURL
             try await DirectPrintManager().printLayout(
-                pdfURL: job.pdfURL,
+                pdfURL: targetURL,
                 printerConfig: job.printer,
                 isTestSheet: isTrialSheet,
                 copies: isTrialSheet ? 1 : job.copies
@@ -78,6 +80,18 @@ extension StudioAppStore {
         } catch {
             errorBanner = error.localizedDescription
         }
+    }
+
+    private func trialFirstPagePDF(from sourceURL: URL) -> URL {
+        guard let doc = PDFDocument(url: sourceURL),
+              doc.pageCount > 1,
+              let firstPage = doc.page(at: 0) else {
+            return sourceURL
+        }
+        let trialDoc = PDFDocument()
+        trialDoc.insert(firstPage, at: 0)
+        let trialURL = storagePaths.tempRendersDir.appendingPathComponent("trial_\(sourceURL.lastPathComponent)")
+        return trialDoc.write(to: trialURL) ? trialURL : sourceURL
     }
 
     func effectivePrintSourceURLs(for items: [OrderPhotoItem]) -> [String: URL] {

@@ -59,39 +59,41 @@ private func verifyAllFrameAssetsAndTotalSize(frameIds: [String]) throws {
     defer { try? FileManager.default.removeItem(at: tmp) }
 
     let photoURL = try TestImageFixture.writePng(
-        at: tmp.appendingPathComponent("solid_red.png"),
-        width: 600,
-        height: 900,
-        solidRgb: (230, 30, 30)
+        at: tmp.appendingPathComponent("solid_red.png"), width: 600, height: 900, solidRgb: (230, 30, 30)
     )
     let item = OrderPhotoItem.fixture(
-        id: "seasonal_slot",
-        photoWidthMm: 60.0,
-        photoHeightMm: 90.0,
-        quantity: 1,
-        borderStyle: .none,
-        frameStyleId: "tpl_xmas_snow_ice"
+        id: "seasonal_slot", photoWidthMm: 60.0, photoHeightMm: 90.0,
+        quantity: 1, borderStyle: .none, frameStyleId: "tpl_xmas_snow_ice"
     )
     let config = LayoutSheetConfiguration.a4Standard(margin: 5.0, gap: 3.0, bleed: 0.0)
     let layout = try GridSolver().solve(items: [item], config: config)
     let outPdf = tmp.appendingPathComponent("seasonal_out.pdf")
 
     let summary = try await StreamingPdfExporter().exportLayoutToPdf(
-        layout: layout,
-        itemsById: [item.id: item],
-        resolvedSourceURLs: [item.id: photoURL],
-        printerConfig: nil,
-        applyPrinterCalibration: false,
-        outputPdfURL: outPdf,
-        targetDpi: 300,
-        onProgress: { _ in }
+        layout: layout, itemsById: [item.id: item], resolvedSourceURLs: [item.id: photoURL],
+        printerConfig: nil, applyPrinterCalibration: false,
+        outputPdfURL: outPdf, targetDpi: 300, onProgress: { _ in }
     )
     #expect(summary.pageCount == 1 && summary.renderedSlotCount == 1)
-    let doc = try #require(PDFDocument(url: outPdf))
+    let rendered = try rasterizeFirstPdfPage(url: outPdf)
+    let slot = layout.sheets[0].slots[0]
+    let centerPx = try TestImageFixture.pixelRGBA(
+        in: rendered, x: Int((slot.frameMm.midX * 10.0).rounded()), y: Int((slot.frameMm.midY * 10.0).rounded())
+    )
+    let borderPx = try TestImageFixture.pixelRGBA(
+        in: rendered,
+        x: Int(((slot.frameMm.minX + 1.0) * 10.0).rounded()),
+        y: Int(((slot.frameMm.minY + 1.0) * 10.0).rounded())
+    )
+    #expect(centerPx.r > 200 && centerPx.b < 60)
+    #expect(borderPx.b > 220)
+}
+
+private func rasterizeFirstPdfPage(url: URL) throws -> CGImage {
+    let doc = try #require(PDFDocument(url: url))
     let page = try #require(doc.page(at: 0))
     let bounds = page.bounds(for: .mediaBox)
     #expect(bounds.width > 500.0)
-
     let scale = 254.0 / 72.0
     let pxW = Int((Double(bounds.width) * scale).rounded())
     let pxH = Int((Double(bounds.height) * scale).rounded())
@@ -104,21 +106,7 @@ private func verifyAllFrameAssetsAndTotalSize(frameIds: [String]) throws {
     ctx.fill(CGRect(x: 0, y: 0, width: pxW, height: pxH))
     ctx.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
     page.draw(with: .mediaBox, to: ctx)
-    let rendered = try #require(ctx.makeImage())
-
-    let slot = layout.sheets[0].slots[0]
-    let centerPx = try TestImageFixture.pixelRGBA(
-        in: rendered,
-        x: Int((slot.frameMm.midX * 10.0).rounded()),
-        y: Int((slot.frameMm.midY * 10.0).rounded())
-    )
-    let borderPx = try TestImageFixture.pixelRGBA(
-        in: rendered,
-        x: Int(((slot.frameMm.minX + 1.0) * 10.0).rounded()),
-        y: Int(((slot.frameMm.minY + 1.0) * 10.0).rounded())
-    )
-    #expect(centerPx.r > 200 && centerPx.b < 60)
-    #expect(borderPx.b > 220)
+    return try #require(ctx.makeImage())
 }
 
 private func loadSeededSeasonalTemplateIDs() throws -> [String] {

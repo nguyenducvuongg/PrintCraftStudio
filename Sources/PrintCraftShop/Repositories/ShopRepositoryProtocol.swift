@@ -274,6 +274,7 @@ public protocol ShopRepositoryProtocol: Sendable {
 
     // Items, Swaps, Batch Edits & Pricing
     func addPhotoItems(orderId: String, items: [OrderPhotoItem]) async throws -> PrintOrderAggregate
+    func savePhotoItems(orderId: String, items: [OrderPhotoItem]) async throws -> PrintOrderAggregate
     func reorderPhotoSlots(orderId: String, orderedItemIds: [String]) async throws -> [OrderPhotoItem]
     func applyColorAdjustmentsToAllItems(
         orderId: String,

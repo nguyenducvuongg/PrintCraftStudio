@@ -280,7 +280,9 @@ private extension StreamingPdfExporter {
         pdfContext.restoreGState()
         pdfContext.endPDFPage()
     }
+}
 
+private extension StreamingPdfExporter {
     func renderSheetSlots(
         _ ctx: SheetRenderContext,
         clampedBleeds: [RectMm],
