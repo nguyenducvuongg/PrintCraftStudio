@@ -1,7 +1,7 @@
 # Graph Report - 2-3D_printer_project  (2026-12-09)
 
 ## Corpus Check
-- 151 files · ~130,455 words
+- 151 files · ~130,470 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .resolved 1, .xcstrings 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `381893df`
+- Built from commit: `d06df919`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -148,12 +148,12 @@
   docs/superpowers/plans/2026-12-05-phase1-2d-studio-and-shop-core.md → .specify/memory/constitution.md
 - `Custom Dimensions & Optimal Manual Hand-Cut Guides (4 Styles + Dual-Tone + Margin Labels)` --references--> `CutLineStyle Enum (marginTicks, fullThroughLines, sharedCutLines, cornerTicks)`  [INFERRED]
   docs/superpowers/specs/2026-12-05-printcraft-studio-design.md → specs/001-unified-studio-2d-mvp/contracts/LayoutEngineContract.md
-- `orderPhotoItemClampsCropZoomAndBoundsAndFlagsZoomBlur()` --calls--> `OrderPhotoItem`  [INFERRED]
-  Tests/PrintCraftCoreTests/DomainModelsValidationTests.swift → Sources/PrintCraftCore/Models/OrderPhotoItem.swift
-- `foreignKeysAndRecordRoundTripsEnforceRelationalIntegrity()` --calls--> `OrderPhotoItem`  [INFERRED]
-  Tests/PrintCraftShopTests/DatabaseMigrationTests.swift → Sources/PrintCraftCore/Models/OrderPhotoItem.swift
-- `cutMarkStylesPunchOutAndAvoidInteriors()` --calls--> `RectMm`  [INFERRED]
-  Tests/PrintCraft2DEngineTests/GridAndBasicLayoutTests.swift → Sources/PrintCraft2DEngine/Geometry/GeometryTypes.swift
+- `upscalersValidateTierMismatchAndSafeMemoryBudget()` --calls--> `FastBatchCoreMLUpscaler`  [INFERRED]
+  Tests/PrintCraftAITests/UpscalerAndPdfExtractTests.swift → Sources/PrintCraftAI/Upscalers/FastBatchCoreMLUpscaler.swift
+- `catalogAI3DCustomerBoundsAndCanonicalEnumsRoundTrip()` --calls--> `Customer`  [INFERRED]
+  Tests/PrintCraftCoreTests/DomainModelsValidationTests.swift → Sources/PrintCraftCore/Models/Customer.swift
+- `customersFtsTriggersSyncInsertUpdateDeleteAndDiacritics()` --calls--> `Customer`  [INFERRED]
+  Tests/PrintCraftShopTests/DatabaseMigrationTests.swift → Sources/PrintCraftCore/Models/Customer.swift
 
 ## Import Cycles
 - None detected.
@@ -556,7 +556,7 @@ Cohesion: 0.50
 Nodes (4): MediaKind, image, pdf, unsupported
 
 ## Knowledge Gaps
-- **418 isolated node(s):** `Observation`, `studio2D`, `kanban`, `crm`, `pricing` (+413 more)
+- **418 isolated node(s):** `CoreML`, `exceedsSafeMemoryBudget`, `modelBusy`, `emptyLayout`, `.errorDescription` (+413 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 723 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -564,16 +564,16 @@ Nodes (4): MediaKind, image, pdf, unsupported
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `String` connect `String` to `.solveID3x4`, `.mmToPt`, `PrintOrderAggregate`, `StoragePaths`, `MemoryArbiter`, `Sendable`, `PaperSize`, `Customer`, `ColorSyncError`, `OrderPricingLineItem`, `AIModelCategory`, `OrderPhotoItem`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `DirectPrintManager`, `LayoutSheetConfiguration`, `RectMm`, `.inMemory`, `SeedDataProvider`, `PrintOrder`, `AIError`, `LayoutConfigSidebarView`, `SeasonalFrameMetadata`, `Sha256VerifiedDownloader`, `View`, `PrintStylePreset`, `UpscaleRequest`, `StudioAppStore`, `StreamingPdfExporter`, `PhotoWorkspaceView`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `OrderIntakeService`, `AIUpscaleCompareView`, `NavigationShellView`, `PrinterCalibrationView`, `AIModelInstallStatus`, `Studio3DStep`, `AppPreferences`, `MockModelTransferClient`, `CustomerCRMView`, `seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe`, `PhotoSourceKind`, `AppDestination`, `UnifiedModelHubView`, `.calculate`, `AIError`, `Studio3DPreviewView`, `SelectedItemAndAddonSection`, `Studio3DStep`, `PdfExportWarning`, `SizeMm`, `OnboardingOverlayView`, `ColorAdjustmentPanelView`, `FastBatchCoreMLUpscaler`, `AIModelLease`, `PdfExportError`, `ModelCatalog`, `IntakeSkipError`, `AppLanguage`, `PurgeReport`, `KanbanBoardView`, `Customer`, `PricingConfigView`, `CloudPrivacyConsentToken`, `Worker3DEnvironmentStatus`, `Studio2DStep`, `DatabaseCodingKey`?**
-  _High betweenness centrality (0.271) - this node is a cross-community bridge._
-- **What connects `Observation`, `studio2D`, `kanban` to the rest of the system?**
+  _High betweenness centrality (0.255) - this node is a cross-community bridge._
+- **What connects `CoreML`, `exceedsSafeMemoryBudget`, `modelBusy` to the rest of the system?**
   _418 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PrintCraftCore Module` be split into smaller, more focused modules?**
   _Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected._
 - **Why does `Double` connect `Double` to `.solveID3x4`, `.mmToPt`, `MemoryArbiter`, `Sendable`, `PaperSize`, `BinRect`, `OrderPricingLineItem`, `AIModelCategory`, `OrderPhotoItem`, `CoreImageAdjustmentPipeline`, `ImageAdjustmentAndDpiTests.swift`, `LayoutSheetConfiguration`, `RectMm`, `SeedDataProvider`, `PrintOrder`, `.packSorted`, `AIError`, `LayoutConfigSidebarView`, `SeasonalFrameMetadata`, `Sha256VerifiedDownloader`, `View`, `UpscaleRequest`, `StudioAppStore`, `LabColorMatcher`, `StudioAppStore`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `OrderIntakeService`, `AIUpscaleCompareView`, `PrinterCalibrationView`, `AIModelInstallStatus`, `Studio3DStep`, `AppPreferences`, `.drawMarginCutLabelIfFits`, `CropPanOverlayView`, `BinRect`, `SelectedItemAndAddonSection`, `Studio3DStep`, `PdfExportWarning`, `SizeMm`, `SlotCanvasTile`, `ColorAdjustmentPanelView`, `.clamped`, `AIModelLease`, `PdfExportError`, `AppLanguage`, `DomainModelsValidationTests.swift`, `CloudPrivacyConsentToken`, `Worker3DEnvironmentStatus`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
 - **Should `PrintCraft Studio Master Roadmap (4 Phases)` be split into smaller, more focused modules?**
   _Cohesion score 0.07207207207207207 - nodes in this community are weakly interconnected._
-- **Why does `Foundation` connect `Foundation` to `.mmToPt`, `Double`, `StoragePaths`, `MemoryArbiter`, `Sendable`, `PaperSize`, `BinRect`, `Error`, `ColorSyncError`, `OrderPricingLineItem`, `CoreImageAdjustmentPipeline`, `DirectPrintManager`, `LayoutSheetConfiguration`, `RectMm`, `.inMemory`, `CoreGraphics`, `ProcessMemoryProbe`, `PrintCraft2DEngine`, `Testing`, `.packSorted`, `Sha256VerifiedDownloader`, `UpscaleRequest`, `LabColorMatcher`, `Seam3DProtocols.swift`, `Model3DEngineKind`, `OrderIntakeService`, `String`, `AIModelInstallStatus`, `Studio3DStep`, `AppPreferences`, `seamProtocolsSupportSendableStubConformancesAndSandboxSafeProbe`, `BinRect`, `.calculate`, `PdfExportWarning`, `SizeMm`, `UpscalerAndPdfExtractTests.swift`, `FastBatchCoreMLUpscaler`, `AIModelLease`, `DomainModelsValidationTests.swift`, `PdfAccuracyAndCalibrationTests.swift`, `SeedVR2MLXUpscaler.swift`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `SizeMm` connect `SizeMm` to `OrderIntakeService`, `DirectPrintManager`, `LayoutSheetConfiguration`, `RectMm`, `.solveID3x4`, `.drawMarginCutLabelIfFits`, `.mmToPt`, `.packSorted`, `Double`, `CropPanOverlayView`, `BinRect`, `LayoutConfigSidebarView`, `Sendable`, `View`, `BinRect`, `StudioAppStore`, `OrderPhotoItem`, `CoreImageAdjustmentPipeline`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `common.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.11470985155195682 - nodes in this community are weakly interconnected._

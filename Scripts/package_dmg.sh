@@ -9,16 +9,18 @@ VERSION="${PRINTCRAFT_VERSION:-1.0.0}"
 BUILD_NUMBER="${PRINTCRAFT_BUILD:-1}"
 OUT_DIR="${ROOT_DIR}/release"
 APP_BUNDLE="${OUT_DIR}/${APP_NAME}.app"
-DMG_STAGING="${OUT_DIR}/dmg-staging"
 DMG_PATH="${OUT_DIR}/PrintCraftStudio-macOS-arm64.dmg"
+WORK_DIR="$(mktemp -d /tmp/printcraft-pkg.XXXXXX)"
+STAGED_APP="${WORK_DIR}/${APP_NAME}.app"
+DMG_STAGING="${WORK_DIR}/dmg-staging"
+DMG_TMP="${WORK_DIR}/PrintCraftStudio-macOS-arm64.tmp.dmg"
 
 SKIP_BUILD=false
 APP_ONLY=false
 DISABLE_SWIFTPM_SANDBOX=false
-DMG_TMP="${DMG_PATH}.tmp.dmg"
 
 cleanup() {
-  rm -rf "$DMG_STAGING" "$DMG_TMP"
+  rm -rf "$WORK_DIR"
 }
 trap cleanup EXIT INT TERM
 
@@ -69,28 +71,27 @@ if ! lipo -archs "$BINARY" | grep -qw arm64; then
   exit 1
 fi
 
-rm -rf "$APP_BUNDLE" "$DMG_STAGING" "$DMG_TMP"
-mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
+mkdir -p "${STAGED_APP}/Contents/MacOS" "${STAGED_APP}/Contents/Resources"
 
-cp "$BINARY" "${APP_BUNDLE}/Contents/MacOS/${EXECUTABLE_NAME}"
-chmod +x "${APP_BUNDLE}/Contents/MacOS/${EXECUTABLE_NAME}"
+cp -X "$BINARY" "${STAGED_APP}/Contents/MacOS/${EXECUTABLE_NAME}"
+chmod +x "${STAGED_APP}/Contents/MacOS/${EXECUTABLE_NAME}"
 
 # Copy SwiftPM resource bundles (50 seasonal frames + vi/en Localizable strings), never optional AI weights.
 shopt -s nullglob
 for bundle in "${BIN_PATH}"/*.bundle; do
   echo "Copying resource bundle: $(basename "$bundle")"
-  cp -R "$bundle" "${APP_BUNDLE}/Contents/Resources/"
+  cp -R -X "$bundle" "${STAGED_APP}/Contents/Resources/"
 done
 shopt -u nullglob
 
 for required_bundle in GRDB_GRDB.bundle PrintCraftStudio_PrintCraft2DEngine.bundle PrintCraftStudio_PrintCraftApp.bundle; do
-  if [ ! -d "${APP_BUNDLE}/Contents/Resources/${required_bundle}" ]; then
+  if [ ! -d "${STAGED_APP}/Contents/Resources/${required_bundle}" ]; then
     echo "ERROR: Missing required resource bundle: ${required_bundle}" >&2
     exit 1
   fi
 done
 
-cat > "${APP_BUNDLE}/Contents/Info.plist" <<PLIST
+cat > "${STAGED_APP}/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -128,30 +129,35 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-plutil -lint "${APP_BUNDLE}/Contents/Info.plist" >/dev/null
+plutil -lint "${STAGED_APP}/Contents/Info.plist" >/dev/null
 
-echo "Signing ${APP_BUNDLE}..."
-xattr -cr "${APP_BUNDLE}"
+echo "Signing ${STAGED_APP}..."
+xattr -cr "${STAGED_APP}"
 SIGN_IDENTITY="${CODESIGN_IDENTITY:--}"
 SIGN_ARGS=(--force --deep --sign "${SIGN_IDENTITY}")
 if [ "$SIGN_IDENTITY" != "-" ]; then
   SIGN_ARGS+=(--options runtime)
 fi
-codesign "${SIGN_ARGS[@]}" "${APP_BUNDLE}"
-codesign --verify --deep --strict "${APP_BUNDLE}"
-echo "Verified signed bundle: ${APP_BUNDLE}"
+codesign "${SIGN_ARGS[@]}" "${STAGED_APP}"
+codesign --verify --deep --strict "${STAGED_APP}"
+echo "Verified signed bundle: ${STAGED_APP}"
+
+mkdir -p "$OUT_DIR"
+rm -rf "$APP_BUNDLE"
 
 if [ "$APP_ONLY" = true ]; then
+  ditto --norsrc "$STAGED_APP" "$APP_BUNDLE"
   exit 0
 fi
 
 rm -f "$DMG_PATH" "$DMG_TMP"
 mkdir -p "$DMG_STAGING"
-ditto "$APP_BUNDLE" "${DMG_STAGING}/${APP_NAME}.app"
+ditto --norsrc "$STAGED_APP" "${DMG_STAGING}/${APP_NAME}.app"
 ln -s /Applications "${DMG_STAGING}/Applications"
 
 echo "Creating ${DMG_PATH}..."
 hdiutil create -volname "${APP_NAME}" -srcfolder "${DMG_STAGING}" -ov -format UDZO "$DMG_TMP"
-mv "$DMG_TMP" "$DMG_PATH"
+hdiutil verify "$DMG_TMP"
+cp -f "$DMG_TMP" "$DMG_PATH"
 hdiutil verify "$DMG_PATH"
 echo "Created & verified DMG: ${DMG_PATH}"

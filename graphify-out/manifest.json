@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "Scripts/package_dmg.sh": {
-    "mtime": 1796831661.2892184,
-    "seen": 1796831723.726772,
-    "ast_hash": "074be931fae1aacc95c0c063da1e499b",
+    "mtime": 1796834909.3662667,
+    "seen": 1796834939.2884989,
+    "ast_hash": "2d456b92133a3a1bf6874830bdc9f19d",
     "semantic_hash": ""
   },
   "Sources/PrintCraft2DEngine/Printing/CalibrationTestSheetGenerator.swift": {
